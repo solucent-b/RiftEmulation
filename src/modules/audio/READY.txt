@@ -1,0 +1,1 @@
+﻿Audio engine verified 2026-12-06: builds standalone (0 warnings), all 30 rift/pulse events measured non-zero on the session peak meter, stress/edge/shutdown tests pass.

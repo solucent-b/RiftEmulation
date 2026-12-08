@@ -1,0 +1,68 @@
+{
+  "id": "royal",
+  "name": "Royal",
+  "description": "Imperial purple with bright, confident gold.",
+  "backdrop": {
+    "style": "rift",
+    "intensity": 0.85,
+    "speed": 1
+  },
+  "colors": {
+    "bg0": "#0B0420",
+    "bg1": "#1C0B42",
+    "surface": "#26125A",
+    "surfaceHi": "#371C78",
+    "stroke": "#6A47B8",
+    "text": "#FFF8E6",
+    "textDim": "#DCCFF5",
+    "textMuted": "#AE9BDC",
+    "primary": "#FFC933",
+    "primaryHi": "#FFE27A",
+    "onPrimary": "#1C0B42",
+    "secondary": "#B57BFF",
+    "secondaryHi": "#D6B0FF",
+    "glow": "#FFC933",
+    "good": "#4ADE80",
+    "warn": "#FFB020",
+    "danger": "#FF6B88",
+    "backdropA": "#2A0E66",
+    "backdropB": "#FFC933",
+    "backdropC": "#9B4DFF"
+  },
+  "systems": {
+    "default": [
+      "#6A2FD0",
+      "#3A1585"
+    ],
+    "Wii U": [
+      "#2F6BD6",
+      "#173B8A"
+    ],
+    "Wii": [
+      "#D6407A",
+      "#8A1A4D"
+    ],
+    "GameCube": [
+      "#7A4FE0",
+      "#3F2394"
+    ],
+    "Switch": [
+      "#D8453F",
+      "#8A1C1C"
+    ],
+    "Switch 2": [
+      "#1FA3A8",
+      "#0F5F66"
+    ]
+  },
+  "shape": {
+    "cardRadius": 30,
+    "panelRadius": 26,
+    "focusRing": 4,
+    "glowRadius": 52
+  },
+  "font": {
+    "family": "Sitka Display",
+    "titleWeight": 700
+  }
+}

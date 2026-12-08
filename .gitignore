@@ -1,0 +1,19 @@
+# Only source, themes and sounds are tracked.
+# Emulator programs, games, saves, personal settings and built exes stay out.
+/*
+!/.gitignore
+!/README.md
+!/RELEASES.md
+!/.github/
+!/src/
+!/themes/
+!/sounds/
+
+# Old launcher this project replaced
+/src/GameShelf/
+
+# Build output and tooling
+bin/
+obj/
+node_modules/
+*.user

@@ -1,0 +1,23 @@
+{
+  "id": "bubblegum",
+  "name": "Bubblegum",
+  "description": "Dark plum with hot pink and bright cyan, playful",
+  "backdrop": { "style": "grid", "intensity": 0.7, "speed": 1.2 },
+  "colors": {
+    "bg0": "#1A0A1F",        "bg1": "#2A1033",
+    "surface": "#3A1A47",    "surfaceHi": "#4D2360",   "stroke": "#6B3A84",
+    "text": "#FFF5FC",       "textDim": "#E6C4E0",     "textMuted": "#B08FB5",
+    "primary": "#FF4FA3",    "primaryHi": "#FF8CC6",   "onPrimary": "#1A0814",
+    "secondary": "#26E6F2",  "secondaryHi": "#9FF6FA",
+    "glow": "#FF4FA3",
+    "good": "#5CF0A0", "warn": "#FFD166", "danger": "#FF5470",
+    "backdropA": "#22082E", "backdropB": "#FF4FA3", "backdropC": "#26E6F2"
+  },
+  "systems": {
+    "default": ["#B0287A", "#2A0A22"],
+    "Wii U": ["#0E7C86", "#062A2E"], "Wii": ["#7C3AED", "#1E0B3D"], "GameCube": ["#C2185B", "#2B0716"],
+    "Switch": ["#0891B2", "#052A36"], "Switch 2": ["#9333EA", "#220A36"]
+  },
+  "shape": { "cardRadius": 28, "panelRadius": 24, "focusRing": 4, "glowRadius": 48 },
+  "font": { "family": "Segoe UI Variable Display", "titleWeight": 700 }
+}

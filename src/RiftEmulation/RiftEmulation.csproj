@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>RiftEmulation</AssemblyName>
+    <RootNamespace>RiftEmulation</RootNamespace>
+    <Product>RiftEmulation</Product>
+    <Version>1.0.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>RiftEmulation.ico</ApplicationIcon>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- A plain `dotnet publish -c Release` makes one self-contained exe: no .NET install needed. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="RiftEmulation.ico" />
+    <!-- Built-in themes and sound packs; files on disk in <root>\themes and <root>\sounds add to / override them. -->
+    <EmbeddedResource Include="..\..\themes\*.json" LogicalName="rift.assets/themes/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\sounds\**\*.json;..\..\sounds\**\*.wav" LogicalName="rift.assets/sounds/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Setup engine (copied from src\modules\setup): it finds its catalog and config templates by this exact prefix. -->
+    <None Remove="Setup\assets\**" />
+    <EmbeddedResource Include="Setup\assets\**" LogicalName="RiftEmulation.Setup.assets/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

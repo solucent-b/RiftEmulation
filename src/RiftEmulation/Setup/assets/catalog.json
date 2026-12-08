@@ -1,0 +1,919 @@
+{
+  "userAgent": "RiftEmulation-Setup/1.0",
+  "sevenZip": {
+    "file": "7zr.exe",
+    "url": "https://www.7-zip.org/a/7zr.exe",
+    "size": 602624,
+    "sha256": "256feca8e274e5da655e2a284fabafd9f554365eb164862089dacd4e8276d282"
+  },
+  "vcRuntime": {
+    "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+    "minMinor": 40
+  },
+  "components": [
+    {
+      "id": "cemu",
+      "name": "Cemu",
+      "version": "2.6",
+      "systems": "Wii U",
+      "description": "Plays Wii U games.",
+      "homepage": "https://cemu.info",
+      "license": "MPL-2.0",
+      "recommended": true,
+      "folder": "cemu",
+      "needsVcRuntime": false,
+      "checkFiles": [
+        "Cemu.exe"
+      ],
+      "downloads": [
+        {
+          "file": "cemu-2.6-windows-x64.zip",
+          "format": "zip",
+          "url": "https://github.com/cemu-project/Cemu/releases/download/v2.6/cemu-2.6-windows-x64.zip",
+          "size": 26374093,
+          "sha256": "a6bcc2bc42a362d10213819948f3152fae7d47f70067f25939b51d3ddcfb0896"
+        }
+      ],
+      "templates": "cemu",
+      "entries": [
+        {
+          "folder": "cemu",
+          "id": "cemu",
+          "system": "Wii U",
+          "emulatorName": "Cemu 2.6",
+          "exe": "Cemu.exe",
+          "args": [
+            "-f",
+            "-g",
+            "{game}"
+          ],
+          "extensions": [
+            ".wud",
+            ".wux",
+            ".rpx",
+            ".wua"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dolphin",
+      "name": "Dolphin",
+      "version": "2609b",
+      "systems": "GameCube, Wii",
+      "description": "Plays GameCube and Wii games.",
+      "homepage": "https://dolphin-emu.org",
+      "license": "GPL-2.0-or-later",
+      "recommended": true,
+      "folder": "dolphin",
+      "needsVcRuntime": true,
+      "checkFiles": [
+        "Dolphin.exe"
+      ],
+      "downloads": [
+        {
+          "file": "dolphin-2609b-x64.7z",
+          "format": "7z",
+          "url": "https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-x64.7z",
+          "size": 20028240,
+          "sha256": "926eb7594d885b4fba8fd9807058d90618efab4b3d75d1ef297022ba14925133"
+        }
+      ],
+      "templates": "dolphin",
+      "entries": [
+        {
+          "folder": "dolphin",
+          "id": "dolphin",
+          "system": "Wii / GameCube",
+          "emulatorName": "Dolphin 2609b",
+          "exe": "Dolphin.exe",
+          "args": [
+            "-b",
+            "-e",
+            "{game}"
+          ],
+          "extensions": [
+            ".iso",
+            ".rvz",
+            ".wbfs",
+            ".gcm",
+            ".gcz",
+            ".ciso",
+            ".wad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retroarch",
+      "name": "RetroArch",
+      "version": "1.22.2",
+      "systems": "Arcade, Atari 2600, Atari 7800, Dreamcast, Game Gear, Game Boy, Game Boy Advance, Game Boy Color, Sega Genesis, Atari Jaguar, Atari Lynx, Master System, Nintendo 64, Nintendo DS, NES, Neo Geo Pocket, TurboGrafx-16, Pokemon Mini, PlayStation, Sega 32X, SG-1000, SNES, Watara Supervision, Vectrex, Virtual Boy, WonderSwan",
+      "description": "One player for many classic consoles and handhelds, with a matching core for each.",
+      "homepage": "https://www.retroarch.com",
+      "license": "GPL-3.0-or-later (cores have their own licences)",
+      "recommended": true,
+      "folder": "retroarch",
+      "needsVcRuntime": false,
+      "checkFiles": [
+        "retroarch.exe",
+        "cores\\desmume_libretro.dll",
+        "cores\\fbneo_libretro.dll",
+        "cores\\fceumm_libretro.dll",
+        "cores\\flycast_libretro.dll",
+        "cores\\gambatte_libretro.dll",
+        "cores\\genesis_plus_gx_libretro.dll",
+        "cores\\handy_libretro.dll",
+        "cores\\mednafen_ngp_libretro.dll",
+        "cores\\mednafen_pce_fast_libretro.dll",
+        "cores\\mednafen_vb_libretro.dll",
+        "cores\\mednafen_wswan_libretro.dll",
+        "cores\\mgba_libretro.dll",
+        "cores\\mupen64plus_next_libretro.dll",
+        "cores\\pcsx_rearmed_libretro.dll",
+        "cores\\picodrive_libretro.dll",
+        "cores\\pokemini_libretro.dll",
+        "cores\\potator_libretro.dll",
+        "cores\\prosystem_libretro.dll",
+        "cores\\snes9x_libretro.dll",
+        "cores\\stella_libretro.dll",
+        "cores\\vecx_libretro.dll",
+        "cores\\virtualjaguar_libretro.dll"
+      ],
+      "downloads": [
+        {
+          "file": "RetroArch.7z",
+          "format": "7z",
+          "url": "https://buildbot.libretro.com/stable/1.22.2/windows/x86_64/RetroArch.7z",
+          "size": 202509078,
+          "sha256": "b2139b1d0f9d4526dc6b5ce23cbb3efdc766096fa6f2c3df016818b486ac6372"
+        },
+        {
+          "file": "RetroArch_cores.7z",
+          "format": "7z",
+          "url": "https://buildbot.libretro.com/stable/1.22.2/windows/x86_64/RetroArch_cores.7z",
+          "size": 229761684,
+          "sha256": "86b871e11b9b4772ac644b40a38f2c8e9449da1f355eae7da08aa061148547b0",
+          "include": [
+            "RetroArch-Win64\\cores\\desmume_libretro.dll",
+            "RetroArch-Win64\\cores\\fbneo_libretro.dll",
+            "RetroArch-Win64\\cores\\fceumm_libretro.dll",
+            "RetroArch-Win64\\cores\\flycast_libretro.dll",
+            "RetroArch-Win64\\cores\\gambatte_libretro.dll",
+            "RetroArch-Win64\\cores\\genesis_plus_gx_libretro.dll",
+            "RetroArch-Win64\\cores\\handy_libretro.dll",
+            "RetroArch-Win64\\cores\\mednafen_ngp_libretro.dll",
+            "RetroArch-Win64\\cores\\mednafen_pce_fast_libretro.dll",
+            "RetroArch-Win64\\cores\\mednafen_vb_libretro.dll",
+            "RetroArch-Win64\\cores\\mednafen_wswan_libretro.dll",
+            "RetroArch-Win64\\cores\\mgba_libretro.dll",
+            "RetroArch-Win64\\cores\\mupen64plus_next_libretro.dll",
+            "RetroArch-Win64\\cores\\pcsx_rearmed_libretro.dll",
+            "RetroArch-Win64\\cores\\picodrive_libretro.dll",
+            "RetroArch-Win64\\cores\\pokemini_libretro.dll",
+            "RetroArch-Win64\\cores\\potator_libretro.dll",
+            "RetroArch-Win64\\cores\\prosystem_libretro.dll",
+            "RetroArch-Win64\\cores\\snes9x_libretro.dll",
+            "RetroArch-Win64\\cores\\stella_libretro.dll",
+            "RetroArch-Win64\\cores\\vecx_libretro.dll",
+            "RetroArch-Win64\\cores\\virtualjaguar_libretro.dll"
+          ]
+        }
+      ],
+      "templates": "retroarch",
+      "entries": [
+        {
+          "folder": "arcade",
+          "id": "arcade",
+          "system": "Arcade",
+          "emulatorName": "RetroArch (FinalBurn Neo)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\fbneo_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [],
+          "acceptsZip": false,
+          "folderNames": [
+            "Arcade",
+            "FBNeo",
+            "MAME",
+            "Neo Geo"
+          ],
+          "folderExtensions": [
+            ".zip",
+            ".7z"
+          ]
+        },
+        {
+          "folder": "atari2600",
+          "id": "atari2600",
+          "system": "Atari 2600",
+          "emulatorName": "RetroArch (Stella)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\stella_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".a26"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Atari 2600",
+            "Atari2600",
+            "2600"
+          ]
+        },
+        {
+          "folder": "atari7800",
+          "id": "atari7800",
+          "system": "Atari 7800",
+          "emulatorName": "RetroArch (ProSystem)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\prosystem_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".a78"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Atari 7800",
+            "Atari7800",
+            "7800"
+          ]
+        },
+        {
+          "folder": "dreamcast",
+          "id": "dreamcast",
+          "system": "Dreamcast",
+          "emulatorName": "RetroArch (Flycast)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\flycast_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".gdi",
+            ".cdi"
+          ],
+          "acceptsZip": false,
+          "folderNames": [
+            "Dreamcast",
+            "DC"
+          ],
+          "folderExtensions": [
+            ".cue",
+            ".chd"
+          ]
+        },
+        {
+          "folder": "gamegear",
+          "id": "gamegear",
+          "system": "Game Gear",
+          "emulatorName": "RetroArch (Genesis Plus GX)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\genesis_plus_gx_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".gg"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Game Gear",
+            "GG"
+          ]
+        },
+        {
+          "folder": "gb",
+          "id": "gb",
+          "system": "Game Boy",
+          "emulatorName": "RetroArch (Gambatte)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\gambatte_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".gb"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Game Boy",
+            "GB",
+            "Gameboy"
+          ]
+        },
+        {
+          "folder": "gba",
+          "id": "gba",
+          "system": "Game Boy Advance",
+          "emulatorName": "RetroArch (mGBA)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\mgba_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".gba"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Game Boy Advance",
+            "GBA"
+          ]
+        },
+        {
+          "folder": "gbc",
+          "id": "gbc",
+          "system": "Game Boy Color",
+          "emulatorName": "RetroArch (Gambatte)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\gambatte_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".gbc"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Game Boy Color",
+            "GBC"
+          ]
+        },
+        {
+          "folder": "genesis",
+          "id": "genesis",
+          "system": "Sega Genesis",
+          "emulatorName": "RetroArch (Genesis Plus GX)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\genesis_plus_gx_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".md",
+            ".gen",
+            ".smd"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Sega Genesis",
+            "Genesis",
+            "Mega Drive",
+            "MegaDrive"
+          ]
+        },
+        {
+          "folder": "jaguar",
+          "id": "jaguar",
+          "system": "Atari Jaguar",
+          "emulatorName": "RetroArch (Virtual Jaguar)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\virtualjaguar_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".j64",
+            ".jag"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Atari Jaguar",
+            "Jaguar"
+          ]
+        },
+        {
+          "folder": "lynx",
+          "id": "lynx",
+          "system": "Atari Lynx",
+          "emulatorName": "RetroArch (Handy)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\handy_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".lnx",
+            ".lyx"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Atari Lynx",
+            "Lynx"
+          ]
+        },
+        {
+          "folder": "mastersystem",
+          "id": "mastersystem",
+          "system": "Master System",
+          "emulatorName": "RetroArch (Genesis Plus GX)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\genesis_plus_gx_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".sms"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Master System",
+            "SMS"
+          ]
+        },
+        {
+          "folder": "n64",
+          "id": "n64",
+          "system": "Nintendo 64",
+          "emulatorName": "RetroArch (Mupen64Plus-Next)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\mupen64plus_next_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".z64",
+            ".n64",
+            ".v64"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Nintendo 64",
+            "N64"
+          ]
+        },
+        {
+          "folder": "nds",
+          "id": "nds",
+          "system": "Nintendo DS",
+          "emulatorName": "RetroArch (DeSmuME)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\desmume_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".nds"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Nintendo DS",
+            "NDS",
+            "DS"
+          ]
+        },
+        {
+          "folder": "nes",
+          "id": "nes",
+          "system": "NES",
+          "emulatorName": "RetroArch (FCEUmm)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\fceumm_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".nes",
+            ".unf",
+            ".unif"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "NES",
+            "Nintendo Entertainment System",
+            "Famicom"
+          ]
+        },
+        {
+          "folder": "ngp",
+          "id": "ngp",
+          "system": "Neo Geo Pocket",
+          "emulatorName": "RetroArch (Beetle NeoPop)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\mednafen_ngp_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".ngp",
+            ".ngc",
+            ".ngpc"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Neo Geo Pocket",
+            "NGP",
+            "NGPC"
+          ]
+        },
+        {
+          "folder": "pcengine",
+          "id": "pcengine",
+          "system": "TurboGrafx-16",
+          "emulatorName": "RetroArch (Beetle PCE Fast)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\mednafen_pce_fast_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".pce"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "TurboGrafx-16",
+            "PC Engine",
+            "TG16",
+            "PCE"
+          ]
+        },
+        {
+          "folder": "pokemini",
+          "id": "pokemini",
+          "system": "Pokemon Mini",
+          "emulatorName": "RetroArch (PokeMini)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\pokemini_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".min"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Pokemon Mini"
+          ]
+        },
+        {
+          "folder": "ps1",
+          "id": "ps1",
+          "system": "PlayStation",
+          "emulatorName": "RetroArch (PCSX ReARMed)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\pcsx_rearmed_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [],
+          "acceptsZip": false,
+          "folderNames": [
+            "PlayStation",
+            "PS1",
+            "PSX"
+          ],
+          "folderExtensions": [
+            ".cue",
+            ".chd",
+            ".pbp",
+            ".iso"
+          ]
+        },
+        {
+          "folder": "sega32x",
+          "id": "sega32x",
+          "system": "Sega 32X",
+          "emulatorName": "RetroArch (PicoDrive)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\picodrive_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".32x"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Sega 32X",
+            "32X"
+          ]
+        },
+        {
+          "folder": "sg1000",
+          "id": "sg1000",
+          "system": "SG-1000",
+          "emulatorName": "RetroArch (Genesis Plus GX)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\genesis_plus_gx_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".sg"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "SG-1000",
+            "SG1000"
+          ]
+        },
+        {
+          "folder": "snes",
+          "id": "snes",
+          "system": "SNES",
+          "emulatorName": "RetroArch (Snes9x)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\snes9x_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".sfc",
+            ".smc",
+            ".swc",
+            ".fig"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "SNES",
+            "Super Nintendo",
+            "Super Famicom"
+          ]
+        },
+        {
+          "folder": "supervision",
+          "id": "supervision",
+          "system": "Watara Supervision",
+          "emulatorName": "RetroArch (Potator)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\potator_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".sv"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Watara Supervision",
+            "Supervision"
+          ]
+        },
+        {
+          "folder": "vectrex",
+          "id": "vectrex",
+          "system": "Vectrex",
+          "emulatorName": "RetroArch (vecx)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\vecx_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".vec"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Vectrex"
+          ]
+        },
+        {
+          "folder": "virtualboy",
+          "id": "virtualboy",
+          "system": "Virtual Boy",
+          "emulatorName": "RetroArch (Beetle VB)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\mednafen_vb_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".vb",
+            ".vboy"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "Virtual Boy",
+            "VB"
+          ]
+        },
+        {
+          "folder": "wonderswan",
+          "id": "wonderswan",
+          "system": "WonderSwan",
+          "emulatorName": "RetroArch (Beetle WonderSwan)",
+          "exe": "..\\retroarch\\retroarch.exe",
+          "args": [
+            "-f",
+            "-L",
+            "%EMULATORS%\\retroarch\\cores\\mednafen_wswan_libretro.dll",
+            "{game}"
+          ],
+          "extensions": [
+            ".ws",
+            ".wsc"
+          ],
+          "acceptsZip": true,
+          "folderNames": [
+            "WonderSwan",
+            "WS",
+            "WSC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ppsspp",
+      "name": "PPSSPP",
+      "version": "1.20.4",
+      "systems": "PlayStation Portable",
+      "description": "Plays PSP games.",
+      "homepage": "https://www.ppsspp.org",
+      "license": "GPL-2.0-or-later",
+      "recommended": true,
+      "folder": "psp",
+      "needsVcRuntime": false,
+      "checkFiles": [
+        "PPSSPPWindows64.exe"
+      ],
+      "downloads": [
+        {
+          "file": "ppsspp_win.zip",
+          "format": "zip",
+          "url": "https://www.ppsspp.org/files/1_20_4/ppsspp_win.zip",
+          "size": 27658759,
+          "sha256": "a60f04ebdb0b5f1655422bd7f88349a46999b17ad5115d6ddb290c3934bd5163"
+        }
+      ],
+      "removeFiles": [
+        "PPSSPPWindows.exe"
+      ],
+      "templates": "ppsspp",
+      "entries": [
+        {
+          "folder": "psp",
+          "id": "psp",
+          "system": "PlayStation Portable",
+          "emulatorName": "PPSSPP 1.20.4",
+          "exe": "PPSSPPWindows64.exe",
+          "args": [
+            "--fullscreen",
+            "{game}"
+          ],
+          "extensions": [
+            ".cso"
+          ],
+          "acceptsZip": false,
+          "folderNames": [
+            "PSP",
+            "PlayStation Portable"
+          ],
+          "folderExtensions": [
+            ".iso",
+            ".pbp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "azahar",
+      "name": "Azahar",
+      "version": "2127.1",
+      "systems": "Nintendo 3DS",
+      "description": "Plays Nintendo 3DS games.",
+      "homepage": "https://azahar-emu.org",
+      "license": "GPL-2.0-or-later",
+      "recommended": true,
+      "folder": "3ds",
+      "needsVcRuntime": true,
+      "checkFiles": [
+        "azahar.exe"
+      ],
+      "downloads": [
+        {
+          "file": "azahar-windows-msvc-2127.1.zip",
+          "format": "zip",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2127.1/azahar-windows-msvc-2127.1.zip",
+          "size": 53743755,
+          "sha256": "9f66b733526d965a2a7fbc66b399075ab26d1f74d4bdc0c0d5fe08557769bcf2"
+        }
+      ],
+      "templates": "azahar",
+      "entries": [
+        {
+          "folder": "3ds",
+          "id": "3ds",
+          "system": "Nintendo 3DS",
+          "emulatorName": "Azahar 2127.1",
+          "exe": "azahar.exe",
+          "args": [
+            "-f",
+            "{game}"
+          ],
+          "extensions": [
+            ".3ds",
+            ".cci",
+            ".cxi",
+            ".3dsx",
+            ".app"
+          ],
+          "acceptsZip": false
+        }
+      ]
+    },
+    {
+      "id": "lichii",
+      "name": "Lichii",
+      "version": "build-457",
+      "systems": "Switch 2",
+      "description": "Experimental Switch 2 emulator.",
+      "homepage": "https://github.com/zortos293/Lichii",
+      "license": "GPL-3.0-or-later",
+      "recommended": true,
+      "folder": "switch2",
+      "needsVcRuntime": true,
+      "checkFiles": [
+        "lichii.exe"
+      ],
+      "downloads": [
+        {
+          "file": "lichii-windows-x86_64.zip",
+          "format": "zip",
+          "url": "https://github.com/zortos293/Lichii/releases/download/build-457/lichii-windows-x86_64.zip",
+          "size": 99309028,
+          "sha256": "d2748c9880e8ec9cad961ec34b14f4d7bc0e7753e1672eea250ff14a2349fa6f",
+          "githubRepo": "zortos293/Lichii",
+          "githubAsset": "lichii-windows-x86_64.zip"
+        }
+      ],
+      "removeFiles": [
+        "vc_redist.x64.exe"
+      ],
+      "templates": "lichii",
+      "entries": [
+        {
+          "folder": "switch2",
+          "id": "switch2",
+          "system": "Switch 2",
+          "emulatorName": "Lichii",
+          "exe": "lichii.exe",
+          "args": [
+            "-f",
+            "-g",
+            "{game}"
+          ],
+          "extensions": [
+            ".nup"
+          ]
+        }
+      ]
+    }
+  ]
+}

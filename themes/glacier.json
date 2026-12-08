@@ -1,0 +1,23 @@
+{
+  "id": "glacier",
+  "name": "Glacier",
+  "description": "Deep navy with icy cyan, blue and soft white",
+  "backdrop": { "style": "starfield", "intensity": 0.7, "speed": 0.8 },
+  "colors": {
+    "bg0": "#050B1A",        "bg1": "#0B1730",
+    "surface": "#14244A",    "surfaceHi": "#1E3360",   "stroke": "#34508A",
+    "text": "#F4F9FF",       "textDim": "#B8CCE6",     "textMuted": "#7E95B8",
+    "primary": "#38BDF8",    "primaryHi": "#A5ECFF",   "onPrimary": "#04111F",
+    "secondary": "#DCEBFF",  "secondaryHi": "#FFFFFF",
+    "glow": "#38BDF8",
+    "good": "#4ADE80", "warn": "#FFC857", "danger": "#FF6B7A",
+    "backdropA": "#061230", "backdropB": "#3AA8FF", "backdropC": "#D8F3FF"
+  },
+  "systems": {
+    "default": ["#1E6FB0", "#0A1F3D"],
+    "Wii U": ["#0E7490", "#062633"], "Wii": ["#3B5BA9", "#0C1A3A"], "GameCube": ["#4F46E5", "#15113D"],
+    "Switch": ["#2563EB", "#0B1C4A"], "Switch 2": ["#0891B2", "#082A36"]
+  },
+  "shape": { "cardRadius": 28, "panelRadius": 24, "focusRing": 4, "glowRadius": 48 },
+  "font": { "family": "Segoe UI Variable Display", "titleWeight": 700 }
+}

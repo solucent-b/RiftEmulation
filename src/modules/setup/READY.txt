@@ -1,0 +1,38 @@
+RiftEmulation.Setup - installer engine
+
+Add to src\RiftEmulation\RiftEmulation.csproj (inside <Project>):
+
+  <ItemGroup>
+    <Compile Include="..\modules\setup\*.cs" />
+    <EmbeddedResource Include="..\modules\setup\assets\**" LogicalName="RiftEmulation.Setup.assets/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+The LogicalName prefix "RiftEmulation.Setup.assets/" is required: the code finds the catalog and
+templates by that name. Only the .NET 8 base class library is used (net8.0-windows: it uses the
+registry and wintrust.dll). Nothing else to add.
+
+Call order
+1. Installer.Init(rootFolder) first, with the folder that holds emulators\ (the exe's folder).
+   Catalog and IsInstalled return nothing useful before Init.
+2. Installer.Catalog for the list; Installer.IsInstalled(id) is cheap (a few File.Exists) and may be
+   called often, e.g. to pre-tick or hide rows.
+3. await Installer.InstallAsync(ids, gamesFolder, progress, token)
+   - Runs on the thread pool; progress arrives through the IProgress you pass (a Progress<T> created
+     on the UI thread marshals back to it). Reports are throttled to about 10 a second.
+   - Does NOT throw on cancellation or on a component failure: it returns a SetupResult. Cancelled or
+     failed components are in Failed with one sentence; finished ones in Installed. Components that
+     were already installed are reported with Stage = Skipped and are also listed in Installed.
+   - Throws InvalidOperationException only if Init wasn't called or another install is running.
+   - Also calls EnsureGameFolders(gamesFolder) when gamesFolder isn't empty.
+4. After it returns, reload the launcher's emulator list: InstallAsync writes every
+   emulators\<folder>\launcher-entry.json.
+
+Things the UI may want to say
+- Dolphin, Azahar and Lichii need the Microsoft Visual C++ runtime. If it is missing, setup downloads
+  Microsoft's installer (signature checked) and Windows shows a permission prompt. If the user says no,
+  those three are listed in Failed with a sentence explaining it; running setup again asks again.
+- Lichii can't play anything until the user adds their own keys and firmware (never downloaded), and its
+  controller must be picked once in Lichii's own Controls settings (see the report: SDL bindings there
+  are tied to a controller model).
+- A verified download is kept in <root>\downloads\ after a failure or cancel so a retry doesn't fetch it
+  again; it is deleted after a successful install. <root>\tools\7zr.exe stays (used for .7z archives).

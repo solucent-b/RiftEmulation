@@ -1,0 +1,68 @@
+{
+  "id": "eclipse",
+  "name": "Eclipse",
+  "description": "Near-black OLED canvas with fine gold lines and a whisper of purple.",
+  "backdrop": {
+    "style": "starfield",
+    "intensity": 0.45,
+    "speed": 0.5
+  },
+  "colors": {
+    "bg0": "#000000",
+    "bg1": "#08060E",
+    "surface": "#0F0C18",
+    "surfaceHi": "#1B1628",
+    "stroke": "#5A4A2A",
+    "text": "#FFFFFF",
+    "textDim": "#D0C8B6",
+    "textMuted": "#98917F",
+    "primary": "#F5C451",
+    "primaryHi": "#FFE08A",
+    "onPrimary": "#0A0710",
+    "secondary": "#8E73D9",
+    "secondaryHi": "#B9A3F0",
+    "glow": "#F5C451",
+    "good": "#5BE08F",
+    "warn": "#F2A93B",
+    "danger": "#FF5F6D",
+    "backdropA": "#0E0818",
+    "backdropB": "#F5C451",
+    "backdropC": "#5B3FA8"
+  },
+  "systems": {
+    "default": [
+      "#3A2A6A",
+      "#1A1236"
+    ],
+    "Wii U": [
+      "#1F3F7A",
+      "#0E1F44"
+    ],
+    "Wii": [
+      "#7A2250",
+      "#3E0F2A"
+    ],
+    "GameCube": [
+      "#4A3490",
+      "#241A52"
+    ],
+    "Switch": [
+      "#8A2420",
+      "#4A0F10"
+    ],
+    "Switch 2": [
+      "#12606A",
+      "#093238"
+    ]
+  },
+  "shape": {
+    "cardRadius": 12,
+    "panelRadius": 10,
+    "focusRing": 3,
+    "glowRadius": 36
+  },
+  "font": {
+    "family": "Bahnschrift",
+    "titleWeight": 600
+  }
+}

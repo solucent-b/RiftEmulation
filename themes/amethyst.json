@@ -1,0 +1,68 @@
+{
+  "id": "amethyst",
+  "name": "Amethyst",
+  "description": "Soft lavender purples with a calm champagne gold.",
+  "backdrop": {
+    "style": "aurora",
+    "intensity": 0.7,
+    "speed": 0.7
+  },
+  "colors": {
+    "bg0": "#181230",
+    "bg1": "#2B2256",
+    "surface": "#3A2E6E",
+    "surfaceHi": "#4C3E8A",
+    "stroke": "#9A88D2",
+    "text": "#FFFFFF",
+    "textDim": "#E4DAF8",
+    "textMuted": "#BCAEE4",
+    "primary": "#EBD29A",
+    "primaryHi": "#F7E6BC",
+    "onPrimary": "#2B2256",
+    "secondary": "#C6A9FF",
+    "secondaryHi": "#E0CFFF",
+    "glow": "#D9B8FF",
+    "good": "#7BE0A4",
+    "warn": "#F2C46B",
+    "danger": "#FF8FA3",
+    "backdropA": "#3B2D7A",
+    "backdropB": "#C6A9FF",
+    "backdropC": "#EBD29A"
+  },
+  "systems": {
+    "default": [
+      "#7C5CC8",
+      "#4A3590"
+    ],
+    "Wii U": [
+      "#5C86D8",
+      "#34508F"
+    ],
+    "Wii": [
+      "#C860A8",
+      "#7E2F6C"
+    ],
+    "GameCube": [
+      "#8F6FE0",
+      "#523C9E"
+    ],
+    "Switch": [
+      "#D8606A",
+      "#8A2F3C"
+    ],
+    "Switch 2": [
+      "#4DB0B0",
+      "#27696E"
+    ]
+  },
+  "shape": {
+    "cardRadius": 32,
+    "panelRadius": 28,
+    "focusRing": 4,
+    "glowRadius": 56
+  },
+  "font": {
+    "family": "Segoe UI Variable Display",
+    "titleWeight": 600
+  }
+}

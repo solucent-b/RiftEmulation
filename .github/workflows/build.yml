@@ -1,0 +1,52 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      # The csproj makes Release a self-contained, compressed single file (win-x64); themes and sounds are embedded.
+      - name: Publish RiftEmulation.exe
+        run: dotnet publish src/RiftEmulation -c Release -o out/publish
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RiftEmulation
+          path: out/publish/RiftEmulation.exe
+          if-no-files-found: error
+
+  # Runs only when a v* tag is pushed: attaches the exe built above to a release.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: RiftEmulation
+          path: dist
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/RiftEmulation.exe --title "RiftEmulation $TAG" --notes-file RELEASES.md

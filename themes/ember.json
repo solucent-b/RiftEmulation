@@ -1,0 +1,23 @@
+{
+  "id": "ember",
+  "name": "Ember",
+  "description": "Dark charcoal-red with fiery orange and amber",
+  "backdrop": { "style": "embers", "intensity": 0.75, "speed": 0.9 },
+  "colors": {
+    "bg0": "#0C0606",        "bg1": "#1A0E0D",
+    "surface": "#2A1614",    "surfaceHi": "#3D221F",   "stroke": "#5A342F",
+    "text": "#FFF6F2",       "textDim": "#E0BDB3",     "textMuted": "#A88378",
+    "primary": "#FF6A2B",    "primaryHi": "#FFA061",   "onPrimary": "#1A0806",
+    "secondary": "#FFB627",  "secondaryHi": "#FFD27A",
+    "glow": "#FF6A2B",
+    "good": "#5BD66B", "warn": "#FFC233", "danger": "#FF4D4D",
+    "backdropA": "#1A0505", "backdropB": "#FF5A1F", "backdropC": "#FFB627"
+  },
+  "systems": {
+    "default": ["#C2410C", "#2A0A04"],
+    "Wii U": ["#B91C1C", "#2A0606"], "Wii": ["#9A3412", "#1F0A05"], "GameCube": ["#7C2D12", "#1C0804"],
+    "Switch": ["#D97706", "#2B1603"], "Switch 2": ["#E11D48", "#2A0410"]
+  },
+  "shape": { "cardRadius": 28, "panelRadius": 24, "focusRing": 4, "glowRadius": 48 },
+  "font": { "family": "Bahnschrift", "titleWeight": 700 }
+}

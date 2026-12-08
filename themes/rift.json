@@ -1,0 +1,26 @@
+{
+  "id": "rift",
+  "name": "Rift",
+  "description": "Midnight violet split by a seam of molten gold.",
+  "backdrop": { "style": "rift", "intensity": 0.85, "speed": 1.0 },
+  "colors": {
+    "bg0": "#09050F",        "bg1": "#1A0D30",
+    "surface": "#1D1131",    "surfaceHi": "#2C1A4B",   "stroke": "#3E2A66",
+    "text": "#FBF7FF",       "textDim": "#C7B8E3",     "textMuted": "#8C7DB0",
+    "primary": "#F4C24F",    "primaryHi": "#FFE7A6",   "onPrimary": "#1B0B30",
+    "secondary": "#9A66FF",  "secondaryHi": "#C8A6FF",
+    "glow": "#FFC845",
+    "good": "#5FE3A1", "warn": "#FFB84D", "danger": "#FF6F86",
+    "backdropA": "#5B22C9", "backdropB": "#F4B93E", "backdropC": "#B8338C"
+  },
+  "systems": {
+    "default":  ["#6A34D6", "#1E0D42"],
+    "Wii U":    ["#3D63E0", "#141448"],
+    "Wii":      ["#9A82E6", "#2A1C5C"],
+    "GameCube": ["#7C3CEB", "#250C55"],
+    "Switch":   ["#D83F86", "#3B0E40"],
+    "Switch 2": ["#E2893A", "#401236"]
+  },
+  "shape": { "cardRadius": 22, "panelRadius": 26, "focusRing": 4, "glowRadius": 56 },
+  "font": { "family": "Segoe UI Variable Display", "titleWeight": 700 }
+}

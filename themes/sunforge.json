@@ -1,0 +1,68 @@
+{
+  "id": "sunforge",
+  "name": "Sunforge",
+  "description": "Molten amber and bronze surfaces with purple sparks.",
+  "backdrop": {
+    "style": "embers",
+    "intensity": 0.8,
+    "speed": 1.2
+  },
+  "colors": {
+    "bg0": "#130B04",
+    "bg1": "#2B1808",
+    "surface": "#3B2410",
+    "surfaceHi": "#512F15",
+    "stroke": "#9A6A2E",
+    "text": "#FFF4DE",
+    "textDim": "#EED3A4",
+    "textMuted": "#C9A46E",
+    "primary": "#FFB62E",
+    "primaryHi": "#FFD670",
+    "onPrimary": "#2B1808",
+    "secondary": "#A66BFF",
+    "secondaryHi": "#CBA2FF",
+    "glow": "#FF9A1F",
+    "good": "#9AD94F",
+    "warn": "#FFD23F",
+    "danger": "#FF6B55",
+    "backdropA": "#4A2208",
+    "backdropB": "#FF9A1F",
+    "backdropC": "#8A4DFF"
+  },
+  "systems": {
+    "default": [
+      "#B8601A",
+      "#6E3408"
+    ],
+    "Wii U": [
+      "#2F6FB0",
+      "#17406E"
+    ],
+    "Wii": [
+      "#B8386A",
+      "#6E1A3E"
+    ],
+    "GameCube": [
+      "#7F4FD0",
+      "#45248A"
+    ],
+    "Switch": [
+      "#C8402A",
+      "#7A1C10"
+    ],
+    "Switch 2": [
+      "#2A9A7A",
+      "#14594A"
+    ]
+  },
+  "shape": {
+    "cardRadius": 24,
+    "panelRadius": 20,
+    "focusRing": 5,
+    "glowRadius": 60
+  },
+  "font": {
+    "family": "Georgia",
+    "titleWeight": 700
+  }
+}

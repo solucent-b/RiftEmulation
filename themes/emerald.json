@@ -1,0 +1,23 @@
+{
+  "id": "emerald",
+  "name": "Emerald",
+  "description": "Deep forest teal-black with emerald green and warm gold",
+  "backdrop": { "style": "aurora", "intensity": 0.8, "speed": 1.0 },
+  "colors": {
+    "bg0": "#04100D",        "bg1": "#0A1F1A",
+    "surface": "#12302A",    "surfaceHi": "#1A4038",   "stroke": "#2A5A4E",
+    "text": "#F2FBF7",       "textDim": "#B5D3C8",     "textMuted": "#7FA196",
+    "primary": "#2FD08A",    "primaryHi": "#6BEBB4",   "onPrimary": "#04100D",
+    "secondary": "#E8B84A",  "secondaryHi": "#F5D98A",
+    "glow": "#2FD08A",
+    "good": "#3DDC84", "warn": "#F5B301", "danger": "#FF5C5C",
+    "backdropA": "#03201A", "backdropB": "#22C58A", "backdropC": "#E8B84A"
+  },
+  "systems": {
+    "default": ["#1F8F66", "#06261C"],
+    "Wii U": ["#1C7F8C", "#062A30"], "Wii": ["#2E7D5B", "#0A2A1F"], "GameCube": ["#8A6A1E", "#2A1E06"],
+    "Switch": ["#2A9D8F", "#073530"], "Switch 2": ["#C29A2E", "#2B2006"]
+  },
+  "shape": { "cardRadius": 28, "panelRadius": 24, "focusRing": 4, "glowRadius": 48 },
+  "font": { "family": "Segoe UI Variable Display", "titleWeight": 700 }
+}

@@ -1,0 +1,1 @@
+READY: Backdrop.cs, Scenes.cs, TextureKit.cs (namespace RiftEmulation.Backdrops) verified 2026-12-06: builds standalone, 7 styles render, ~2-3% CPU at 30 Hz, Paused ~0%.

@@ -1,0 +1,9 @@
+Wii games on an Xbox controller (Wii Remote + Nunchuk)
+Left stick = move (Nunchuk stick). LT = Z. LB = C.
+A / B = Wii Remote A / B. X = button 1. Y = button 2. Menu = +. View = -. View+Menu together = Home.
+D-pad = D-pad. Right stick = swing (up/down/left/right). RB = thrust (swing forward).
+Hold RT + right stick = move the pointer (bow, menus). Hold left-stick click + right stick = tilt.
+Right-stick click = shake Nunchuk. Switch the controller on before starting.
+
+GameCube games: buttons by name (A, B, X, Y), RB = Z, LT / RT = L / R, Menu = Start,
+left stick = main stick, right stick = C-stick, D-pad = D-pad.
