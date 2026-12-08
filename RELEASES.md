@@ -1,5 +1,17 @@
 # Releases
 
+## v1.1.0
+
+- Keyboard and mouse: start a game with no controller switched on and it is set up for the keyboard instead. Your controller setup comes back untouched the next time a controller is on.
+- One keyboard layout on every system: W A S D to move, arrow keys for the right stick, I J K L for the face buttons, Q / E and U / O for the shoulders and triggers, Enter for Start. On Wii the mouse is the pointer.
+- New Options > Controls page showing the controller and keyboard buttons for every system.
+- Hold Esc for 1.5 seconds to quit a game from the keyboard.
+
+Known limits:
+
+- Switch 2 (Lichii) keeps its own controls and is not switched automatically.
+- A controller switched on in the middle of a game is picked up the next time you start one.
+
 ## v1.0.0
 
 First release.

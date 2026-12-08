@@ -173,6 +173,11 @@ namespace RiftEmulation
                     return;
                 }
 
+                // No controller switched on: the emulator is set up for the keyboard (and mouse) instead.
+                bool keyboard = _pad.ConnectedCount == 0;
+                InputSetup.Prepare(em, !keyboard, Log);
+                SetRunHint(keyboard);
+
                 Play(SfxEvent.Launch);
                 _starting = true;
                 ShowRunOverlay(g);
@@ -206,7 +211,7 @@ namespace RiftEmulation
                 _starting = false;
                 _pad.ComboEnabled = true;
                 _state.LastFocused = g.FileName;
-                RunState.Text = "Now playing";
+                RunState.Text = keyboard ? "Now playing with keyboard controls" : "Now playing";
                 SpinnerRotate.BeginAnimation(RotateTransform.AngleProperty, null);
                 Spinner.Visibility = Visibility.Collapsed;
                 UpdateBackdropPause();
@@ -453,7 +458,7 @@ namespace RiftEmulation
             else
             {
                 PadDot.SetResourceReference(Shape.FillProperty, "WarnBrush");
-                PadText.Text = "Turn on your controller";
+                PadText.Text = "No controller: keyboard controls";
                 if (_padPulse == null)
                 {
                     var sb = new Storyboard { RepeatBehavior = RepeatBehavior.Forever };
@@ -487,14 +492,34 @@ namespace RiftEmulation
             QuitHint.Children.Add(Glyph("menu", 28, false, 8));
             QuitHint.Children.Add(Label("to quit a game", 10));
 
-            RunHint.Children.Add(Label("Hold", 0, 19, "TextDimBrush"));
-            RunHint.Children.Add(Glyph("view", 30, false, 10));
-            RunHint.Children.Add(Label("+", 8, 19, "TextDimBrush"));
-            RunHint.Children.Add(Glyph("menu", 30, false, 8));
-            RunHint.Children.Add(Label("on your controller to quit the game", 10, 19, "TextDimBrush"));
+            SetRunHint(false);
 
             EmptyHint.Children.Add(Hint("Y", "Refresh"));
             EmptyHint.Children.Add(Hint("menu", "Options"));
+        }
+
+        /// <summary>How to get back to the shelf, for whichever input the game was started with.</summary>
+        private void SetRunHint(bool keyboard)
+        {
+            RunHint.Children.Clear();
+            RunHint.Children.Add(Label("Hold", 0, 19, "TextDimBrush"));
+            if (keyboard)
+            {
+                var cap = new Border { CornerRadius = new CornerRadius(7), BorderThickness = new Thickness(1.5), Padding = new Thickness(10, 2, 10, 3), Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+                cap.SetResourceReference(Border.BorderBrushProperty, "TextDimBrush");
+                var t = new TextBlock { Text = "Esc", FontSize = 17, FontWeight = FontWeights.SemiBold };
+                t.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+                cap.Child = t;
+                RunHint.Children.Add(cap);
+                RunHint.Children.Add(Label("on your keyboard to quit the game", 10, 19, "TextDimBrush"));
+            }
+            else
+            {
+                RunHint.Children.Add(Glyph("view", 30, false, 10));
+                RunHint.Children.Add(Label("+", 8, 19, "TextDimBrush"));
+                RunHint.Children.Add(Glyph("menu", 30, false, 8));
+                RunHint.Children.Add(Label("on your controller to quit the game", 10, 19, "TextDimBrush"));
+            }
         }
 
         private static TextBlock Label(string text, double left, double size = 17, string key = "TextMutedBrush")

@@ -43,7 +43,11 @@ namespace RiftEmulation
         [DllImport("xinput1_4.dll", EntryPoint = "XInputGetState")]
         private static extern uint XInputGetState(uint dwUserIndex, out XInputState pState);
 
+        [DllImport("user32.dll")]
+        private static extern short GetAsyncKeyState(int vKey);
+
         private const uint ERROR_SUCCESS = 0;
+        private const int VK_ESCAPE = 0x1B;
 
         public const ushort DPadUp = 0x0001, DPadDown = 0x0002, DPadLeft = 0x0004, DPadRight = 0x0008,
                             StartBtn = 0x0010, BackBtn = 0x0020, A = 0x1000, B = 0x2000, X = 0x4000, Y = 0x8000;
@@ -70,6 +74,7 @@ namespace RiftEmulation
         private TimeSpan _nextRepeat;
         private TimeSpan? _comboSince;
         private bool _comboFired;
+        private bool _escHeld;
 
         public event Action<Command>? CommandRaised;
         public event Action<int>? ConnectedCountChanged;
@@ -92,8 +97,10 @@ namespace RiftEmulation
 
         private void Poll()
         {
-            if (!_available) return;
             TimeSpan now = _clock.Elapsed;
+            // Keyboard players quit a game by holding Esc (read system-wide, like the controller combo).
+            _escHeld = ComboEnabled && (GetAsyncKeyState(VK_ESCAPE) & 0x8000) != 0;
+            if (!_available) { Process(0, now); return; }
             ushort buttons = 0;
             int count = 0;
 
@@ -104,8 +111,8 @@ namespace RiftEmulation
                 uint rc;
                 XInputState st;
                 try { rc = XInputGetState(i, out st); }
-                catch (DllNotFoundException) { _available = false; SetCount(0); return; }
-                catch (EntryPointNotFoundException) { _available = false; SetCount(0); return; }
+                catch (DllNotFoundException) { _available = false; SetCount(0); Process(0, now); return; }
+                catch (EntryPointNotFoundException) { _available = false; SetCount(0); Process(0, now); return; }
 
                 if (rc != ERROR_SUCCESS)
                 {
@@ -162,7 +169,7 @@ namespace RiftEmulation
             if (buttons != 0) Activity?.Invoke();
 
             // --- quit combo (works even when the launcher is in the background) ---
-            bool combo = (buttons & (StartBtn | BackBtn)) == (StartBtn | BackBtn);
+            bool combo = (buttons & (StartBtn | BackBtn)) == (StartBtn | BackBtn) || _escHeld;
             if (ComboEnabled && combo)
             {
                 _comboSince ??= now;

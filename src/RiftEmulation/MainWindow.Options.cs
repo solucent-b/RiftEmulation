@@ -246,7 +246,7 @@ namespace RiftEmulation
             MenuHints.Children.Clear();
             string? lr = p.HintLR ?? (p.Id == "sound" ? "Change" : null);
             if (lr != null) MenuHints.Children.Add(Hint("lr", lr, 17));
-            MenuHints.Children.Add(Hint("A", p.HintA ?? (p.Id == "themes" ? "Keep" : "Select"), 17));
+            if (p.HintA != "") MenuHints.Children.Add(Hint("A", p.HintA ?? (p.Id == "themes" ? "Keep" : "Select"), 17));
             if (p.HintB != "") MenuHints.Children.Add(Hint("B", p.HintB ?? (p.Id == "themes" ? "Undo" : "Back"), 17));
         }
 
@@ -313,6 +313,8 @@ namespace RiftEmulation
             p.Rows.Add(MenuRow(IconGame, "Emulators",
                 () => _installing ? "Installing…" : $"{Installer.Catalog.Count(c => Installer.IsInstalled(c.Id))} of {Installer.Catalog.Count} installed",
                 () => { Play(SfxEvent.Select); ShowPage(EmulatorsPage(fromOptions: true), 1); }));
+            p.Rows.Add(MenuRow("\uE765", "Controls", () => _pad.ConnectedCount > 0 ? "Controller" : "Keyboard",
+                () => { Play(SfxEvent.Select); ShowPage(ControlsPage(), 1); }));
             p.Rows.Add(MenuRow(IconFolder, "Games folder", () => ShortFolder(_settings.GameFolders.FirstOrDefault()),
                 () => { Play(SfxEvent.Select); ShowPage(GamesFolderOptionsPage(), 1); }));
             p.Rows.Add(MenuRow("", "Refresh games", null, () => { CloseMenu(false); Play(SfxEvent.Refresh); Refresh(announce: true); }));
@@ -574,6 +576,73 @@ namespace RiftEmulation
             s.MaxHeight = 44;
             sp.Children.Add(s);
             return sp;
+        }
+
+        // =====================================================================
+        // Controls: what each button is on a controller and on the keyboard
+        // =====================================================================
+
+        private int _controlsIndex = 1;
+
+        private Page ControlsPage()
+        {
+            bool pad = _pad.ConnectedCount > 0;
+            var p = new Page
+            {
+                Id = "controls", Title = "Controls", Index = _controlsIndex,
+                Subtitle = "Games use your Xbox controller when one is switched on. With no controller, they start with keyboard and mouse controls instead.",
+            };
+            p.Back = () => { Play(SfxEvent.Back); _controlsIndex = 1; BackToMain(); };
+            p.Rows.Add(InfoRow("\uE765", pad ? "Controller connected" : "No controller connected",
+                pad ? "The next game you start will use your controller." : "The next game you start will use the keyboard and mouse.",
+                pad ? "GoodBrush" : "WarnBrush"));
+            foreach (var g in InputSetup.Groups)
+            {
+                var group = g;
+                p.Rows.Add(MenuRow(IconGame, g.Title, () => group.Emulator, () =>
+                {
+                    Play(SfxEvent.Select);
+                    _controlsIndex = p.Index;
+                    ShowPage(ControlsDetailPage(group), 1);
+                }));
+            }
+            return p;
+        }
+
+        private Page ControlsDetailPage(ControlGroup g)
+        {
+            var p = new Page { Id = "controls-detail", Title = g.Title, Subtitle = g.Emulator, Crumb = "CONTROLS", HintA = "" };
+            p.Back = () => { Play(SfxEvent.Back); ShowPage(ControlsPage(), -1); };
+            if (g.Lines.Count > 0) p.Rows.Add(ControlRow("", "CONTROLLER", "KEYBOARD", header: true));
+            foreach (var l in g.Lines) p.Rows.Add(ControlRow(l.Action, l.Pad, l.Keys, header: false));
+            if (g.Note.Length > 0)
+            {
+                var note = InfoRow(IconCheck, "Good to know", g.Note);
+                note.Height = 104;
+                p.Rows.Add(note);
+            }
+            if (p.Rows.Count > 1 && g.Lines.Count > 0) p.Index = 1;
+            return p;
+        }
+
+        private Row ControlRow(string action, string pad, string keys, bool header)
+        {
+            var r = new Row { Height = header ? 40 : 54 };
+            var g = new Grid { Margin = new Thickness(26, 0, 22, 0), Background = Brushes.Transparent };
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(196) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(178) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            var a = T(r, action, 18, "TextBrush", FontWeights.SemiBold);
+            var c = T(r, pad, header ? 13 : 17, header ? "TextMutedBrush" : "TextDimBrush", header ? FontWeights.Bold : null);
+            var k = T(r, keys, header ? 13 : 17, header ? "TextMutedBrush" : "PrimaryHiBrush", header ? FontWeights.Bold : FontWeights.SemiBold);
+            Grid.SetColumn(c, 1);
+            Grid.SetColumn(k, 2);
+            g.Children.Add(a);
+            g.Children.Add(c);
+            g.Children.Add(k);
+            r.Visual = g;
+            r.Accept = () => Play(SfxEvent.MoveEdge, 1f, 0.5f);
+            return r;
         }
 
         // =====================================================================

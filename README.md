@@ -17,6 +17,7 @@ RiftEmulation is only the launcher. It includes no games, keys or firmware.
 - **Systems:** Wii U, Wii, GameCube, Nintendo 3DS (decrypted games), Switch 2, PSP, and 26 classic systems including NES, SNES, Nintendo 64, Game Boy, Nintendo DS, Sega Genesis, Dreamcast, PlayStation and arcade.
 - **Folders:** PlayStation, PSP, Dreamcast and arcade games go in their own subfolder of the games folder (`PlayStation`, `PSP`, `Dreamcast`, `Arcade`).
 - **Switch 2:** choose your controller once in Lichii's Controls settings. The other emulators are mapped automatically.
+- **No controller?** Games start with keyboard and mouse controls when no controller is switched on: W A S D to move, I J K L for the face buttons, Enter for Start, hold Esc to quit. Options > Controls lists every button for each system.
 - **Incompatible games** stay on the shelf with the reason they can't be played.
 - **Where it lives:** `%LOCALAPPDATA%\RiftEmulation`. Put an empty `portable.txt` next to the exe to keep everything in that folder instead.
 - **Themes and sounds** are in the Options menu.
