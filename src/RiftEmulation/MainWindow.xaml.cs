@@ -84,9 +84,9 @@ namespace RiftEmulation
             {
                 IsActive = () => IsActive && WindowState != WindowState.Minimized,
             };
-            _pad.CommandRaised += c => { HideCursor(); Dispatch(c); };
-            _pad.Activity += HideCursor;
-            _pad.ConnectedCountChanged += n => UpdatePadPill(n, announce: _uptime.Elapsed.TotalSeconds > 2);
+            _pad.CommandRaised += c => { HideCursor(); SetInputMode(false); Dispatch(c); };
+            _pad.Activity += () => { HideCursor(); SetInputMode(false); };
+            _pad.ConnectedCountChanged += n => { SetInputMode(n == 0); UpdatePadPill(n, announce: _uptime.Elapsed.TotalSeconds > 2); };
             _pad.ComboHeld += OnQuitCombo;
 
             _clockTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
@@ -106,6 +106,9 @@ namespace RiftEmulation
             PreviewKeyDown += OnPreviewKeyDown;
             PreviewMouseMove += OnPreviewMouseMove;
             PreviewMouseWheel += OnMouseWheel;
+            PreviewMouseDown += (_, _) => { if (_opt.Script == null) { ShowCursor(); SetInputMode(true); } };
+            // right-click goes back, like B on a controller
+            PreviewMouseRightButtonUp += (_, e) => { if (_menuOpen || _dialogOpen) { e.Handled = true; Dispatch(Command.Back); } };
             Closing += OnClosing;
             StateChanged += (_, _) => UpdateBackdropPause();
 
@@ -126,6 +129,7 @@ namespace RiftEmulation
             UpdateClock();
             _clockTimer.Start();
             UpdatePadPill(0, announce: false);
+            RefreshHints();
             UpdateScale();
             try { Refresh(announce: false, initial: true); }
             catch (Exception ex) { ShowError(ex); }
@@ -287,14 +291,33 @@ namespace RiftEmulation
             if (HandleKey(key)) { e.Handled = true; HideCursor(); }
         }
 
+        /// <summary>True while the last input came from the keyboard or mouse: hints then show keys instead of controller buttons.</summary>
+        private bool _kbm = true;
+
+        private void SetInputMode(bool keyboardAndMouse)
+        {
+            if (_kbm == keyboardAndMouse) return;
+            _kbm = keyboardAndMouse;
+            RefreshHints();
+        }
+
+        private string RefreshKey => _kbm ? "F5" : "Y";
+
         /// <summary>Keyboard → the same commands the controller raises.</summary>
         private bool HandleKey(Key key)
         {
+            bool known = key is Key.Left or Key.Right or Key.Up or Key.Down or Key.A or Key.D or Key.W or Key.S
+                or Key.Enter or Key.Space or Key.Back or Key.Escape or Key.F5 or Key.F11;
+            if (known) SetInputMode(true);
             switch (key)
             {
+                case Key.A:
                 case Key.Left: Dispatch(Command.Left); return true;
+                case Key.D:
                 case Key.Right: Dispatch(Command.Right); return true;
+                case Key.W:
                 case Key.Up: Dispatch(Command.Up); return true;
+                case Key.S:
                 case Key.Down: Dispatch(Command.Down); return true;
                 case Key.Enter:
                 case Key.Space: Dispatch(Command.Accept); return true;
@@ -317,13 +340,14 @@ namespace RiftEmulation
             bool first = double.IsNaN(_lastMouse.X);
             _realMouseMove = !first && (Math.Abs(p.X - _lastMouse.X) > 3 || Math.Abs(p.Y - _lastMouse.Y) > 3);
             if (first || _realMouseMove) _lastMouse = p;
-            if (_realMouseMove) ShowCursor();
+            if (_realMouseMove) { ShowCursor(); SetInputMode(true); }
         }
 
         private void OnMouseWheel(object sender, MouseWheelEventArgs e)
         {
             e.Handled = true;
             ShowCursor();
+            if (_opt.Script == null) SetInputMode(true);
             if (_menuOpen) Dispatch(e.Delta > 0 ? Command.Up : Command.Down);
             else if (!AnyOverlay) Dispatch(e.Delta > 0 ? Command.Left : Command.Right);
         }

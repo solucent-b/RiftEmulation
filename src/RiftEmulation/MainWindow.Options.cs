@@ -479,12 +479,26 @@ namespace RiftEmulation
                 g.Children.Add(Labels(r, "Volume", "How loud the sound effects are"));
                 var right = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
                 var pips = new List<Border>();
+                // the bars are also a slider for the mouse: click one to set that level
+                var bar = new StackPanel { Orientation = Orientation.Horizontal, Background = Brushes.Transparent, Height = 44 };
                 for (int i = 0; i < 10; i++)
                 {
-                    var b = new Border { Width = 9, Height = 12 + i * 2.2, CornerRadius = new CornerRadius(3), Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Bottom };
+                    var b = new Border { Width = 9, Height = 12 + i * 2.2, CornerRadius = new CornerRadius(3), Margin = new Thickness(0, 0, 5, 6), VerticalAlignment = VerticalAlignment.Bottom };
                     pips.Add(b);
-                    right.Children.Add(b);
+                    bar.Children.Add(b);
                 }
+                bar.MouseLeftButtonUp += (_, e) =>
+                {
+                    e.Handled = true;
+                    int nv = Math.Clamp((int)(e.GetPosition(bar).X / 14) + 1, 1, 10) * 10;
+                    if (nv == VolumePct()) return;
+                    Sfx.Volume = nv / 100f;
+                    _settings.Volume = nv / 100.0;
+                    QueueSave();
+                    RefreshRowStates();
+                    Play(SfxEvent.Toggle, 0.8f + nv / 100f * 0.5f, 0.55f);
+                };
+                right.Children.Add(bar);
                 var num = T(r, "", 20, "TextBrush", FontWeights.SemiBold);
                 num.Width = 46;
                 num.TextAlignment = TextAlignment.Right;
@@ -531,6 +545,14 @@ namespace RiftEmulation
                 name.TextAlignment = TextAlignment.Center;
                 var rr = T(r, "", 14, "TextMutedBrush"); rr.FontFamily = (FontFamily)FindResource("IconFont");
                 right.Children.Add(l); right.Children.Add(name); right.Children.Add(rr);
+                // the arrows can be clicked
+                foreach (var (arrow, dir) in new[] { (l, -1), (rr, 1) })
+                {
+                    int d = dir;
+                    arrow.Padding = new Thickness(10);
+                    arrow.Background = Brushes.Transparent;
+                    arrow.MouseLeftButtonUp += (_, e) => { e.Handled = true; r.Adjust?.Invoke(d); };
+                }
                 Grid.SetColumn(right, 1);
                 g.Children.Add(right);
                 r.Update = () =>

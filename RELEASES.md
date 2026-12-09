@@ -6,6 +6,8 @@
 - One keyboard layout on every system: W A S D to move, arrow keys for the right stick, I J K L for the face buttons, Q / E and U / O for the shoulders and triggers, Enter for Start. On Wii the mouse is the pointer.
 - New Options > Controls page showing the controller and keyboard buttons for every system.
 - Hold Esc for 1.5 seconds to quit a game from the keyboard.
+- The launcher shows keyboard keys instead of controller buttons while you use the keyboard or mouse, and switches back as soon as you touch the controller.
+- Every button hint can be clicked, right-click goes back, and the volume bars and sound pack arrows work with the mouse.
 
 Known limits:
 

@@ -288,7 +288,7 @@
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <Grid Width="38" Height="38">
                                         <Ellipse Fill="{DynamicResource OnPrimaryBrush}"/>
-                                        <TextBlock Text="A" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,1"/>
+                                        <TextBlock x:Name="DialogOkGlyph" Text="A" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,1"/>
                                     </Grid>
                                     <TextBlock Text="Got it" FontFamily="{DynamicResource DisplayFont}" FontSize="21" FontWeight="{DynamicResource TitleWeight}"
                                                Foreground="{DynamicResource OnPrimaryBrush}" Margin="12,0,0,2" VerticalAlignment="Center"/>

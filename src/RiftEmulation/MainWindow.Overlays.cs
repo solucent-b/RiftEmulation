@@ -169,7 +169,7 @@ namespace RiftEmulation
                 {
                     NotReady(g, "Game file is missing",
                         "This file isn't where it used to be:\n" + g.Path,
-                        "Press Y to refresh the list.", DialogKind.Error);
+                        $"Press {RefreshKey} to refresh the list.", DialogKind.Error);
                     return;
                 }
 
@@ -482,20 +482,66 @@ namespace RiftEmulation
 
         private void BuildHints()
         {
+            HintBar.Children.Clear();
             HintBar.Children.Add(Hint("A", "Play"));
             HintBar.Children.Add(Hint("Y", "Refresh"));
             HintBar.Children.Add(Hint("menu", "Options"));
 
+            QuitHint.Children.Clear();
             QuitHint.Children.Add(Label("Hold", 0));
-            QuitHint.Children.Add(Glyph("view", 28, false, 10));
-            QuitHint.Children.Add(Label("+", 8));
-            QuitHint.Children.Add(Glyph("menu", 28, false, 8));
+            if (_kbm) QuitHint.Children.Add(KeyCap("Esc", 10, false));
+            else
+            {
+                QuitHint.Children.Add(Glyph("view", 28, false, 10));
+                QuitHint.Children.Add(Label("+", 8));
+                QuitHint.Children.Add(Glyph("menu", 28, false, 8));
+            }
             QuitHint.Children.Add(Label("to quit a game", 10));
 
-            SetRunHint(false);
+            if (_session == null && !_starting) SetRunHint(_kbm);
 
+            EmptyHint.Children.Clear();
             EmptyHint.Children.Add(Hint("Y", "Refresh"));
             EmptyHint.Children.Add(Hint("menu", "Options"));
+        }
+
+        /// <summary>Swaps every button hint between controller glyphs and keyboard keys.</summary>
+        private void RefreshHints()
+        {
+            BuildHints();
+            if (_page != null) BuildMenuHints(_page);
+            foreach (var t in new[] { PlayGlyphText, DialogOkGlyph })
+            {
+                t.Text = _kbm ? "\uE751" : "A"; // the Enter key symbol
+                if (_kbm) t.FontFamily = (FontFamily)FindResource("IconFont");
+                else t.ClearValue(TextBlock.FontFamilyProperty);
+            }
+            if (_scan != null && _cards.Count == 0) UpdateEmptyState();
+        }
+
+        /// <summary>A keyboard key drawn as a small rounded cap.</summary>
+        private static Border KeyCap(string text, double left, bool primary)
+        {
+            var cap = new Border
+            {
+                CornerRadius = new CornerRadius(7), BorderThickness = new Thickness(1.5), Padding = new Thickness(9, 2, 9, 3), MinWidth = 32, Height = 30,
+                Margin = new Thickness(left, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
+            };
+            var t = new TextBlock { Text = text, FontSize = 15, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            if (primary)
+            {
+                cap.SetResourceReference(Border.BackgroundProperty, "PrimaryGradBrush");
+                cap.BorderThickness = new Thickness(0);
+                cap.Padding = new Thickness(10.5, 3.5, 10.5, 4.5);
+                t.SetResourceReference(TextBlock.ForegroundProperty, "OnPrimaryBrush");
+            }
+            else
+            {
+                cap.SetResourceReference(Border.BorderBrushProperty, "TextMutedBrush");
+                t.SetResourceReference(TextBlock.ForegroundProperty, "TextDimBrush");
+            }
+            cap.Child = t;
+            return cap;
         }
 
         /// <summary>How to get back to the shelf, for whichever input the game was started with.</summary>
@@ -505,12 +551,7 @@ namespace RiftEmulation
             RunHint.Children.Add(Label("Hold", 0, 19, "TextDimBrush"));
             if (keyboard)
             {
-                var cap = new Border { CornerRadius = new CornerRadius(7), BorderThickness = new Thickness(1.5), Padding = new Thickness(10, 2, 10, 3), Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-                cap.SetResourceReference(Border.BorderBrushProperty, "TextDimBrush");
-                var t = new TextBlock { Text = "Esc", FontSize = 17, FontWeight = FontWeights.SemiBold };
-                t.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-                cap.Child = t;
-                RunHint.Children.Add(cap);
+                RunHint.Children.Add(KeyCap("Esc", 10, false));
                 RunHint.Children.Add(Label("on your keyboard to quit the game", 10, 19, "TextDimBrush"));
             }
             else
@@ -531,11 +572,29 @@ namespace RiftEmulation
 
         private FrameworkElement Hint(string glyph, string label, double size = 18)
         {
-            var sp = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(30, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-            sp.Children.Add(Glyph(glyph, 32, glyph == "A", 0));
+            // Every hint is also a button: click it to do what it says.
+            var sp = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(30, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Background = Brushes.Transparent, Cursor = System.Windows.Input.Cursors.Hand };
+            void Click(FrameworkElement el, Command c) => el.MouseLeftButtonUp += (_, e) => { e.Handled = true; Dispatch(c); };
+            if (!_kbm) sp.Children.Add(Glyph(glyph, 32, glyph == "A", 0));
+            else if (glyph == "lr")
+            {
+                var l = KeyCap("\u2190", 0, false); Click(l, Command.Left);
+                var r = KeyCap("\u2192", 6, false); Click(r, Command.Right);
+                sp.Children.Add(l);
+                sp.Children.Add(r);
+            }
+            else sp.Children.Add(KeyCap(glyph switch { "A" => "Enter", "B" => "Esc", "Y" => "F5", "menu" => "Esc", _ => glyph }, 0, glyph == "A"));
             var tb = new TextBlock { Text = label, FontSize = size, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(11, 0, 0, 1) };
             tb.SetResourceReference(TextBlock.ForegroundProperty, "TextDimBrush");
             sp.Children.Add(tb);
+            switch (glyph)
+            {
+                case "A": Click(sp, Command.Accept); break;
+                case "B": Click(sp, Command.Back); break;
+                case "Y": Click(sp, Command.Refresh); break;
+                case "menu": Click(sp, Command.Menu); break;
+                default: sp.Cursor = null; break;
+            }
             return sp;
         }
 

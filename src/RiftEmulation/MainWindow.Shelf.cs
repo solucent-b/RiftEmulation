@@ -480,8 +480,8 @@ namespace RiftEmulation
                 EmptyIcon.Text = "";
                 EmptyTitle.Text = "No games found";
                 EmptyBody.Text = (missing
-                        ? "The games folder doesn't exist yet. Create it, put your games inside, then press Y to look again."
-                        : "Put your game files in this folder, then press Y to look again.")
+                        ? $"The games folder doesn't exist yet. Create it, put your games inside, then press {RefreshKey} to look again."
+                        : $"Put your game files in this folder, then press {RefreshKey} to look again.")
                     + (exts.Count > 0 ? $"\nRiftEmulation can play {JoinNice(exts)} files." : "");
                 var foldered = _scan.Emulators.FirstOrDefault(e => e.FolderExtensions.Count > 0 && e.System.Length > 0);
                 if (foldered != null)
