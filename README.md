@@ -21,6 +21,7 @@ RiftEmulation is only the launcher. It includes no games, keys or firmware.
 - **Incompatible games** stay on the shelf with the reason they can't be played.
 - **Where it lives:** `%LOCALAPPDATA%\RiftEmulation`. Put an empty `portable.txt` next to the exe to keep everything in that folder instead.
 - **Themes and sounds** are in the Options menu.
+- **Updates** install themselves: when a newer release is out, it downloads in the background and is used the next time you open RiftEmulation. Put an empty `no-auto-update.txt` next to the exe to turn this off.
 
 ## Build
 

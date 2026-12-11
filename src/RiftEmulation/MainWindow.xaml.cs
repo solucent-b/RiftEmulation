@@ -137,6 +137,7 @@ namespace RiftEmulation
             Activate();
             PlayIntro();
             if (!string.IsNullOrEmpty(_opt.Script)) _ = RunScript(_opt.Script!);
+            else _ = Updater.RunAsync(v => Dispatcher.InvokeAsync(() => ShowToast($"Updated to {v}. It starts next time you open RiftEmulation.")), Log);
         }
 
         private void UpdateScale()

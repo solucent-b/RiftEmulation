@@ -3,7 +3,7 @@ name: Build
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    paths-ignore: ['**.md']
   pull_request:
   workflow_dispatch:
 
@@ -13,6 +13,8 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -20,9 +22,18 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      # Major.minor come from the csproj; the patch number is this workflow's run number, so every build is newer than the last.
+      - name: Work out the version
+        id: version
+        shell: pwsh
+        run: |
+          if (-not ((Get-Content src/RiftEmulation/RiftEmulation.csproj -Raw) -match '<Version>(\d+)\.(\d+)')) { throw "No <Version> in the csproj" }
+          "version=$($Matches[1]).$($Matches[2]).$env:GITHUB_RUN_NUMBER" >> $env:GITHUB_OUTPUT
+
       # The csproj makes Release a self-contained, compressed single file (win-x64); themes and sounds are embedded.
+      # RiftUpdateRepo turns on self-update from this repo's releases (local builds leave it off).
       - name: Publish RiftEmulation.exe
-        run: dotnet publish src/RiftEmulation -c Release -o out/publish
+        run: dotnet publish src/RiftEmulation -c Release -o out/publish -p:Version=${{ steps.version.outputs.version }} -p:RiftUpdateRepo=${{ github.repository }}
 
       - uses: actions/upload-artifact@v4
         with:
@@ -30,9 +41,9 @@ jobs:
           path: out/publish/RiftEmulation.exe
           if-no-files-found: error
 
-  # Runs only when a v* tag is pushed: attaches the exe built above to a release.
+  # Every push to main becomes a release. Installed copies pick it up the next time they start.
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -48,5 +59,7 @@ jobs:
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" dist/RiftEmulation.exe --title "RiftEmulation $TAG" --notes-file RELEASES.md
+          TAG: v${{ needs.build.outputs.version }}
+        run: |
+          git log -1 --format=%B > notes.md
+          gh release create "$TAG" dist/RiftEmulation.exe --target "$GITHUB_SHA" --title "RiftEmulation $TAG" --notes-file notes.md --latest

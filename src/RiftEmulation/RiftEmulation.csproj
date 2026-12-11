@@ -27,6 +27,11 @@
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
 
+  <!-- Set only by the GitHub workflow (-p:RiftUpdateRepo=owner/repo): turns on self-update from that repo's releases. -->
+  <ItemGroup Condition="'$(RiftUpdateRepo)' != ''">
+    <AssemblyMetadata Include="RiftUpdateRepo" Value="$(RiftUpdateRepo)" />
+  </ItemGroup>
+
   <ItemGroup>
     <Resource Include="RiftEmulation.ico" />
     <!-- Built-in themes and sound packs; files on disk in <root>\themes and <root>\sounds add to / override them. -->
