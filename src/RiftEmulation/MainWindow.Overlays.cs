@@ -176,6 +176,7 @@ namespace RiftEmulation
                 // No controller switched on: the emulator is set up for the keyboard (and mouse) instead.
                 bool keyboard = _pad.ConnectedCount == 0;
                 InputSetup.Prepare(em, !keyboard, Log);
+                WiiUKeys.Import(em, g.Path, Log); // encrypted .wud/.wux: copy the .key beside it into Cemu's keys.txt
                 SetRunHint(keyboard);
 
                 Play(SfxEvent.Launch);

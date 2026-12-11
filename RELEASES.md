@@ -1,5 +1,9 @@
 # Releases
 
+## v1.1.1
+
+- Wii U disc images (.wud / .wux) with a .key file beside them now play. Put Game.key next to Game.wud and RiftEmulation adds the disc key to Cemu when the game starts, so Cemu no longer says it could not decrypt the game.
+
 ## v1.1.0
 
 - Keyboard and mouse: start a game with no controller switched on and it is set up for the keyboard instead. Your controller setup comes back untouched the next time a controller is on.
