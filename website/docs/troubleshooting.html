@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting &amp; FAQ - RiftEmulation docs</title>
+  <meta name="description" content="Fixes for common RiftEmulation problems: the Windows warning, missing games, Incompatible games, failed downloads, controllers, and answers to frequently asked questions.">
+  <meta name="theme-color" content="#121016">
+  <link rel="icon" href="../assets/img/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-site-header></header>
+
+<div class="docs-shell">
+  <aside class="docs-sidebar" data-docs-sidebar aria-label="Documentation menu"></aside>
+
+  <main id="main" class="docs-main">
+    <article class="prose">
+      <h1>Troubleshooting &amp; FAQ</h1>
+      <p class="page-lead">Most problems come down to a file in the wrong folder, an emulator that is not installed yet, or a download that was interrupted.</p>
+
+      <h2>Windows warns about an unknown publisher</h2>
+      <p>This is expected. The exe is not code-signed, so Windows SmartScreen cannot tell who published it. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. The reasons and screenshots are on <a href="installation.html#the-unknown-publisher-warning">Install &amp; first run</a>.</p>
+      <p>If your browser will not keep the download, or antivirus software removes it, download it again from the <a href="https://github.com/solucent-b/RiftEmulation/releases/latest" target="_blank" rel="noopener">official releases page</a> and allow it. Some antivirus programs are cautious with new, unsigned programs, and also with freshly unpacked emulator files. If you want to be certain what you are running, <a href="building.html">build it from source</a>.</p>
+
+      <h2>My game is not on the shelf</h2>
+      <p>Work down this list.</p>
+      <ol class="steps">
+        <li><h4>Refresh</h4><p>RiftEmulation looks at the folder when it starts and when you refresh. Press <span class="pill">Y</span> or <kbd>F5</kbd> after adding files. A toast says "Found {n} games".</p></li>
+        <li><h4>Check the folder</h4><p>Open Options &rarr; <strong>Games folder</strong> and make sure it is the folder you meant. <strong>Open games folder</strong> shows it in File Explorer. If it says "Games folder not found", the folder does not exist yet.</p></li>
+        <li><h4>Check how deep the file is</h4><p>RiftEmulation reads the games folder and <strong>one level</strong> of subfolders. A game three folders down is not seen. Move it up.</p></li>
+        <li><h4>Check the file type</h4><p>The file must be one of the types in <a href="games-folder.html#systems-and-file-types">Systems and file types</a>. A zip counts only if it holds one of those files, and arcade sets must be in the <code>Arcade</code> folder.</p></li>
+        <li><h4>Check the subfolder</h4><p>PlayStation, PSP, Dreamcast and arcade discs and sets need their own subfolder: <code>PlayStation</code>, <code>PSP</code>, <code>Dreamcast</code> or <code>Arcade</code>. A <code>.cue</code>, <code>.chd</code> or <code>.iso</code> in the wrong place shows up as Incompatible rather than disappearing.</p></li>
+        <li><h4>Check for a hidden entry</h4><p>If you wrote a <code>library.json</code>, make sure the game does not have <code>"hidden": true</code>. See <a href="files-and-portable.html#library-json">library.json</a>.</p></li>
+      </ol>
+      <div class="callout note">
+        <p class="callout-title">Track files are not separate games</p>
+        <p>Next to a <code>.cue</code> or <code>.gdi</code> file, the <code>.bin</code>, <code>.raw</code> and <code>.img</code> tracks are part of that one disc, so they do not get their own tile.</p>
+      </div>
+
+      <h2>A game says Incompatible</h2>
+      <p>Select the game to read the reason in the "This game can't be played here" dialog. Then:</p>
+      <table>
+        <thead><tr><th>Reason</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>"This copy is encrypted. The 3DS emulator can only play decrypted copies."</td><td>Nintendo 3DS games must be decrypted. Azahar cannot play encrypted ones.</td></tr>
+          <tr><td>"RiftEmulation doesn't have an emulator for Nintendo Switch games."</td><td>The original Switch is not supported. Only Switch 2 (<code>.nup</code>) is, through Lichii.</td></tr>
+          <tr><td>"PlayStation discs go in the PlayStation folder. PlayStation 2 games aren't supported."</td><td>Move PlayStation discs into the <code>PlayStation</code> folder. PlayStation 2 discs cannot be played.</td></tr>
+          <tr><td>"RiftEmulation can't tell which console this disc is for. Put it in that console's folder inside your games folder."</td><td>Put the disc in the subfolder named after its console.</td></tr>
+        </tbody>
+      </table>
+      <p>Incompatible games stay on the shelf and are never started. See <a href="games-folder.html#incompatible-games">Incompatible games</a>.</p>
+
+      <h2>A game says Needs setup</h2>
+      <p>The emulator for that system is not installed. "{Emulator} plays {system} games and isn't installed yet. Get it in Options &rarr; Emulators." Select the game, and RiftEmulation opens the Emulators page with that emulator ticked. Press the download button. See <a href="games-folder.html#needs-setup">Needs setup</a>.</p>
+
+      <h2>Setup did not finish</h2>
+      <p>The page after setup says "Almost there" or "Couldn't download", and names each emulator that did not install. Use <strong>Retry</strong> or <strong>Try again</strong>. A download that was already checked is reused.</p>
+      <table>
+        <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td>"{Emulator} couldn't be downloaded. Check the internet connection and try again."</td><td>The connection dropped or timed out. RiftEmulation already tried three times. Check your network, a VPN or a proxy, then retry.</td></tr>
+          <tr><td>"The download didn't match the expected file, so it wasn't installed."</td><td>The hash check failed, so the file was thrown away on purpose. It may have been cut off or altered on the way. Retry. If it keeps failing, some security software may be changing the download.</td></tr>
+          <tr><td>"{Emulator}'s download is no longer available from its official site."</td><td>The project removed that version. Lichii falls back to its newest release by itself. For the others, please report it on GitHub so the pinned version can be updated.</td></tr>
+          <tr><td>"There isn't enough free disk space to install {Emulator}."</td><td>Setup checks for about 3.5 times the download size plus 200 MB, because unpacking takes room. Free up space on the drive that holds the data folder, or use <a href="files-and-portable.html#a-custom-data-folder">another data folder</a>.</td></tr>
+          <tr><td>"{Emulator} couldn't be installed because a file was in use or couldn't be written. Close other programs and try again."</td><td>Close the emulator, and pause antivirus scans of the data folder. Then retry. Antivirus tools sometimes lock freshly unpacked files.</td></tr>
+          <tr><td>"{Emulator} couldn't be installed because RiftEmulation can't write to its folder."</td><td>The data folder is read-only or protected. Pick a folder you can write to, or run from a normal location.</td></tr>
+          <tr><td>"{Emulator} needs the Microsoft Visual C++ runtime, which wasn't installed. Run setup again and accept the Windows prompt to add it."</td><td>Run setup again and choose Yes at the Windows permission prompt.</td></tr>
+        </tbody>
+      </table>
+      <p>If an emulator vanishes right after it installs, check your antivirus quarantine and allow the data folder, which is <code>%LOCALAPPDATA%\RiftEmulation</code> unless you use <a href="files-and-portable.html#portable-mode">portable mode</a>.</p>
+
+      <h2>A game does not start</h2>
+      <ul>
+        <li><strong>"{Emulator} closed right away"</strong> means the emulator quit within a few seconds with an error. Try the game again. If it repeats, the game file may be damaged or unsupported by that emulator.</li>
+        <li><strong>"{Emulator} didn't start"</strong> followed by "Windows reported: ..." means Windows would not run it. The Visual C++ runtime or antivirus software is the usual cause.</li>
+        <li>For 3DS games, check that the copy is decrypted.</li>
+      </ul>
+
+      <h2>Controller problems</h2>
+      <ul>
+        <li><strong>The controller is not detected.</strong> RiftEmulation reads Xbox-compatible (XInput) controllers. Switch it on and look for the toast "Controller connected" and the "Controller connected" pill on the shelf. Options &rarr; Controls also says whether one is connected.</li>
+        <li><strong>I switched my controller on during a game.</strong> A controller switched on in the middle of a game is picked up the next time you start a game. Quit the game (hold <span class="pill">View</span> + <span class="pill">Menu</span> or hold <kbd>Esc</kbd> for 1.5 seconds) and start it again.</li>
+        <li><strong>A Switch 2 game ignores my controller.</strong> Lichii is not set up automatically. Open Lichii, go to its Controls settings and choose keyboard or your controller there. See <a href="controls.html#switch-2-and-lichii">Switch 2 and Lichii</a>.</li>
+        <li><strong>The keyboard does nothing in a game.</strong> If a controller was switched on when you started the game, the game was set up for it. Cemu, Dolphin and Azahar use one device at a time, so switch the controller off and start the game again to use the keyboard. See <a href="controls.html">Controls</a>.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Does RiftEmulation include games, keys or firmware?</summary>
+        <p>No. RiftEmulation is only the launcher. It includes no games, keys or firmware, and it does not download any.</p>
+      </details>
+      <details>
+        <summary>What do I need before I run it?</summary>
+        <p>Nothing else installed. RiftEmulation.exe is a single file for Windows 10 or 11 (64-bit). Building it yourself needs the .NET 8 SDK.</p>
+      </details>
+      <details>
+        <summary>Why does Windows warn about an unknown publisher?</summary>
+        <p>The exe is not code-signed, so Windows shows an unknown-publisher warning on first run.</p>
+      </details>
+      <details>
+        <summary>How much do the emulators download?</summary>
+        <p>About 660 MB with everything selected. Each emulator is downloaded from its own official source and set up for an Xbox controller.</p>
+      </details>
+      <details>
+        <summary>Which systems are supported?</summary>
+        <p>Wii U, Wii, GameCube, Nintendo 3DS (decrypted games), Switch 2, PSP, and 26 classic systems including NES, SNES, Nintendo 64, Game Boy, Nintendo DS, Sega Genesis, Dreamcast, PlayStation and arcade.</p>
+      </details>
+      <details>
+        <summary>Where do PlayStation, PSP, Dreamcast and arcade games go?</summary>
+        <p>In their own subfolder of the games folder: PlayStation, PSP, Dreamcast or Arcade.</p>
+      </details>
+      <details>
+        <summary>What does Incompatible mean on the shelf?</summary>
+        <p>The game stays on the shelf with the reason it can't be played (for example an encrypted 3DS copy, or a system RiftEmulation has no emulator for). RiftEmulation won't try to start it.</p>
+      </details>
+      <details>
+        <summary>Can I play with a keyboard and mouse?</summary>
+        <p>Yes. If no controller is switched on when you start a game, it starts with keyboard and mouse controls: W A S D to move, I J K L for the face buttons, Enter for Start, and hold Esc to quit. Options &gt; Controls lists every button for each system.</p>
+      </details>
+      <details>
+        <summary>How do I quit a game?</summary>
+        <p>Hold View + Menu on an Xbox controller for 1.5 seconds, or hold Esc for 1.5 seconds on the keyboard. Either returns you to the shelf.</p>
+      </details>
+      <details>
+        <summary>How do I set up a Switch 2 controller?</summary>
+        <p>Choose your controller once in Lichii's Controls settings. The other emulators are mapped automatically.</p>
+      </details>
+      <details>
+        <summary>I switched my controller on during a game. Why isn't it working?</summary>
+        <p>A controller switched on in the middle of a game is picked up the next time you start one.</p>
+      </details>
+      <details>
+        <summary>Where does RiftEmulation keep its files?</summary>
+        <p>In %LOCALAPPDATA%\RiftEmulation. Put an empty portable.txt next to the exe to keep everything in the exe's folder instead.</p>
+      </details>
+
+      <h2>Still stuck?</h2>
+      <p>Open an issue on <a href="https://github.com/solucent-b/RiftEmulation/issues" target="_blank" rel="noopener">GitHub</a>. Say which version of RiftEmulation you use (it is in <a href="../changelog.html">the changelog</a>), what you did, and what the screen said. Please do not attach or link to game files.</p>
+    </article>
+    <nav data-docs-pager aria-label="Previous and next pages"></nav>
+    <p class="docs-edit" data-docs-edit></p>
+  </main>
+
+  <aside class="docs-toc" data-docs-toc aria-label="On this page"></aside>
+</div>
+
+<footer data-site-footer></footer>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/shots.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

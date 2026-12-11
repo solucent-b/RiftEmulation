@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building from source - RiftEmulation docs</title>
+  <meta name="description" content="Build RiftEmulation.exe yourself with the .NET 8 SDK: the publish command, Debug builds, the project layout, the sound generators, the CI workflow and contributing notes.">
+  <meta name="theme-color" content="#121016">
+  <link rel="icon" href="../assets/img/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-site-header></header>
+
+<div class="docs-shell">
+  <aside class="docs-sidebar" data-docs-sidebar aria-label="Documentation menu"></aside>
+
+  <main id="main" class="docs-main">
+    <article class="prose">
+      <h1>Building from source</h1>
+      <p class="page-lead">One command builds the same single-file exe that the releases ship. You only need the .NET 8 SDK on Windows.</p>
+
+      <h2>Requirements</h2>
+      <ul>
+        <li><strong>Windows 10 or 11, 64-bit.</strong> The launcher is a WPF app (<code>net8.0-windows</code>), so it only builds and runs on Windows.</li>
+        <li><strong>The .NET 8 SDK.</strong> Check with <code>dotnet --version</code>; it should start with 8.</li>
+        <li><strong>Node.js</strong>, only if you want to regenerate the built-in sound packs. The launcher build does not need it.</li>
+      </ul>
+      <p>Get the source from <a href="https://github.com/solucent-b/RiftEmulation" target="_blank" rel="noopener">GitHub</a>:</p>
+      <pre data-lang="shell"><code>git clone https://github.com/solucent-b/RiftEmulation.git
+cd RiftEmulation</code></pre>
+
+      <h2>Build</h2>
+      <p>This is the whole release build:</p>
+      <pre data-lang="shell"><code>dotnet publish src/RiftEmulation -c Release -o out/publish</code></pre>
+      <p>The result is <code>out/publish/RiftEmulation.exe</code>. In the Release configuration, the project file turns on these settings for you, so a plain <code>dotnet publish</code> is enough:</p>
+      <ul>
+        <li><code>RuntimeIdentifier</code> <code>win-x64</code></li>
+        <li><code>SelfContained</code>: the .NET runtime is inside the exe, so nothing needs to be installed to run it</li>
+        <li><code>PublishSingleFile</code>, with native libraries included and compression on</li>
+      </ul>
+      <p>The built-in themes (<code>themes/*.json</code>) and sound packs (<code>sounds/**</code>) are embedded in the exe, and so are the setup catalog and the emulator config templates. The first time the exe runs it copies the themes and sounds into the data folder, so players can edit them. See <a href="themes-and-sounds.html#add-your-own-theme-or-sound-pack">Themes &amp; sounds</a>.</p>
+      <p>No release is signed, so a build you make yourself gets the same Windows unknown-publisher warning as the downloaded one. See <a href="installation.html#the-unknown-publisher-warning">Install &amp; first run</a>.</p>
+
+      <h3>Debug builds</h3>
+      <pre data-lang="shell"><code>dotnet build src/RiftEmulation
+dotnet run --project src/RiftEmulation</code></pre>
+      <p>A Debug build is not single-file and does not strip debug information. Build output goes under <code>bin/</code> and <code>obj/</code>, which are ignored by git.</p>
+      <p>These command-line options are handy while developing:</p>
+      <table>
+        <thead><tr><th>Option</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><code>--root &lt;folder&gt;</code></td><td>Use that folder as the data folder, so you do not disturb your real settings and emulators.</td></tr>
+          <tr><td><code>--windowed</code> / <code>--fullscreen</code></td><td>Force a window or fullscreen for this run.</td></tr>
+          <tr><td><code>--size &lt;W&gt;x&lt;H&gt;</code></td><td>A fixed, borderless window size, for example <code>--size 1600x900</code>.</td></tr>
+          <tr><td><code>--script</code>, <code>--shot-dir</code></td><td>Test hooks: scripted key presses and screenshots. This is how the screenshots on this site are made. In this mode a <code>riftemulation-test.log</code> is written.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Project layout</h2>
+      <pre data-lang="text"><code>RiftEmulation\
+  src\
+    RiftEmulation\        the launcher (the only project that is built)
+      Setup\              installer engine, catalog.json and the emulator config templates
+      Audio\              sound engine, sound packs, WAV loader
+      Backdrops\          the animated backdrop scenes
+    modules\              the launcher's building blocks, kept as separate modules
+      audio\  backdrop\  brand\  setup\
+      sounds-rift\        generate.js, dsp.js, analyze.js
+      sounds-pulse\       generate.js, analyze.js
+  themes\                 the nine built-in themes (JSON), embedded in the exe
+  sounds\                 the built-in sound packs (WAV + pack.json), embedded in the exe
+  .github\workflows\build.yml
+  README.md  RELEASES.md</code></pre>
+      <ul>
+        <li><strong><code>src/RiftEmulation</code></strong> is the WPF app. <code>Library.cs</code> finds games, <code>Theme.cs</code> loads themes, <code>InputSetup.cs</code> sets up controls, <code>Gamepad.cs</code> reads the controller, and <code>MainWindow*.cs</code> is the interface.</li>
+        <li><strong><code>src/RiftEmulation/Setup/assets</code></strong> holds <code>catalog.json</code>, which lists every emulator with its pinned version, download URLs, sizes and SHA-256 hashes, the list of systems and extensions, and the config templates copied into each emulator.</li>
+        <li><strong><code>src/modules</code></strong> holds the audio, backdrop, brand and setup modules. The project file notes that the setup engine is copied from <code>src\modules\setup</code>.</li>
+        <li><strong><code>themes</code></strong> and <strong><code>sounds</code></strong> at the top level are the source of the built-in themes and sound packs.</li>
+      </ul>
+
+      <h3>Regenerating the sound packs</h3>
+      <p>The two built-in packs are produced by deterministic Node scripts with no dependencies. The same code gives byte-identical WAV files.</p>
+      <pre data-lang="shell"><code>node src/modules/sounds-rift/generate.js
+node src/modules/sounds-pulse/generate.js</code></pre>
+      <p>Both take an optional output folder. By default they write to <code>sounds/rift</code> and <code>sounds/pulse</code>. The Rift pack is in D major pentatonic and the Pulse pack in C major pentatonic. The Rift pack is 48 kHz, 16-bit stereo, and the Pulse generator also works at 48 kHz. <code>analyze.js</code> prints a quality table for a pack folder: <code>node src/modules/sounds-rift/analyze.js sounds/rift</code>. To write your own pack, see <a href="themes-and-sounds.html#writing-a-sound-pack">Writing a sound pack</a>.</p>
+
+      <h2>Continuous integration</h2>
+      <p>The workflow <code>.github/workflows/build.yml</code> is named <strong>Build</strong>. It runs on every push to <code>main</code>, on every pull request, on version tags (<code>v*</code>) and when started by hand.</p>
+      <ol class="steps">
+        <li><h4>build</h4><p>On <code>windows-latest</code>: check out, install .NET 8, run <code>dotnet publish src/RiftEmulation -c Release -o out/publish</code>, then upload <code>RiftEmulation.exe</code> as the "RiftEmulation" artifact. The job fails if the exe is missing.</p></li>
+        <li><h4>release</h4><p>Only when a <code>v*</code> tag is pushed: download that artifact on an Ubuntu runner and create a GitHub release called "RiftEmulation {tag}" with the exe attached and <code>RELEASES.md</code> as the notes.</p></li>
+      </ol>
+      <p>So a release is made by pushing a tag such as <code>v1.1.0</code>. The release notes come from <code>RELEASES.md</code>, and the version in the project file is currently 1.1.0.</p>
+
+      <h2>Contributing</h2>
+      <ul>
+        <li>Bugs, ideas and questions go in <a href="https://github.com/solucent-b/RiftEmulation/issues" target="_blank" rel="noopener">GitHub issues</a>. Pull requests go through the same repository.</li>
+        <li>Keep the product promise: RiftEmulation includes no games, keys or firmware, and does not download any. Please do not add or link to any.</li>
+        <li>New emulator versions go in <code>catalog.json</code> with the real download size and SHA-256 hash. The installer refuses a file that does not match.</li>
+        <li>Emulators, games, saves, personal settings and built exes are kept out of git (see <code>.gitignore</code>).</li>
+        <li>Documentation pages are plain HTML in <code>website/docs</code>. If you add a heading, add it to the search index in <code>assets/js/docs.js</code> too.</li>
+      </ul>
+      <div class="callout note">
+        <p class="callout-title">Licence</p>
+        <p>The repository does not state a licence for RiftEmulation itself. The README says only "Use only games you own." If you want to reuse the code, ask in an issue. The emulators it installs are separate projects under their own licences, listed on the <a href="emulators.html">Emulators</a> and <a href="../credits.html">Credits</a> pages.</p>
+      </div>
+    </article>
+    <nav data-docs-pager aria-label="Previous and next pages"></nav>
+    <p class="docs-edit" data-docs-edit></p>
+  </main>
+
+  <aside class="docs-toc" data-docs-toc aria-label="On this page"></aside>
+</div>
+
+<footer data-site-footer></footer>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/shots.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

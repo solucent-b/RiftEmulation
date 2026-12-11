@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games folder &amp; systems - RiftEmulation docs</title>
+  <meta name="description" content="How RiftEmulation finds your games, which file types each system accepts, which systems need a subfolder, and what Incompatible and Needs setup mean.">
+  <meta name="theme-color" content="#121016">
+  <link rel="icon" href="../assets/img/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-site-header></header>
+
+<div class="docs-shell">
+  <aside class="docs-sidebar" data-docs-sidebar aria-label="Documentation menu"></aside>
+
+  <main id="main" class="docs-main">
+    <article class="prose">
+      <h1>Games folder &amp; systems</h1>
+      <p class="page-lead">Put your games in one folder. RiftEmulation looks at each file, works out which console it is for, and starts it in the right emulator.</p>
+
+      <h2>Choosing a games folder</h2>
+      <p>Any folder works. First-run setup asks for it ("Where are your games?"), and creates it if it is new. With the default data location the suggestion is <code>Documents\Games</code>. You can change it later in <a href="options.html#games-folder">Options &rarr; Games folder</a>.</p>
+      <ul>
+        <li>Press <span class="pill">Y</span> or <kbd>F5</kbd> (or choose <strong>Refresh games</strong>) to look again after you add or remove files.</li>
+        <li>Choose <strong>Open games folder</strong> in Options to open it in File Explorer.</li>
+      </ul>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-rift.png" alt="The shelf with generated covers for fifteen dummy games and the focused game's details below." width="1600" height="900" loading="lazy">
+        <figcaption>Everything RiftEmulation finds appears on the shelf, sorted by title. Games that cannot be played go last.</figcaption>
+      </figure>
+
+      <h2>How RiftEmulation finds and sorts your games</h2>
+      <p>Detection happens in this order, so it works even when file names are messy:</p>
+      <ol class="steps">
+        <li><h4>Where it looks</h4><p>It reads the games folder and <strong>one level of subfolders</strong> inside it. Files nested deeper are not scanned. Hidden and system folders are skipped.</p></li>
+        <li><h4>The console subfolder</h4><p>A subfolder named after a system sends its files to that system's emulator, even if the file type alone would be ambiguous. Names are matched without regard to case, spaces or punctuation, so <code>PS 1</code> and <code>ps1</code> are the same. The accepted folder names are in the table below.</p></li>
+        <li><h4>The file type</h4><p>Otherwise the extension decides: <code>.nes</code> goes to the NES core, <code>.gba</code> to the Game Boy Advance core, and so on.</p></li>
+        <li><h4>The disc header</h4><p>For disc images, RiftEmulation reads a few bytes of the file. A GameCube or Wii <code>.iso</code> is recognised from its disc header, and its real title is read from there. A PSP <code>.iso</code> is recognised by the <code>PSP GAME</code> label, and a PlayStation <code>.iso</code> by its <code>PLAYSTATION</code> label.</p></li>
+        <li><h4>Inside zip files</h4><p>The classic systems accept zipped games. RiftEmulation reads only the zip's directory, without unpacking it, to see whether it holds a file one of those systems can play. Arcade zip and 7z sets are only accepted inside the <code>Arcade</code> folder.</p></li>
+      </ol>
+      <p>A few more details:</p>
+      <ul>
+        <li><strong>Multi-file discs:</strong> where a <code>.cue</code> or <code>.gdi</code> file sits, its track files (<code>.bin</code>, <code>.raw</code>, <code>.img</code>, <code>.iso</code>) in the same folder are not listed as separate games.</li>
+        <li><strong>Titles</strong> come from the file name, with tags in brackets and version suffixes removed. Disc titles come from the disc header.</li>
+        <li><strong>Covers:</strong> a <code>.png</code>, <code>.jpg</code> or <code>.jpeg</code> with the same name as the game, next to it or in the <code>covers</code> folder of the data root, is used as the cover. Otherwise RiftEmulation generates cover art. See <a href="files-and-portable.html#cover-art">Cover art</a>.</li>
+      </ul>
+
+      <h2>Required subfolders</h2>
+      <p>Disc formats like <code>.iso</code>, <code>.cue</code>, <code>.chd</code> and <code>.pbp</code> are shared by several consoles, so four systems need their own subfolder for some or all of their files.</p>
+      <table>
+        <thead><tr><th>Subfolder</th><th>Also accepted as a name</th><th>What goes in it</th></tr></thead>
+        <tbody>
+          <tr><td><code>PlayStation</code></td><td><code>PS1</code>, <code>PSX</code></td><td><code>.cue</code>, <code>.chd</code>, <code>.pbp</code>, <code>.iso</code></td></tr>
+          <tr><td><code>PSP</code></td><td><code>PlayStation Portable</code></td><td><code>.iso</code>, <code>.pbp</code> (<code>.cso</code> works anywhere)</td></tr>
+          <tr><td><code>Dreamcast</code></td><td><code>DC</code></td><td><code>.cue</code>, <code>.chd</code> (<code>.gdi</code> and <code>.cdi</code> work anywhere)</td></tr>
+          <tr><td><code>Arcade</code></td><td><code>FBNeo</code>, <code>MAME</code>, <code>Neo Geo</code></td><td><code>.zip</code>, <code>.7z</code> sets</td></tr>
+        </tbody>
+      </table>
+      <h3>An example folder</h3>
+      <p>This layout works. The top-level files are found by their extension, and the four subfolders handle the shared formats.</p>
+      <pre data-lang="text"><code>Games\
+  Super Pixel Quest.nes
+  Cosmic Courier.a26
+  Lantern Run.gba
+  Block Garden.z64
+  Aurora Drift.rvz
+  Skyline Racer.wux
+  PlayStation\
+    Neon Circuit.cue
+    Neon Circuit.bin
+    Moon Harbor.chd
+  PSP\
+    Dusk Patrol.iso
+  Dreamcast\
+    Solar Rally.chd
+  Arcade\
+    cosmicblasters.zip</code></pre>
+      <div class="callout tip">
+        <p class="callout-title">Wrong folder?</p>
+        <p>A disc in the wrong place is not lost. It shows up on the shelf as Incompatible with a reason, for example "PlayStation discs go in the PlayStation folder." See <a href="#incompatible-games">Incompatible games</a>.</p>
+      </div>
+
+      <h2>Systems and file types</h2>
+      <p>Every system RiftEmulation can start, generated from the same data the launcher uses. Wii and GameCube share Dolphin, and RetroArch has one core per classic system. File types are not case-sensitive.</p>
+      <table>
+        <thead><tr><th>System</th><th>Plays in</th><th>File types</th><th>Subfolder</th><th>Notes</th></tr></thead>
+        <tbody>
+      <tr><td><strong>Wii U</strong></td><td>Cemu 2.6</td><td><code>.wud</code> <code>.wux</code> <code>.rpx</code> <code>.wua</code></td><td>&mdash;</td><td>Put a disc image's <code>.key</code> file beside it with the same name; it is added to Cemu's keys automatically.</td></tr>
+      <tr><td><strong>Wii</strong></td><td>Dolphin 2609b</td><td><code>.iso</code> <code>.rvz</code> <code>.wbfs</code> <code>.gcm</code> <code>.gcz</code> <code>.ciso</code> <code>.wad</code></td><td>&mdash;</td><td>With the keyboard, the mouse is the Wii Remote pointer.</td></tr>
+      <tr><td><strong>GameCube</strong></td><td>Dolphin 2609b</td><td><code>.iso</code> <code>.rvz</code> <code>.wbfs</code> <code>.gcm</code> <code>.gcz</code> <code>.ciso</code> <code>.wad</code></td><td>&mdash;</td><td></td></tr>
+      <tr><td><strong>Arcade</strong></td><td>RetroArch (FinalBurn Neo)</td><td>none outside the folder</td><td><strong>Required</strong> for <code>.zip</code> <code>.7z</code>: <code>Arcade</code></td><td>Zip and 7z sets go in the Arcade subfolder (FBNeo, MAME and Neo Geo folder names also work).</td></tr>
+      <tr><td><strong>Atari 2600</strong></td><td>RetroArch (Stella)</td><td><code>.a26</code> or a <code>.zip</code> of one</td><td>Optional: <code>Atari 2600</code>, <code>Atari2600</code>, <code>2600</code></td><td></td></tr>
+      <tr><td><strong>Atari 7800</strong></td><td>RetroArch (ProSystem)</td><td><code>.a78</code> or a <code>.zip</code> of one</td><td>Optional: <code>Atari 7800</code>, <code>Atari7800</code>, <code>7800</code></td><td></td></tr>
+      <tr><td><strong>Dreamcast</strong></td><td>RetroArch (Flycast)</td><td><code>.gdi</code> <code>.cdi</code> (anywhere)</td><td><strong>Required</strong> for <code>.cue</code> <code>.chd</code>: <code>Dreamcast</code></td><td>.gdi and .cdi files work anywhere. .cue and .chd discs must be in the Dreamcast subfolder.</td></tr>
+      <tr><td><strong>Game Gear</strong></td><td>RetroArch (Genesis Plus GX)</td><td><code>.gg</code> or a <code>.zip</code> of one</td><td>Optional: <code>Game Gear</code>, <code>GG</code></td><td></td></tr>
+      <tr><td><strong>Game Boy</strong></td><td>RetroArch (Gambatte)</td><td><code>.gb</code> or a <code>.zip</code> of one</td><td>Optional: <code>Game Boy</code>, <code>GB</code>, <code>Gameboy</code></td><td></td></tr>
+      <tr><td><strong>Game Boy Advance</strong></td><td>RetroArch (mGBA)</td><td><code>.gba</code> or a <code>.zip</code> of one</td><td>Optional: <code>Game Boy Advance</code>, <code>GBA</code></td><td></td></tr>
+      <tr><td><strong>Game Boy Color</strong></td><td>RetroArch (Gambatte)</td><td><code>.gbc</code> or a <code>.zip</code> of one</td><td>Optional: <code>Game Boy Color</code>, <code>GBC</code></td><td></td></tr>
+      <tr><td><strong>Sega Genesis</strong></td><td>RetroArch (Genesis Plus GX)</td><td><code>.md</code> <code>.gen</code> <code>.smd</code> or a <code>.zip</code> of one</td><td>Optional: <code>Sega Genesis</code>, <code>Genesis</code>, <code>Mega Drive</code>, <code>MegaDrive</code></td><td></td></tr>
+      <tr><td><strong>Atari Jaguar</strong></td><td>RetroArch (Virtual Jaguar)</td><td><code>.j64</code> <code>.jag</code> or a <code>.zip</code> of one</td><td>Optional: <code>Atari Jaguar</code>, <code>Jaguar</code></td><td></td></tr>
+      <tr><td><strong>Atari Lynx</strong></td><td>RetroArch (Handy)</td><td><code>.lnx</code> <code>.lyx</code> or a <code>.zip</code> of one</td><td>Optional: <code>Atari Lynx</code>, <code>Lynx</code></td><td></td></tr>
+      <tr><td><strong>Master System</strong></td><td>RetroArch (Genesis Plus GX)</td><td><code>.sms</code> or a <code>.zip</code> of one</td><td>Optional: <code>Master System</code>, <code>SMS</code></td><td></td></tr>
+      <tr><td><strong>Nintendo 64</strong></td><td>RetroArch (Mupen64Plus-Next)</td><td><code>.z64</code> <code>.n64</code> <code>.v64</code> or a <code>.zip</code> of one</td><td>Optional: <code>Nintendo 64</code>, <code>N64</code></td><td>On N64, A is K, B is J and Z is U (keyboard).</td></tr>
+      <tr><td><strong>Nintendo DS</strong></td><td>RetroArch (DeSmuME)</td><td><code>.nds</code> or a <code>.zip</code> of one</td><td>Optional: <code>Nintendo DS</code>, <code>NDS</code>, <code>DS</code></td><td></td></tr>
+      <tr><td><strong>NES</strong></td><td>RetroArch (FCEUmm)</td><td><code>.nes</code> <code>.unf</code> <code>.unif</code> or a <code>.zip</code> of one</td><td>Optional: <code>NES</code>, <code>Nintendo Entertainment System</code>, <code>Famicom</code></td><td></td></tr>
+      <tr><td><strong>Neo Geo Pocket</strong></td><td>RetroArch (Beetle NeoPop)</td><td><code>.ngp</code> <code>.ngc</code> <code>.ngpc</code> or a <code>.zip</code> of one</td><td>Optional: <code>Neo Geo Pocket</code>, <code>NGP</code>, <code>NGPC</code></td><td></td></tr>
+      <tr><td><strong>TurboGrafx-16</strong></td><td>RetroArch (Beetle PCE Fast)</td><td><code>.pce</code> or a <code>.zip</code> of one</td><td>Optional: <code>TurboGrafx-16</code>, <code>PC Engine</code>, <code>TG16</code>, <code>PCE</code></td><td></td></tr>
+      <tr><td><strong>Pokemon Mini</strong></td><td>RetroArch (PokeMini)</td><td><code>.min</code> or a <code>.zip</code> of one</td><td>Optional: <code>Pokemon Mini</code></td><td></td></tr>
+      <tr><td><strong>PlayStation</strong></td><td>RetroArch (PCSX ReARMed)</td><td>none outside the folder</td><td><strong>Required</strong> for <code>.cue</code> <code>.chd</code> <code>.pbp</code> <code>.iso</code>: <code>PlayStation</code></td><td>PlayStation discs (.cue, .chd, .pbp, .iso) go in the PlayStation subfolder. PlayStation 2 games aren't supported.</td></tr>
+      <tr><td><strong>Sega 32X</strong></td><td>RetroArch (PicoDrive)</td><td><code>.32x</code> or a <code>.zip</code> of one</td><td>Optional: <code>Sega 32X</code>, <code>32X</code></td><td></td></tr>
+      <tr><td><strong>SG-1000</strong></td><td>RetroArch (Genesis Plus GX)</td><td><code>.sg</code> or a <code>.zip</code> of one</td><td>Optional: <code>SG-1000</code>, <code>SG1000</code></td><td></td></tr>
+      <tr><td><strong>SNES</strong></td><td>RetroArch (Snes9x)</td><td><code>.sfc</code> <code>.smc</code> <code>.swc</code> <code>.fig</code> or a <code>.zip</code> of one</td><td>Optional: <code>SNES</code>, <code>Super Nintendo</code>, <code>Super Famicom</code></td><td></td></tr>
+      <tr><td><strong>Watara Supervision</strong></td><td>RetroArch (Potator)</td><td><code>.sv</code> or a <code>.zip</code> of one</td><td>Optional: <code>Watara Supervision</code>, <code>Supervision</code></td><td></td></tr>
+      <tr><td><strong>Vectrex</strong></td><td>RetroArch (vecx)</td><td><code>.vec</code> or a <code>.zip</code> of one</td><td>Optional: <code>Vectrex</code></td><td></td></tr>
+      <tr><td><strong>Virtual Boy</strong></td><td>RetroArch (Beetle VB)</td><td><code>.vb</code> <code>.vboy</code> or a <code>.zip</code> of one</td><td>Optional: <code>Virtual Boy</code>, <code>VB</code></td><td></td></tr>
+      <tr><td><strong>WonderSwan</strong></td><td>RetroArch (Beetle WonderSwan)</td><td><code>.ws</code> <code>.wsc</code> or a <code>.zip</code> of one</td><td>Optional: <code>WonderSwan</code>, <code>WS</code>, <code>WSC</code></td><td></td></tr>
+      <tr><td><strong>PlayStation Portable</strong></td><td>PPSSPP 1.20.4</td><td><code>.cso</code> (anywhere)</td><td><strong>Required</strong> for <code>.iso</code> <code>.pbp</code>: <code>PSP</code></td><td>.cso files work anywhere. .iso and .pbp files must be in the PSP subfolder.</td></tr>
+      <tr><td><strong>Nintendo 3DS</strong></td><td>Azahar 2127.1</td><td><code>.3ds</code> <code>.cci</code> <code>.cxi</code> <code>.3dsx</code> <code>.app</code></td><td>&mdash;</td><td>Decrypted copies only. Encrypted copies are shown as Incompatible and never launched.</td></tr>
+      <tr><td><strong>Switch 2</strong></td><td>Lichii</td><td><code>.nup</code></td><td>&mdash;</td><td>Lichii keeps its own controls: choose your controller once in Lichii's Controls settings. Not set up automatically.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Nintendo 3DS: decrypted copies only</h3>
+      <p>Azahar can only play <strong>decrypted</strong> 3DS copies. If a <code>.3ds</code> or <code>.cci</code> file's header says it is encrypted, it shows on the shelf as Incompatible: "This copy is encrypted. The 3DS emulator can only play decrypted copies." RiftEmulation never tries to start it.</p>
+      <h3>Switch 2, not the original Switch</h3>
+      <p>Switch 2 games (<code>.nup</code>) run in Lichii, an experimental emulator. The <strong>original Nintendo Switch is not supported</strong>. Files such as <code>.nsp</code>, <code>.xci</code>, <code>.nsz</code> and <code>.xcz</code> show as Incompatible: "RiftEmulation doesn't have an emulator for Nintendo Switch games." Lichii also keeps its own controls, so see <a href="controls.html#switch-2-and-lichii">Controls</a>.</p>
+      <h3>PlayStation 2 is not supported</h3>
+      <p>A PlayStation <code>.iso</code> in a folder other than <code>PlayStation</code> is shown as Incompatible: "PlayStation discs go in the PlayStation folder. PlayStation 2 games aren't supported."</p>
+
+      <h2>Incompatible games</h2>
+      <p>If RiftEmulation recognises a file as a game but cannot play it, the game stays on the shelf with a red <span class="badge danger">Incompatible</span> badge. Press <span class="pill">A</span> or <kbd>Enter</kbd> on it to see why. A dialog titled "This game can't be played here" gives the reason, and notes "It stays on your shelf so you can see it, but RiftEmulation won't try to start it." Choose <strong>Got it</strong> to close it.</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-rift-incompatible.png" alt="The last shelf tile, an Incompatible Nintendo Switch game with a red badge, and the detail text saying RiftEmulation does not have an emulator for Nintendo Switch games." width="1600" height="900" loading="lazy">
+        <figcaption>An Incompatible game. The detail text gives the reason, and the button changes to "Learn why".</figcaption>
+      </figure>
+      <p>The reasons you may see:</p>
+      <ul>
+        <li>The copy is an encrypted 3DS game.</li>
+        <li>The system has no emulator in RiftEmulation (for example the original Switch, PlayStation Vita, PlayStation 3 and 4, Xbox).</li>
+        <li>A PlayStation 2 disc.</li>
+        <li>"RiftEmulation can't tell which console this disc is for. Put it in that console's folder inside your games folder."</li>
+      </ul>
+
+      <h2>Needs setup</h2>
+      <p>When a game is for a system whose emulator RiftEmulation can install but you have not, the game is marked <span class="badge warn">Needs setup</span> and says "Plays in {emulator}". The explanation reads "{Emulator} plays {system} games and isn't installed yet. Get it in Options &rarr; Emulators." Press <span class="pill">A</span> or <kbd>Enter</kbd> and RiftEmulation opens the Emulators page with that emulator already ticked.</p>
+
+      <h2>Refreshing the shelf</h2>
+      <p>RiftEmulation scans when it starts and when you ask it to. After you copy games in, press <span class="pill">Y</span> or <kbd>F5</kbd>. A toast at the top says how many it found: "Found 1 game" or "Found {n} games". If the folder is empty it says "No games found".</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-rift-toast.png" alt="The shelf with a pill at the top that says Found 15 games." width="1600" height="900" loading="lazy">
+        <figcaption>After a refresh, the toast reports how many games were found.</figcaption>
+      </figure>
+      <p>If a game is missing, work through <a href="troubleshooting.html#my-game-is-not-on-the-shelf">My game is not on the shelf</a>.</p>
+      <div class="callout danger">
+        <p class="callout-title">Use only games you own</p>
+        <p>RiftEmulation includes no games, keys or firmware. Dump and use only games you legally own.</p>
+      </div>
+    </article>
+    <nav data-docs-pager aria-label="Previous and next pages"></nav>
+    <p class="docs-edit" data-docs-edit></p>
+  </main>
+
+  <aside class="docs-toc" data-docs-toc aria-label="On this page"></aside>
+</div>
+
+<footer data-site-footer></footer>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/shots.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

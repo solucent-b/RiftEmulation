@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RiftEmulation - One launcher for all your game emulators</title>
+  <meta name="description" content="RiftEmulation is a Windows launcher. Every game on one shelf, each started in the right emulator, fullscreen, with an Xbox controller.">
+  <meta name="theme-color" content="#121016">
+  <link rel="icon" href="assets/img/favicon.ico">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-root="" data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-site-header></header>
+
+<main id="main">
+
+<!-- Hero: text on the left, the shelf on the right (screenshot 1 of 3) -->
+<section class="hero2" aria-labelledby="hero-title">
+  <div class="container hero2-grid">
+    <div class="hero2-text">
+      <p class="tag">Windows launcher for game emulators</p>
+      <h1 id="hero-title">Every game on one shelf.</h1>
+      <p class="lead">RiftEmulation finds the games in your folder, sets up the right emulator for each one, and starts them fullscreen with an Xbox controller.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="https://github.com/solucent-b/RiftEmulation/releases/latest" target="_blank" rel="noopener">Download for Windows</a>
+        <a class="btn btn-lg" href="docs/index.html">Read the docs</a>
+      </div>
+      <p class="hero-meta">Version <span data-version-text>1.1.1</span> &middot; Windows 10/11 64-bit &middot; <a href="https://github.com/solucent-b/RiftEmulation" target="_blank" rel="noopener">Source on GitHub</a></p>
+    </div>
+    <figure class="hero2-shot">
+      <img src="assets/screenshots/shelf-rift.png" alt="The RiftEmulation shelf: a row of game covers and a panel naming the emulator for the selected game." width="1600" height="900">
+    </figure>
+  </div>
+</section>
+
+<!-- Key numbers -->
+<section class="stats" aria-label="At a glance">
+  <div class="container stats-grid">
+    <div><b>32</b><span>systems</span></div>
+    <div><b>6</b><span>emulators set up for you</span></div>
+    <div><b>1</b><span>exe, nothing to install</span></div>
+    <div><b>0</b><span>games, keys or firmware included</span></div>
+  </div>
+</section>
+
+<!-- Split row: setup (screenshot 2 of 3), image left -->
+<section class="section" id="features" aria-labelledby="setup-title">
+  <div class="container split">
+    <figure class="split-shot">
+      <img src="assets/screenshots/setup-emulators.png" alt="Setup step 2 of 2: a checklist of emulators with download sizes and a Download and set up button." width="1600" height="900" loading="lazy">
+    </figure>
+    <div class="split-text">
+      <h2 id="setup-title">Set up in one step</h2>
+      <p>Pick your games folder, choose the emulators you want, and press <strong>Download and set up</strong>. Each emulator comes from its own official source, pinned to a tested version and checked against a SHA-256 hash.</p>
+      <ul class="checks">
+        <li>Mapped for an Xbox controller automatically</li>
+        <li>Keyboard and mouse when no controller is on</li>
+        <li>About 660 MB with everything selected</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Feature cards -->
+<section class="section" aria-labelledby="what-title">
+  <div class="container">
+    <h2 id="what-title">What it handles for you</h2>
+    <div class="cards">
+      <div class="card"><h3>Finds the right emulator</h3><p>Each game's system is worked out from its file type, disc header, zip contents or console subfolder.</p></div>
+      <div class="card"><h3>Explains what won't run</h3><p>Games that can't be played stay on the shelf with the reason, such as an encrypted 3DS copy or a PlayStation 2 disc.</p></div>
+      <div class="card"><h3>Quits cleanly</h3><p>Hold View + Menu, or Esc on a keyboard, for 1.5 seconds to close a game and return to the shelf.</p></div>
+      <div class="card"><h3>Portable if you want</h3><p>Put an empty <code>portable.txt</code> next to the exe to keep everything in that one folder.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Steps -->
+<section class="section" id="getting-started" aria-labelledby="start-title">
+  <div class="container">
+    <h2 id="start-title">Getting started</h2>
+    <ol class="step-row">
+      <li><b>Download</b><span><code>RiftEmulation.exe</code> from the <a href="https://github.com/solucent-b/RiftEmulation/releases/latest" target="_blank" rel="noopener">latest release</a>.</span></li>
+      <li><b>Run it</b><span>Windows may warn about an unknown publisher; the exe is not code-signed.</span></li>
+      <li><b>Pick a folder</b><span>Choose the folder your games are in.</span></li>
+      <li><b>Set up</b><span>Press Download and set up.</span></li>
+      <li><b>Play</b><span>Hold View + Menu for 1.5 s to quit a game.</span></li>
+    </ol>
+    <p class="section-note">More detail is in the <a href="docs/installation.html">install guide</a>.</p>
+  </div>
+</section>
+
+<!-- Systems -->
+<section class="section" id="systems" aria-labelledby="systems-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="systems-title">Supported systems</h2>
+      <div class="toolbar">
+        <label for="sys-filter">Emulator</label>
+        <select id="sys-filter"></select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>System</th><th>Emulator</th><th>File types</th><th>Folder</th></tr></thead>
+        <tbody id="sys-rows"></tbody>
+      </table>
+    </div>
+    <p class="section-note">RiftEmulation reads the games folder and one level of subfolders inside it. Nintendo 3DS games must be decrypted copies. PlayStation 2 is not supported. System names are used only to describe compatibility and belong to their owners.</p>
+  </div>
+</section>
+
+<!-- Split row: themes and sound (screenshot 3 of 3), image right -->
+<section class="section" id="themes" aria-labelledby="themes-title">
+  <div class="container split split-rev">
+    <div class="split-text">
+      <h2 id="themes-title">Make it yours</h2>
+      <p>Nine built-in themes change the colours, the animated backdrop and the generated covers. Switch them live from Options, or add your own as a small JSON file.</p>
+      <p class="theme-names" id="theme-names"></p>
+      <h3>Sound packs</h3>
+      <div id="sound-packs"></div>
+    </div>
+    <figure class="split-shot">
+      <img src="assets/screenshots/shelf-emerald.png" alt="The shelf in the Emerald theme: deep green with a mint accent." width="1600" height="900" loading="lazy">
+      <figcaption>The Emerald theme.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Download band -->
+<section class="section" id="download" aria-labelledby="download-title">
+  <div class="container">
+    <div class="band">
+      <div>
+        <h2 id="download-title">Download RiftEmulation</h2>
+        <p>Windows 10 or 11, 64-bit. A single exe; nothing else needs installing. Includes no games, keys or firmware. Use only games you own.</p>
+        <div class="row">
+          <a class="btn btn-primary btn-lg" href="https://github.com/solucent-b/RiftEmulation/releases/latest" target="_blank" rel="noopener">Download for Windows</a>
+          <a href="changelog.html">What's new</a>
+        </div>
+      </div>
+      <div>
+        <h3>Build from source</h3>
+        <p class="muted">Needs the .NET 8 SDK. See the <a href="docs/building.html">build guide</a>.</p>
+        <div class="code-block">
+          <button class="copy-btn" type="button" data-copy="dotnet publish src/RiftEmulation -c Release -o out/publish">Copy</button>
+          <pre><code>git clone https://github.com/solucent-b/RiftEmulation
+cd RiftEmulation
+dotnet publish src/RiftEmulation -c Release -o out/publish</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Credits -->
+<section class="section" id="credits" aria-labelledby="credits-title">
+  <div class="container">
+    <h2 id="credits-title">Credits</h2>
+    <p>RiftEmulation only starts other projects and is not affiliated with any of them. All credit for emulation goes to their authors:
+      <a href="https://cemu.info" target="_blank" rel="noopener">Cemu</a>,
+      <a href="https://dolphin-emu.org" target="_blank" rel="noopener">Dolphin</a>,
+      <a href="https://www.retroarch.com" target="_blank" rel="noopener">RetroArch</a> and the
+      <a href="https://www.libretro.com" target="_blank" rel="noopener">libretro</a> cores,
+      <a href="https://www.ppsspp.org" target="_blank" rel="noopener">PPSSPP</a>,
+      <a href="https://azahar-emu.org" target="_blank" rel="noopener">Azahar</a>,
+      <a href="https://github.com/zortos293/Lichii" target="_blank" rel="noopener">Lichii</a> and
+      <a href="https://www.7-zip.org" target="_blank" rel="noopener">7-Zip</a>.
+      <a href="credits.html">Full credits and licences</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer data-site-footer></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/landing.js"></script>
+</body>
+</html>

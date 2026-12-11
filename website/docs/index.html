@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting started - RiftEmulation docs</title>
+  <meta name="description" content="Download RiftEmulation, pick your games folder, set up the emulators and start playing.">
+  <meta name="theme-color" content="#121016">
+  <link rel="icon" href="../assets/img/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-site-header></header>
+
+<div class="docs-shell">
+  <aside class="docs-sidebar" data-docs-sidebar aria-label="Documentation menu"></aside>
+
+  <main id="main" class="docs-main">
+    <article class="prose">
+      <h1>Getting started</h1>
+      <p class="page-lead">From download to your first game in a few minutes. RiftEmulation sets up the emulators for you.</p>
+
+      <h2>What RiftEmulation is</h2>
+      <p>RiftEmulation is a free, open-source Windows launcher for game emulators. It shows every game in your games folder on one shelf and starts each one in the right emulator, fullscreen, with an Xbox controller.</p>
+      <p>It is only the launcher. It includes <strong>no games, keys or firmware</strong>, and it does not download any. You bring your own games, and you should use only games you own.</p>
+
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-rift.png" alt="The RiftEmulation shelf: a row of generated game covers with one focused card glowing gold, and the hint bar below." width="1600" height="900" loading="lazy">
+        <figcaption>The shelf. The focused card glows, and the panel below names the emulator it plays in.</figcaption>
+      </figure>
+
+      <h2>What you need</h2>
+      <ul>
+        <li>Windows 10 or 11, 64-bit.</li>
+        <li>Nothing installed first. <code>RiftEmulation.exe</code> is a single self-contained file.</li>
+        <li>About 660 MB of free space if you choose every emulator. Choose fewer, download less.</li>
+        <li>An Xbox controller is best. Without one, games start with keyboard and mouse controls.</li>
+        <li>Game files you own, in a folder of your choice.</li>
+      </ul>
+
+      <h2>Get running in five steps</h2>
+      <ol class="steps">
+        <li>
+          <h4>Download the exe</h4>
+          <p>Get <code>RiftEmulation.exe</code> from the <a href="https://github.com/solucent-b/RiftEmulation/releases/latest" target="_blank" rel="noopener">latest release</a> on GitHub.</p>
+        </li>
+        <li>
+          <h4>Run it</h4>
+          <p>Double-click the file. Windows may warn about an unknown publisher, because the exe is not code-signed.</p>
+          <div class="callout note">
+            <p class="callout-title">About the warning</p>
+            <p>The warning is expected. The full source is on GitHub, and you can build the exe yourself (see <a href="building.html">Building from source</a>).</p>
+          </div>
+        </li>
+        <li>
+          <h4>Pick your games folder</h4>
+          <p>Choose the folder your games are in. RiftEmulation makes it if it is new.</p>
+        </li>
+        <li>
+          <h4>Press Download and set up</h4>
+          <p>Each emulator downloads from its own official source and is set up for an Xbox controller. This is about 660 MB with everything selected.</p>
+        </li>
+        <li>
+          <h4>Play</h4>
+          <p>Choose a game and press <span class="pill">A</span> (or <kbd>Enter</kbd>). Hold <span class="pill">View</span> + <span class="pill">Menu</span> for 1.5 seconds to quit the game and return to the shelf.</p>
+        </li>
+      </ol>
+
+      <h2>The first-run screens</h2>
+      <p>The first time you open RiftEmulation it walks you through three short screens.</p>
+
+      <h3>Welcome</h3>
+      <p>The welcome screen says "Let's get your games ready. It only takes a minute." Choose <strong>Get started</strong>, or <strong>Skip for now</strong> to set things up later in Options.</p>
+
+      <h3>Where are your games?</h3>
+      <p>Step 1 of 2. Pick the folder you keep your games in, then choose <strong>Use this folder</strong>, or <strong>Choose a different folder&hellip;</strong>.</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/setup-folder.png" alt="Setup step 1 of 2: Where are your games? with a Use this folder button." width="1600" height="900" loading="lazy">
+        <figcaption>Setup step 1 of 2: pick the folder your games are in.</figcaption>
+      </figure>
+
+      <h3>Get the emulators</h3>
+      <p>Step 2 of 2. Pick the consoles you need, then press <strong>Download and set up</strong>. The button shows how many emulators you picked and about how much will download.</p>
+      <div class="callout tip">
+        <p class="callout-title">Only need a few systems?</p>
+        <p>Untick the emulators you will not use. You can add any of them later in <strong>Options &rarr; Emulators</strong>.</p>
+      </div>
+      <figure class="shot">
+        <img src="../assets/screenshots/setup-emulators.png" alt="Setup step 2 of 2: Get the emulators, with a list of emulators and a Download and set up button." width="1600" height="900" loading="lazy">
+        <figcaption>Setup step 2 of 2: choose emulators, then one button does the rest.</figcaption>
+      </figure>
+      <div class="callout warning">
+        <p class="callout-title">Windows may ask for permission</p>
+        <p>Dolphin, Azahar and Lichii need the Visual C++ runtime. During setup you may see a Windows permission prompt. Allow it so setup can finish.</p>
+      </div>
+
+      <h2>Playing, and getting back</h2>
+      <p>Move along the shelf with the D-pad or left stick (or the arrow keys, or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>). Press <span class="pill">A</span> or <kbd>Enter</kbd> to play. The run screen says "Opening the rift" while the emulator starts.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Action</th><th>Controller</th><th>Keyboard</th></tr></thead>
+          <tbody>
+            <tr><td>Move</td><td>D-pad or left stick</td><td>Arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+            <tr><td>Play</td><td><span class="pill">A</span></td><td><kbd>Enter</kbd> or <kbd>Space</kbd></td></tr>
+            <tr><td>Options</td><td><span class="pill">Menu</span></td><td><kbd>Esc</kbd></td></tr>
+            <tr><td>Refresh games</td><td><span class="pill">Y</span></td><td><kbd>F5</kbd></td></tr>
+            <tr><td>Quit a running game</td><td>Hold <span class="pill">View</span> + <span class="pill">Menu</span> for 1.5 s</td><td>Hold <kbd>Esc</kbd> for 1.5 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout danger">
+        <p class="callout-title">Use only games you own</p>
+        <p>RiftEmulation includes no games, keys or firmware. Dump and use only games you legally own.</p>
+      </div>
+      <p>No controller switched on? Games start with keyboard and mouse controls instead, using one layout on every system. The <a href="controls.html">Controls</a> page has the details.</p>
+
+      <h2>Where to go next</h2>
+      <div class="card-grid">
+        <a class="card" href="installation.html"><h3>Install &amp; first run</h3><p class="dim">A closer look at setup, progress and what to do if it stops.</p></a>
+        <a class="card" href="games-folder.html"><h3>Games folder &amp; systems</h3><p class="dim">Which file types work, and which systems need a subfolder.</p></a>
+        <a class="card" href="controls.html"><h3>Controls</h3><p class="dim">The controller and keyboard layout for every system.</p></a>
+        <a class="card" href="troubleshooting.html"><h3>Troubleshooting &amp; FAQ</h3><p class="dim">Missing games, incompatible games and common questions.</p></a>
+      </div>
+    </article>
+    <nav data-docs-pager aria-label="Previous and next pages"></nav>
+    <p class="docs-edit" data-docs-edit></p>
+  </main>
+
+  <aside class="docs-toc" data-docs-toc aria-label="On this page"></aside>
+</div>
+
+<footer data-site-footer></footer>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/shots.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emulators - RiftEmulation docs</title>
+  <meta name="description" content="The six emulators RiftEmulation installs and starts: Cemu, Dolphin, RetroArch, PPSSPP, Azahar and Lichii. Versions, licences, sizes and what is pre-configured.">
+  <meta name="theme-color" content="#121016">
+  <link rel="icon" href="../assets/img/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-site-header></header>
+
+<div class="docs-shell">
+  <aside class="docs-sidebar" data-docs-sidebar aria-label="Documentation menu"></aside>
+
+  <main id="main" class="docs-main">
+    <article class="prose">
+      <h1>Emulators</h1>
+      <p class="page-lead">RiftEmulation is a launcher. The emulators do the real work, and each one is a free, open-source project with its own authors.</p>
+
+      <div class="callout note">
+        <p class="callout-title">Not affiliated</p>
+        <p>RiftEmulation only starts these projects and is not affiliated with any of them. All credit for emulation goes to their authors. Full credits are on the <a href="../credits.html">Credits</a> page and in <strong>Options &rarr; Credits</strong>.</p>
+      </div>
+      <div class="callout danger">
+        <p class="callout-title">No games, keys or firmware</p>
+        <p>None of these downloads include games, keys or firmware, and RiftEmulation does not supply any. Use only games you own.</p>
+      </div>
+      <figure class="shot">
+        <img src="../assets/screenshots/options-emulators.png" alt="The Options Emulators page: Cemu, Dolphin, RetroArch (checked, Installed), PPSSPP and Azahar, each with a size in MB." width="1600" height="900" loading="lazy">
+        <figcaption>Options &rarr; Emulators lists every emulator with its download size. Installed ones are marked.</figcaption>
+      </figure>
+
+      <h2>What is set up for you</h2>
+      <p>After unpacking an emulator, RiftEmulation copies in a set of settings files from the launcher itself. In general this means:</p>
+      <ul>
+        <li>The game starts <strong>fullscreen</strong>, straight into the game.</li>
+        <li>The emulator is mapped to an <strong>Xbox controller</strong>, and to the keyboard when no controller is on (see <a href="controls.html">Controls</a>).</li>
+        <li>Update checks, analytics and "are you sure you want to quit?" prompts are <strong>turned off</strong>.</li>
+      </ul>
+      <p>The exceptions are noted per emulator below. The emulator lives in its own folder under <code>emulators</code> in your data folder, along with a small <code>launcher-entry.json</code> that tells RiftEmulation how to start it. See <a href="files-and-portable.html">Files &amp; portable mode</a>.</p>
+
+      <h2>Cemu</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Runs</th><td>Wii U games</td></tr>
+          <tr><th scope="row">Version</th><td>2.6 (pinned)</td></tr>
+          <tr><th scope="row">Licence</th><td>MPL-2.0</td></tr>
+          <tr><th scope="row">Official site</th><td><a href="https://cemu.info" target="_blank" rel="noopener">cemu.info</a></td></tr>
+          <tr><th scope="row">Download</th><td>about 26 MB from github.com</td></tr>
+          <tr><th scope="row">Needs VC runtime</th><td>No</td></tr>
+        </tbody>
+      </table>
+      <p>Games start with Cemu's fullscreen and game flags. RiftEmulation writes a controller profile for an Xbox controller, turns off Cemu's update check and Discord presence, and keeps Cemu's settings in its own portable folder.</p>
+      <p>File types: <code>.wud</code> <code>.wux</code> <code>.rpx</code> <code>.wua</code>.</p>
+      <p>Encrypted disc images (<code>.wud</code>, <code>.wux</code>) need their disc key. Put the <code>.key</code> file next to the image with the same name (for example <code>Game.wud</code> and <code>Game.key</code>). RiftEmulation copies it into Cemu's <code>keys.txt</code> just before the game starts.</p>
+
+      <h2>Dolphin</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Runs</th><td>GameCube and Wii games</td></tr>
+          <tr><th scope="row">Version</th><td>2609b (pinned)</td></tr>
+          <tr><th scope="row">Licence</th><td>GPL-2.0-or-later</td></tr>
+          <tr><th scope="row">Official site</th><td><a href="https://dolphin-emu.org" target="_blank" rel="noopener">dolphin-emu.org</a></td></tr>
+          <tr><th scope="row">Download</th><td>about 20 MB from dl.dolphin-emu.org</td></tr>
+          <tr><th scope="row">Needs VC runtime</th><td>Yes (installed for you if missing)</td></tr>
+        </tbody>
+      </table>
+      <p>Dolphin runs in portable mode inside its own folder. RiftEmulation turns off analytics, auto-update and the confirm-on-stop prompt, and starts Dolphin in batch mode so it closes when the game ends. A GameCube pad and a Wii Remote with Nunchuk are mapped to the Xbox controller: the left stick is the Nunchuk stick, the right stick swings, and holding <span class="pill">RT</span> with the right stick moves the pointer.</p>
+      <p>Wii games work best with a controller switched on before you start. With the keyboard, the mouse is the pointer.</p>
+
+      <h2>RetroArch</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Runs</th><td>Classic consoles and handhelds, one libretro core per system</td></tr>
+          <tr><th scope="row">Version</th><td>1.22.2 (pinned)</td></tr>
+          <tr><th scope="row">Licence</th><td>GPL-3.0-or-later (cores have their own licences)</td></tr>
+          <tr><th scope="row">Official site</th><td><a href="https://www.retroarch.com" target="_blank" rel="noopener">www.retroarch.com</a></td></tr>
+          <tr><th scope="row">Download</th><td>about 432 MB from buildbot.libretro.com</td></tr>
+          <tr><th scope="row">Needs VC runtime</th><td>No</td></tr>
+        </tbody>
+      </table>
+      <p>RetroArch is the large download: it comes as the program plus a full set of cores, about 432 MB between them. RiftEmulation starts each system with its own core, fullscreen. Update menus and the online core updater are hidden, "confirm on exit" is off, and RetroArch's configuration is not rewritten when it quits. Keyboard and controller both work at the same time. Press <kbd>F1</kbd> for RetroArch's own menu.</p>
+      <table>
+        <thead><tr><th>System</th><th>Core</th></tr></thead>
+        <tbody>
+      <tr><td>Arcade</td><td>FinalBurn Neo</td></tr>
+      <tr><td>Atari 2600</td><td>Stella</td></tr>
+      <tr><td>Atari 7800</td><td>ProSystem</td></tr>
+      <tr><td>Dreamcast</td><td>Flycast</td></tr>
+      <tr><td>Game Gear</td><td>Genesis Plus GX</td></tr>
+      <tr><td>Game Boy</td><td>Gambatte</td></tr>
+      <tr><td>Game Boy Advance</td><td>mGBA</td></tr>
+      <tr><td>Game Boy Color</td><td>Gambatte</td></tr>
+      <tr><td>Sega Genesis</td><td>Genesis Plus GX</td></tr>
+      <tr><td>Atari Jaguar</td><td>Virtual Jaguar</td></tr>
+      <tr><td>Atari Lynx</td><td>Handy</td></tr>
+      <tr><td>Master System</td><td>Genesis Plus GX</td></tr>
+      <tr><td>Nintendo 64</td><td>Mupen64Plus-Next</td></tr>
+      <tr><td>Nintendo DS</td><td>DeSmuME</td></tr>
+      <tr><td>NES</td><td>FCEUmm</td></tr>
+      <tr><td>Neo Geo Pocket</td><td>Beetle NeoPop</td></tr>
+      <tr><td>TurboGrafx-16</td><td>Beetle PCE Fast</td></tr>
+      <tr><td>Pokemon Mini</td><td>PokeMini</td></tr>
+      <tr><td>PlayStation</td><td>PCSX ReARMed</td></tr>
+      <tr><td>Sega 32X</td><td>PicoDrive</td></tr>
+      <tr><td>SG-1000</td><td>Genesis Plus GX</td></tr>
+      <tr><td>SNES</td><td>Snes9x</td></tr>
+      <tr><td>Watara Supervision</td><td>Potator</td></tr>
+      <tr><td>Vectrex</td><td>vecx</td></tr>
+      <tr><td>Virtual Boy</td><td>Beetle VB</td></tr>
+      <tr><td>WonderSwan</td><td>Beetle WonderSwan</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warning">
+        <p class="callout-title">Some cores are non-commercial</p>
+        <p>RetroArch is GPL-3.0-or-later, but each core has its own licence. Snes9x, FinalBurn Neo, Genesis Plus GX and PicoDrive are free for non-commercial use only.</p>
+      </div>
+
+      <h2>PPSSPP</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Runs</th><td>PlayStation Portable games</td></tr>
+          <tr><th scope="row">Version</th><td>1.20.4 (pinned)</td></tr>
+          <tr><th scope="row">Licence</th><td>GPL-2.0-or-later</td></tr>
+          <tr><th scope="row">Official site</th><td><a href="https://www.ppsspp.org" target="_blank" rel="noopener">www.ppsspp.org</a></td></tr>
+          <tr><th scope="row">Download</th><td>about 28 MB from www.ppsspp.org</td></tr>
+          <tr><th scope="row">Needs VC runtime</th><td>No</td></tr>
+        </tbody>
+      </table>
+      <p>PPSSPP starts fullscreen. RiftEmulation turns off its new-version check, stops it pausing when it loses focus, and writes the controller bindings. The pause menu is on <span class="pill">LT</span> or <kbd>Esc</kbd>, and fast-forward is on <span class="pill">RT</span> or <kbd>Tab</kbd>. Put <code>.iso</code> and <code>.pbp</code> files in the <code>PSP</code> subfolder. See <a href="games-folder.html">Games folder &amp; systems</a>.</p>
+
+      <h2>Azahar</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Runs</th><td>Nintendo 3DS games (decrypted copies only)</td></tr>
+          <tr><th scope="row">Version</th><td>2127.1 (pinned)</td></tr>
+          <tr><th scope="row">Licence</th><td>GPL-2.0-or-later</td></tr>
+          <tr><th scope="row">Official site</th><td><a href="https://azahar-emu.org" target="_blank" rel="noopener">azahar-emu.org</a></td></tr>
+          <tr><th scope="row">Download</th><td>about 54 MB from github.com</td></tr>
+          <tr><th scope="row">Needs VC runtime</th><td>Yes (installed for you if missing)</td></tr>
+        </tbody>
+      </table>
+      <p>Azahar starts fullscreen, with its update check and close confirmation turned off. The touch screen is the mouse. Encrypted copies are shown as Incompatible and never started.</p>
+
+      <h2>Lichii</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Runs</th><td>Switch 2 games (experimental)</td></tr>
+          <tr><th scope="row">Version</th><td>build-457 (pinned)</td></tr>
+          <tr><th scope="row">Licence</th><td>GPL-3.0-or-later</td></tr>
+          <tr><th scope="row">Official site</th><td><a href="https://github.com/zortos293/Lichii" target="_blank" rel="noopener">github.com/zortos293/Lichii</a></td></tr>
+          <tr><th scope="row">Download</th><td>about 99 MB from github.com</td></tr>
+          <tr><th scope="row">Needs VC runtime</th><td>Yes (installed for you if missing)</td></tr>
+        </tbody>
+      </table>
+      <p>Lichii starts fullscreen, with its update check and stop confirmation turned off. It is the one emulator that RiftEmulation does <strong>not</strong> map to your controller: choose it once in Lichii's Controls settings. See <a href="controls.html#switch-2-and-lichii">Controls</a>.</p>
+      <p>The setup downloads the pinned Lichii build. If that build has been removed from its project page, RiftEmulation takes the newest official release of the same file instead, and checks it against the SHA-256 that GitHub publishes for it.</p>
+
+      <h2>Downloads and hash checks</h2>
+      <ul>
+        <li><strong>Official sources only.</strong> Each emulator comes straight from its own project: GitHub releases, <code>dl.dolphin-emu.org</code>, <code>buildbot.libretro.com</code> and <code>www.ppsspp.org</code>.</li>
+        <li><strong>Pinned versions.</strong> Each RiftEmulation release installs the exact versions listed on this page.</li>
+        <li><strong>Checked.</strong> Every file is checked for size and for its SHA-256 hash. A mismatch is discarded and the emulator is not installed.</li>
+        <li><strong>HTTPS only.</strong> A download that is not over a secure connection is stopped.</li>
+        <li><strong>7-Zip</strong> (<code>7zr.exe</code>, LGPL-2.1) is downloaded to unpack the 7z archives, and is checked the same way.</li>
+      </ul>
+      <p>All six together are about 659 MB. For what happens during the download, see <a href="installation.html#what-happens-during-setup">Install &amp; first run</a>.</p>
+
+      <h2>Adding and removing emulators</h2>
+      <p>Open <strong>Options &rarr; Emulators</strong>. The subtitle shows "{n} of {total} installed. Pick any you'd like to add." Tick the ones you want and choose the download button. Emulators that are already installed are marked and cannot be ticked again. When all six are installed it says "Everything is installed."</p>
+      <p>RiftEmulation has no uninstall button. An emulator counts as installed when its folder under <code>emulators</code> holds a <code>launcher-entry.json</code>, so to remove one, close RiftEmulation and delete that emulator's folder. To reinstall, add it again from Options &rarr; Emulators.</p>
+    </article>
+    <nav data-docs-pager aria-label="Previous and next pages"></nav>
+    <p class="docs-edit" data-docs-edit></p>
+  </main>
+
+  <aside class="docs-toc" data-docs-toc aria-label="On this page"></aside>
+</div>
+
+<footer data-site-footer></footer>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/shots.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

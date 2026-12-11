@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog - RiftEmulation</title>
+  <meta name="description" content="What changed in each RiftEmulation release, newest first, with the known limits of each version.">
+  <meta name="theme-color" content="#121016">
+  <link rel="icon" href="assets/img/favicon.ico">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-root="" data-page="changelog">
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-site-header></header>
+
+<main id="main">
+  <div class="container">
+    <div class="page">
+      <h1>Changelog</h1>
+      <p>Every release, newest first. <a href="https://github.com/solucent-b/RiftEmulation/releases" target="_blank" rel="noopener">All releases on GitHub</a> &middot; <a href="docs/index.html">Documentation</a> &middot; <a href="credits.html">Credits and licences</a></p>
+
+      <section class="release">
+        <h2>v1.1.1 (latest)</h2>
+        <ul>
+          <li>Wii U disc images (.wud / .wux) with a .key file beside them now play. Put Game.key next to Game.wud and RiftEmulation adds the disc key to Cemu when the game starts, so Cemu no longer says it could not decrypt the game.</li>
+        </ul>
+
+        <h2>v1.1.0</h2>
+        <ul>
+          <li>Keyboard and mouse: start a game with no controller switched on and it is set up for the keyboard instead. Your controller setup comes back untouched the next time a controller is on.</li>
+          <li>One keyboard layout on every system: W A S D to move, arrow keys for the right stick, I J K L for the face buttons, Q / E and U / O for the shoulders and triggers, Enter for Start. On Wii the mouse is the pointer.</li>
+          <li>New Options &gt; Controls page showing the controller and keyboard buttons for every system.</li>
+          <li>Hold Esc for 1.5 seconds to quit a game from the keyboard.</li>
+          <li>The launcher shows keyboard keys instead of controller buttons while you use the keyboard or mouse, and switches back as soon as you touch the controller.</li>
+          <li>Every button hint can be clicked, right-click goes back, and the volume bars and sound pack arrows work with the mouse.</li>
+        </ul>
+        <h3>Known limits</h3>
+        <ul>
+          <li>Switch 2 (Lichii) keeps its own controls and is not switched automatically.</li>
+          <li>A controller switched on in the middle of a game is picked up the next time you start one.</li>
+        </ul>
+      </section>
+
+      <section class="release">
+        <h2>v1.0.0</h2>
+        <ul>
+          <li>Single <code>RiftEmulation.exe</code> for Windows 10/11 (64-bit). Nothing needs to be installed first.</li>
+          <li>First-run setup: pick your games folder, choose emulators, and one button downloads and sets them up with a progress bar.</li>
+          <li>Emulators: Cemu, Dolphin, RetroArch (26 classic systems), PPSSPP, Azahar and Lichii, each downloaded from its official source, version-pinned and hash-checked.</li>
+          <li>Xbox controller mapping is set up automatically for every emulator except Lichii, where you choose your controller once.</li>
+          <li>Game shelf that works out each game's system from its file type, disc header, zip contents or console subfolder.</li>
+          <li>Games that can't be played are shown as Incompatible with the reason.</li>
+          <li>Nine themes, animated backdrops and two sound packs.</li>
+          <li>Options pages for Emulators, Games folder and Credits.</li>
+        </ul>
+        <h3>Known limits</h3>
+        <ul>
+          <li>The exe is not code-signed, so Windows shows an unknown-publisher warning on first run.</li>
+          <li>Nintendo 3DS games must be decrypted copies.</li>
+          <li>No games, keys or firmware are included or downloaded.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer data-site-footer></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shots.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

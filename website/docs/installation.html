@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install &amp; first run - RiftEmulation docs</title>
+  <meta name="description" content="Download RiftEmulation, get past the Windows unknown-publisher warning, and walk through first-run setup: your games folder and the emulators.">
+  <meta name="theme-color" content="#121016">
+  <link rel="icon" href="../assets/img/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-site-header></header>
+
+<div class="docs-shell">
+  <aside class="docs-sidebar" data-docs-sidebar aria-label="Documentation menu"></aside>
+
+  <main id="main" class="docs-main">
+    <article class="prose">
+      <h1>Install &amp; first run</h1>
+      <p class="page-lead">RiftEmulation is one file. This page walks through the download, the Windows warning, and the two setup steps in more detail.</p>
+
+      <h2>Requirements</h2>
+      <ul>
+        <li><strong>Windows 10 or 11, 64-bit.</strong> RiftEmulation is built on .NET 8, but the exe is self-contained, so you do not need to install .NET or anything else first.</li>
+        <li><strong>About 660 MB of free space</strong> if you pick every emulator. The unpacking step needs more room than the download itself, so RiftEmulation checks free disk space before it starts each emulator.</li>
+        <li><strong>An internet connection</strong> during setup. After that, the launcher works offline.</li>
+        <li><strong>An Xbox controller</strong> is best, but not required. Games start with keyboard and mouse controls if none is switched on.</li>
+        <li><strong>Game files you own.</strong> RiftEmulation includes no games, keys or firmware.</li>
+      </ul>
+      <p>RiftEmulation does not ask for administrator rights. The only time Windows may show a permission prompt is when an emulator needs the Visual C++ runtime (see <a href="#the-visual-c-runtime">below</a>).</p>
+
+      <h2>Download</h2>
+      <p>Download <code>RiftEmulation.exe</code> from the <a href="https://github.com/solucent-b/RiftEmulation/releases/latest" target="_blank" rel="noopener">latest release</a> on GitHub. Put it anywhere you like, for example on the desktop or in a folder of its own.</p>
+      <p>There is no installer. The exe is the whole launcher, and it creates its data folder the first time it runs. By default that is <code>%LOCALAPPDATA%\RiftEmulation</code>. To keep everything next to the exe instead, read <a href="files-and-portable.html#portable-mode">Portable mode</a> before you run it for the first time.</p>
+
+      <h2>The unknown-publisher warning</h2>
+      <p>The first time you run the exe, Windows may show a blue <strong>Windows protected your PC</strong> window, or an "unknown publisher" prompt. This is expected.</p>
+      <p><strong>Why it happens:</strong> RiftEmulation is not code-signed. A code-signing certificate costs money every year, and Windows trusts a new, unsigned program less until many people have run it. The warning is about the missing signature, not about anything the program was found to do.</p>
+      <ol class="steps">
+        <li><h4>Choose More info</h4><p>Click the <strong>More info</strong> link in the blue window. This reveals the file name and the publisher line, which says "Unknown publisher".</p></li>
+        <li><h4>Choose Run anyway</h4><p>A <strong>Run anyway</strong> button appears. Click it. Windows remembers your choice for that file.</p></li>
+      </ol>
+      <div class="callout note">
+        <p class="callout-title">You can check the source</p>
+        <p>The full source is on GitHub, and you can build the exe yourself. See <a href="building.html">Building from source</a>. Downloads inside the app are separate from this warning: every emulator download is checked against a known SHA-256 hash.</p>
+      </div>
+      <p>If you downloaded the exe and your browser or antivirus holds it back, see <a href="troubleshooting.html">Troubleshooting &amp; FAQ</a>.</p>
+
+      <h2>First launch</h2>
+      <h3>The splash</h3>
+      <p>A short start-up animation plays: the RiftEmulation mark, a seam of light, then the rift opens onto the shelf. Press any controller button or key to skip it.</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/splash.png" alt="The start-up splash: the RiftEmulation purple and gold mark above the wordmark on a near-black background." width="1600" height="900" loading="lazy">
+        <figcaption>The splash. It plays every time the launcher starts.</figcaption>
+      </figure>
+
+      <h3>Welcome</h3>
+      <p>First-run setup opens by itself when no games folder has been chosen yet, or when no emulator is installed. The Welcome screen says "Let's get your games ready. It only takes a minute." and lists the three things ahead: choose where your games live, download the emulators, and play.</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/setup-first-run.png" alt="The Welcome to RiftEmulation dialog with a Get started button and three information rows, over a dimmed empty shelf." width="1600" height="900" loading="lazy">
+        <figcaption>Welcome. Choose <strong>Get started</strong>, or <strong>Skip for now</strong> to leave it for later.</figcaption>
+      </figure>
+
+      <h2>First-run setup</h2>
+      <h3>Step 1: Where are your games?</h3>
+      <p>The first step is <strong>STEP 1 OF 2</strong>. It asks you to "Pick the folder you keep them in. We'll make it if it's new." RiftEmulation suggests a folder. With the default data location, that is <code>Documents\Games</code>.</p>
+      <ul>
+        <li>Choose <strong>Use this folder</strong> to accept the suggestion.</li>
+        <li>Choose <strong>Choose a different folder&hellip;</strong> to open the Windows folder picker.</li>
+      </ul>
+      <p>If RiftEmulation cannot use the folder you picked, it says "Couldn't use that folder" and asks you to pick another one. You can change the folder later in <a href="options.html#games-folder">Options</a>. For what to put in it, see <a href="games-folder.html">Games folder &amp; systems</a>.</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/setup-folder.png" alt="Setup step 1 of 2: Where are your games? A folder path, a Use this folder button and a Choose a different folder button." width="1600" height="900" loading="lazy">
+        <figcaption>Step 1 of 2. The folder is created if it does not exist yet.</figcaption>
+      </figure>
+
+      <h3>Step 2: Get the emulators</h3>
+      <p>The second step is <strong>STEP 2 OF 2</strong>: "These play your games. Pick the consoles you need." Every emulator is ticked to begin with. Untick the ones you will not use.</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/setup-emulators.png" alt="Setup step 2 of 2: Get the emulators, a checklist of emulators with sizes and a Download and set up button showing 6 emulators, about 659 MB." width="1600" height="900" loading="lazy">
+        <figcaption>Step 2 of 2. The button counts your picks and shows the total download.</figcaption>
+      </figure>
+      <p>The button reads <strong>Download and set up</strong>, followed by how many emulators you picked and about how much will download. If you untick everything, it becomes <strong>Continue without emulators</strong>, with the note "You can add them later in Options."</p>
+      <table>
+        <thead><tr><th>Emulator</th><th>Plays</th><th>Version</th><th>Download</th><th>Needs VC runtime</th></tr></thead>
+        <tbody>
+      <tr><td><strong>Cemu</strong></td><td>Wii U</td><td>2.6</td><td>about 26 MB</td><td>No</td></tr>
+      <tr><td><strong>Dolphin</strong></td><td>GameCube, Wii</td><td>2609b</td><td>about 20 MB</td><td>Yes</td></tr>
+      <tr><td><strong>RetroArch</strong></td><td>26 classic systems</td><td>1.22.2</td><td>about 432 MB</td><td>No</td></tr>
+      <tr><td><strong>PPSSPP</strong></td><td>PlayStation Portable</td><td>1.20.4</td><td>about 28 MB</td><td>No</td></tr>
+      <tr><td><strong>Azahar</strong></td><td>Nintendo 3DS</td><td>2127.1</td><td>about 54 MB</td><td>Yes</td></tr>
+      <tr><td><strong>Lichii</strong></td><td>Switch 2</td><td>build-457</td><td>about 99 MB</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+      <p>All six together come to about 659 MB. The sizes are from the setup catalog inside the exe. See <a href="emulators.html">Emulators</a> for what each one is.</p>
+
+      <h2>What happens during setup</h2>
+      <p>When you press <strong>Download and set up</strong>, a "Setting things up" page shows each emulator moving through these states: <em>Waiting</em>, <em>Getting ready</em>, <em>Downloading</em> (with how much is done), <em>Waiting for Windows</em>, <em>Unpacking</em>, <em>Setting up</em> and <em>Ready</em>. The footnote says "Downloads come straight from each project."</p>
+      <h3>Where downloads come from</h3>
+      <ul>
+        <li>Each emulator downloads from its own official source. Hosts include GitHub, <code>dl.dolphin-emu.org</code>, <code>buildbot.libretro.com</code> and <code>www.ppsspp.org</code>.</li>
+        <li>Downloads use HTTPS only. A download that tries to use an insecure connection is stopped.</li>
+        <li>Each emulator version is pinned. Every file is size-checked and checked against a SHA-256 hash. If the hash does not match, the file is thrown away and not installed.</li>
+        <li>A failed download is retried, up to three attempts, before RiftEmulation gives up.</li>
+        <li>Some downloads are 7z archives. RiftEmulation fetches the official 7-Zip unpacker (<code>7zr.exe</code>) first, and checks that too.</li>
+      </ul>
+      <h3 id="the-visual-c-runtime">The Visual C++ runtime</h3>
+      <p>Dolphin, Azahar and Lichii are built with Microsoft Visual C++ and need its 2015&ndash;2022 runtime for 64-bit Windows. Many PCs already have it. If yours does not, RiftEmulation downloads Microsoft's installer, checks that it is signed by Microsoft, and runs it. Windows then shows its own permission prompt (the emulator shows as "Waiting for Windows"). Allow it so setup can finish. If you refuse, those emulators are reported as not installed and you can run setup again.</p>
+      <h3>Setting them up for you</h3>
+      <p>After unpacking, RiftEmulation writes each emulator's settings so it starts fullscreen, does not ask to confirm quitting, does not check for updates on its own, and is mapped to an Xbox controller. Details are on the <a href="emulators.html">Emulators</a> page. Lichii is the exception: you choose its controller yourself (see <a href="controls.html#switch-2-and-lichii">Controls</a>).</p>
+      <h3>Cancelling, and when it finishes</h3>
+      <p>Choose <strong>Cancel</strong> at any time. Nothing else is downloaded, and you can pick up again in <strong>Options &rarr; Emulators</strong>. A download that was already checked is kept so a retry can reuse it.</p>
+      <p>When setup ends, the final page tells you how it went:</p>
+      <table>
+        <thead><tr><th>Title</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>You're all set</td><td>Everything you picked is installed. "Put games in your folder and they'll appear on your shelf."</td></tr>
+          <tr><td>Almost there</td><td>Some emulators did not finish. Try again, or carry on and add them later. The page offers <strong>Retry</strong> and <strong>Continue without it</strong>.</td></tr>
+          <tr><td>Couldn't download</td><td>Nothing could be downloaded. "Check your internet connection, then try again." You can use <strong>Try again</strong>, or carry on without them.</td></tr>
+          <tr><td>Stopped</td><td>You cancelled. "Nothing else will be downloaded. You can pick up again any time in Options &rarr; Emulators."</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warning">
+        <p class="callout-title">No games, keys or firmware</p>
+        <p>Setup installs emulators only. Nothing in it includes a game, a decryption key or console firmware, and RiftEmulation does not download any. Use only games you own.</p>
+      </div>
+
+      <h2>Skip setup and do it later</h2>
+      <p>Choose <strong>Skip for now</strong> on the Welcome screen (or press <span class="pill">B</span> / <kbd>Esc</kbd>). RiftEmulation shows "You can finish setting up in Options". The shelf is empty until an emulator is installed, and it says "No emulators set up yet. Get them in Options &rarr; Emulators and your games will appear here."</p>
+      <p>Setup comes back on its own the next time you start the launcher, as long as no games folder is saved or no emulator is installed. To add emulators any time, open Options and choose <strong>Emulators</strong>. See <a href="options.html#emulators">Options menu</a>.</p>
+
+      <h2>After the first run</h2>
+      <p>Drop games into your games folder, then press <span class="pill">Y</span> or <kbd>F5</kbd> to refresh. They appear on the shelf. If a game does not show up, start with <a href="troubleshooting.html#my-game-is-not-on-the-shelf">My game is not on the shelf</a>.</p>
+    </article>
+    <nav data-docs-pager aria-label="Previous and next pages"></nav>
+    <p class="docs-edit" data-docs-edit></p>
+  </main>
+
+  <aside class="docs-toc" data-docs-toc aria-label="On this page"></aside>
+</div>
+
+<footer data-site-footer></footer>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/shots.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

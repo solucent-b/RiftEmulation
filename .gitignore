@@ -8,6 +8,8 @@
 !/src/
 !/themes/
 !/sounds/
+!/website/
+/website/notes/
 
 # Old launcher this project replaced
 /src/GameShelf/

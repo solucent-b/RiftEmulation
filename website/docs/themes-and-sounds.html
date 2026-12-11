@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Themes &amp; sounds - RiftEmulation docs</title>
+  <meta name="description" content="The nine built-in themes, animated backdrops and two sound packs in RiftEmulation, how to switch them, and how to write your own theme or sound pack.">
+  <meta name="theme-color" content="#121016">
+  <link rel="icon" href="../assets/img/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-site-header></header>
+
+<div class="docs-shell">
+  <aside class="docs-sidebar" data-docs-sidebar aria-label="Documentation menu"></aside>
+
+  <main id="main" class="docs-main">
+    <article class="prose">
+      <h1>Themes &amp; sounds</h1>
+      <p class="page-lead">Nine themes, seven backdrop styles and two sound packs. Switch any of them live from Options, or add your own with a small file.</p>
+
+      <h2>Themes</h2>
+      <p>A theme sets the colours, the animated backdrop, the roundness of cards and panels, the font, and the colour pair used for each console's generated covers. Every theme is a small JSON file. The nine below are built into the exe. The colour swatches are the real values from each theme file: background, surface, primary, secondary, glow and text.</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/options-themes.png" alt="The Options Themes gallery with preview thumbnails, names and one-line descriptions. Rift is marked In use." width="1600" height="900" loading="lazy">
+        <figcaption>Options &rarr; Themes. Rift is marked "In use".</figcaption>
+      </figure>
+      <h3>Rift</h3>
+      <p>Midnight violet split by a seam of molten gold.</p>
+      <p><span title="bg0 #09050F" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#09050F;vertical-align:middle"></span> <span title="bg1 #1A0D30" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#1A0D30;vertical-align:middle"></span> <span title="surface #1D1131" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#1D1131;vertical-align:middle"></span> <span title="primary #F4C24F" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#F4C24F;vertical-align:middle"></span> <span title="secondary #9A66FF" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#9A66FF;vertical-align:middle"></span> <span title="glow #FFC845" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FFC845;vertical-align:middle"></span> <span title="text #FBF7FF" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FBF7FF;vertical-align:middle"></span><br><span class="muted small">bg0 <code>#09050F</code> &middot; bg1 <code>#1A0D30</code> &middot; surface <code>#1D1131</code> &middot; primary <code>#F4C24F</code> &middot; secondary <code>#9A66FF</code> &middot; glow <code>#FFC845</code> &middot; text <code>#FBF7FF</code></span></p>
+      <p class="small dim">Backdrop: <strong>rift</strong> &middot; Font: Segoe UI Variable Display &middot; Id: <code>rift</code> &middot; the default</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-rift.png" alt="The shelf in the Rift theme. Midnight violet split by a seam of molten gold." width="1600" height="900" loading="lazy">
+        <figcaption>Rift.</figcaption>
+      </figure>
+
+      <h3>Amethyst</h3>
+      <p>Soft lavender purples with a calm champagne gold.</p>
+      <p><span title="bg0 #181230" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#181230;vertical-align:middle"></span> <span title="bg1 #2B2256" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#2B2256;vertical-align:middle"></span> <span title="surface #3A2E6E" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#3A2E6E;vertical-align:middle"></span> <span title="primary #EBD29A" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#EBD29A;vertical-align:middle"></span> <span title="secondary #C6A9FF" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#C6A9FF;vertical-align:middle"></span> <span title="glow #D9B8FF" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#D9B8FF;vertical-align:middle"></span> <span title="text #FFFFFF" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FFFFFF;vertical-align:middle"></span><br><span class="muted small">bg0 <code>#181230</code> &middot; bg1 <code>#2B2256</code> &middot; surface <code>#3A2E6E</code> &middot; primary <code>#EBD29A</code> &middot; secondary <code>#C6A9FF</code> &middot; glow <code>#D9B8FF</code> &middot; text <code>#FFFFFF</code></span></p>
+      <p class="small dim">Backdrop: <strong>aurora</strong> &middot; Font: Segoe UI Variable Display &middot; Id: <code>amethyst</code></p>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-amethyst.png" alt="The shelf in the Amethyst theme. Soft lavender purples with a calm champagne gold." width="1600" height="900" loading="lazy">
+        <figcaption>Amethyst.</figcaption>
+      </figure>
+
+      <h3>Bubblegum</h3>
+      <p>Dark plum with hot pink and bright cyan, playful</p>
+      <p><span title="bg0 #1A0A1F" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#1A0A1F;vertical-align:middle"></span> <span title="bg1 #2A1033" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#2A1033;vertical-align:middle"></span> <span title="surface #3A1A47" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#3A1A47;vertical-align:middle"></span> <span title="primary #FF4FA3" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FF4FA3;vertical-align:middle"></span> <span title="secondary #26E6F2" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#26E6F2;vertical-align:middle"></span> <span title="glow #FF4FA3" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FF4FA3;vertical-align:middle"></span> <span title="text #FFF5FC" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FFF5FC;vertical-align:middle"></span><br><span class="muted small">bg0 <code>#1A0A1F</code> &middot; bg1 <code>#2A1033</code> &middot; surface <code>#3A1A47</code> &middot; primary <code>#FF4FA3</code> &middot; secondary <code>#26E6F2</code> &middot; glow <code>#FF4FA3</code> &middot; text <code>#FFF5FC</code></span></p>
+      <p class="small dim">Backdrop: <strong>grid</strong> &middot; Font: Segoe UI Variable Display &middot; Id: <code>bubblegum</code></p>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-bubblegum.png" alt="The shelf in the Bubblegum theme. Dark plum with hot pink and bright cyan, playful" width="1600" height="900" loading="lazy">
+        <figcaption>Bubblegum.</figcaption>
+      </figure>
+
+      <h3>Eclipse</h3>
+      <p>Near-black OLED canvas with fine gold lines and a whisper of purple.</p>
+      <p><span title="bg0 #000000" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#000000;vertical-align:middle"></span> <span title="bg1 #08060E" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#08060E;vertical-align:middle"></span> <span title="surface #0F0C18" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#0F0C18;vertical-align:middle"></span> <span title="primary #F5C451" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#F5C451;vertical-align:middle"></span> <span title="secondary #8E73D9" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#8E73D9;vertical-align:middle"></span> <span title="glow #F5C451" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#F5C451;vertical-align:middle"></span> <span title="text #FFFFFF" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FFFFFF;vertical-align:middle"></span><br><span class="muted small">bg0 <code>#000000</code> &middot; bg1 <code>#08060E</code> &middot; surface <code>#0F0C18</code> &middot; primary <code>#F5C451</code> &middot; secondary <code>#8E73D9</code> &middot; glow <code>#F5C451</code> &middot; text <code>#FFFFFF</code></span></p>
+      <p class="small dim">Backdrop: <strong>starfield</strong> &middot; Font: Bahnschrift &middot; Id: <code>eclipse</code></p>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-eclipse.png" alt="The shelf in the Eclipse theme. Near-black OLED canvas with fine gold lines and a whisper of purple." width="1600" height="900" loading="lazy">
+        <figcaption>Eclipse.</figcaption>
+      </figure>
+
+      <h3>Ember</h3>
+      <p>Dark charcoal-red with fiery orange and amber</p>
+      <p><span title="bg0 #0C0606" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#0C0606;vertical-align:middle"></span> <span title="bg1 #1A0E0D" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#1A0E0D;vertical-align:middle"></span> <span title="surface #2A1614" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#2A1614;vertical-align:middle"></span> <span title="primary #FF6A2B" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FF6A2B;vertical-align:middle"></span> <span title="secondary #FFB627" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FFB627;vertical-align:middle"></span> <span title="glow #FF6A2B" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FF6A2B;vertical-align:middle"></span> <span title="text #FFF6F2" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FFF6F2;vertical-align:middle"></span><br><span class="muted small">bg0 <code>#0C0606</code> &middot; bg1 <code>#1A0E0D</code> &middot; surface <code>#2A1614</code> &middot; primary <code>#FF6A2B</code> &middot; secondary <code>#FFB627</code> &middot; glow <code>#FF6A2B</code> &middot; text <code>#FFF6F2</code></span></p>
+      <p class="small dim">Backdrop: <strong>embers</strong> &middot; Font: Bahnschrift &middot; Id: <code>ember</code></p>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-ember.png" alt="The shelf in the Ember theme. Dark charcoal-red with fiery orange and amber" width="1600" height="900" loading="lazy">
+        <figcaption>Ember.</figcaption>
+      </figure>
+
+      <h3>Emerald</h3>
+      <p>Deep forest teal-black with emerald green and warm gold</p>
+      <p><span title="bg0 #04100D" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#04100D;vertical-align:middle"></span> <span title="bg1 #0A1F1A" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#0A1F1A;vertical-align:middle"></span> <span title="surface #12302A" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#12302A;vertical-align:middle"></span> <span title="primary #2FD08A" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#2FD08A;vertical-align:middle"></span> <span title="secondary #E8B84A" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#E8B84A;vertical-align:middle"></span> <span title="glow #2FD08A" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#2FD08A;vertical-align:middle"></span> <span title="text #F2FBF7" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#F2FBF7;vertical-align:middle"></span><br><span class="muted small">bg0 <code>#04100D</code> &middot; bg1 <code>#0A1F1A</code> &middot; surface <code>#12302A</code> &middot; primary <code>#2FD08A</code> &middot; secondary <code>#E8B84A</code> &middot; glow <code>#2FD08A</code> &middot; text <code>#F2FBF7</code></span></p>
+      <p class="small dim">Backdrop: <strong>aurora</strong> &middot; Font: Segoe UI Variable Display &middot; Id: <code>emerald</code></p>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-emerald.png" alt="The shelf in the Emerald theme. Deep forest teal-black with emerald green and warm gold" width="1600" height="900" loading="lazy">
+        <figcaption>Emerald.</figcaption>
+      </figure>
+
+      <h3>Glacier</h3>
+      <p>Deep navy with icy cyan, blue and soft white</p>
+      <p><span title="bg0 #050B1A" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#050B1A;vertical-align:middle"></span> <span title="bg1 #0B1730" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#0B1730;vertical-align:middle"></span> <span title="surface #14244A" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#14244A;vertical-align:middle"></span> <span title="primary #38BDF8" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#38BDF8;vertical-align:middle"></span> <span title="secondary #DCEBFF" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#DCEBFF;vertical-align:middle"></span> <span title="glow #38BDF8" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#38BDF8;vertical-align:middle"></span> <span title="text #F4F9FF" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#F4F9FF;vertical-align:middle"></span><br><span class="muted small">bg0 <code>#050B1A</code> &middot; bg1 <code>#0B1730</code> &middot; surface <code>#14244A</code> &middot; primary <code>#38BDF8</code> &middot; secondary <code>#DCEBFF</code> &middot; glow <code>#38BDF8</code> &middot; text <code>#F4F9FF</code></span></p>
+      <p class="small dim">Backdrop: <strong>starfield</strong> &middot; Font: Segoe UI Variable Display &middot; Id: <code>glacier</code></p>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-glacier.png" alt="The shelf in the Glacier theme. Deep navy with icy cyan, blue and soft white" width="1600" height="900" loading="lazy">
+        <figcaption>Glacier.</figcaption>
+      </figure>
+
+      <h3>Royal</h3>
+      <p>Imperial purple with bright, confident gold.</p>
+      <p><span title="bg0 #0B0420" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#0B0420;vertical-align:middle"></span> <span title="bg1 #1C0B42" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#1C0B42;vertical-align:middle"></span> <span title="surface #26125A" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#26125A;vertical-align:middle"></span> <span title="primary #FFC933" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FFC933;vertical-align:middle"></span> <span title="secondary #B57BFF" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#B57BFF;vertical-align:middle"></span> <span title="glow #FFC933" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FFC933;vertical-align:middle"></span> <span title="text #FFF8E6" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FFF8E6;vertical-align:middle"></span><br><span class="muted small">bg0 <code>#0B0420</code> &middot; bg1 <code>#1C0B42</code> &middot; surface <code>#26125A</code> &middot; primary <code>#FFC933</code> &middot; secondary <code>#B57BFF</code> &middot; glow <code>#FFC933</code> &middot; text <code>#FFF8E6</code></span></p>
+      <p class="small dim">Backdrop: <strong>rift</strong> &middot; Font: Sitka Display &middot; Id: <code>royal</code></p>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-royal.png" alt="The shelf in the Royal theme. Imperial purple with bright, confident gold." width="1600" height="900" loading="lazy">
+        <figcaption>Royal.</figcaption>
+      </figure>
+
+      <h3>Sunforge</h3>
+      <p>Molten amber and bronze surfaces with purple sparks.</p>
+      <p><span title="bg0 #130B04" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#130B04;vertical-align:middle"></span> <span title="bg1 #2B1808" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#2B1808;vertical-align:middle"></span> <span title="surface #3B2410" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#3B2410;vertical-align:middle"></span> <span title="primary #FFB62E" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FFB62E;vertical-align:middle"></span> <span title="secondary #A66BFF" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#A66BFF;vertical-align:middle"></span> <span title="glow #FF9A1F" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FF9A1F;vertical-align:middle"></span> <span title="text #FFF4DE" style="display:inline-block;width:1.7rem;height:1.7rem;border-radius:3px;border:1px solid #2c2833;background:#FFF4DE;vertical-align:middle"></span><br><span class="muted small">bg0 <code>#130B04</code> &middot; bg1 <code>#2B1808</code> &middot; surface <code>#3B2410</code> &middot; primary <code>#FFB62E</code> &middot; secondary <code>#A66BFF</code> &middot; glow <code>#FF9A1F</code> &middot; text <code>#FFF4DE</code></span></p>
+      <p class="small dim">Backdrop: <strong>embers</strong> &middot; Font: Georgia &middot; Id: <code>sunforge</code></p>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-sunforge.png" alt="The shelf in the Sunforge theme. Molten amber and bronze surfaces with purple sparks." width="1600" height="900" loading="lazy">
+        <figcaption>Sunforge.</figcaption>
+      </figure>
+
+      <h2>Switching themes</h2>
+      <ol class="steps">
+        <li><h4>Open Options</h4><p>Press <span class="pill">Menu</span> or <kbd>Esc</kbd>, then choose <strong>Themes</strong>.</p></li>
+        <li><h4>Move to try one on</h4><p>The page says "Move to try a theme on." The whole launcher changes as you move, and you hear the <code>theme_change</code> sound.</p></li>
+        <li><h4>Keep or undo</h4><p>Press <span class="pill">A</span> or <kbd>Enter</kbd> to <strong>Keep</strong> the theme. A toast says "Theme set to {name}". Press <span class="pill">B</span> or <kbd>Esc</kbd> to <strong>Undo</strong> and go back to the one you had.</p></li>
+      </ol>
+      <p>The choice is saved as <code>theme</code> in <code>settings.json</code>. Here are three more of the Options sheet in other themes:</p>
+      <div class="grid cols-3">
+        <figure class="shot"><img src="../assets/screenshots/options-main-bubblegum.png" alt="The Options menu in the Bubblegum theme with a pink highlight bar." width="1600" height="900" loading="lazy"><figcaption>Bubblegum</figcaption></figure>
+        <figure class="shot"><img src="../assets/screenshots/options-main-glacier.png" alt="The Options menu in the Glacier theme with a blue highlight bar." width="1600" height="900" loading="lazy"><figcaption>Glacier</figcaption></figure>
+        <figure class="shot"><img src="../assets/screenshots/options-main-sunforge.png" alt="The Options menu in the Sunforge theme with a serif font and an amber highlight." width="1600" height="900" loading="lazy"><figcaption>Sunforge</figcaption></figure>
+      </div>
+
+      <h2>Backdrops</h2>
+      <p>Each theme picks one animated scene to draw behind the shelf, with its own <code>intensity</code> and <code>speed</code>. The scene pauses while a game is running or the window is minimised, so it is not drawing while you play.</p>
+      <table>
+        <thead><tr><th>Style</th><th>What it draws</th><th>Used by</th></tr></thead>
+        <tbody>
+      <tr><td><code>rift</code></td><td>Nebula, a luminous jagged seam (echoing the brand mark), energy pulses and drifting motes.</td><td>rift, royal</td></tr>
+      <tr><td><code>aurora</code></td><td>Three undulating curtains of light across the top, with a quiet glow below.</td><td>amethyst, emerald</td></tr>
+      <tr><td><code>starfield</code></td><td>Faint galactic wash, two parallax star layers and near stars that twinkle.</td><td>eclipse, glacier</td></tr>
+      <tr><td><code>embers</code></td><td>Warm breathing glow at the bottom, sparks rising and fading, and a few soft bokeh spots.</td><td>ember, sunforge</td></tr>
+      <tr><td><code>grid</code></td><td>Perspective floor grid gliding toward the viewer under a glowing horizon.</td><td>bubblegum</td></tr>
+      <tr><td><code>waves</code></td><td>Layered luminous swells along the bottom third.</td><td><span class="muted">none built in</span></td></tr>
+      <tr><td><code>plain</code></td><td>Static soft multi-stop glow, drawn once with no ongoing animation cost.</td><td><span class="muted">none built in</span></td></tr>
+        </tbody>
+      </table>
+      <p>An unknown style falls back to <code>plain</code>.</p>
+
+      <h2>Sound packs</h2>
+      <p>Interface sounds are a small set of short <code>.wav</code> clips. Two packs are built in:</p>
+      <ul>
+        <li><strong>Rift:</strong> Warm gold-glass chimes and soft mallets over deep purple swells, all in D major pentatonic: the sound of the rift opening.</li>
+        <li><strong>Pulse:</strong> Soft, rounded analogue-style synth blips in C major pentatonic: warm, friendly and minimal.</li>
+      </ul>
+      <figure class="shot">
+        <img src="../assets/screenshots/options-sound.png" alt="The Options Sound page with a Sound effects toggle set to On, a Volume meter at 50 and a Sound pack selector showing Rift." width="1600" height="900" loading="lazy">
+        <figcaption>Options &rarr; Sound.</figcaption>
+      </figure>
+      <h3>Changing the sound settings</h3>
+      <p>The page says "Use left and right to change a setting." It has three rows:</p>
+      <ul>
+        <li><strong>Sound effects</strong>: "Clicks and chimes as you move around". On or off.</li>
+        <li><strong>Volume</strong>: "How loud the sound effects are". Steps of the volume meter, with a gentle curve so the middle is not too loud.</li>
+        <li><strong>Sound pack</strong>: left and right switch pack, and you hear a sample of the new one. With only one pack installed, it plays the error sound instead. If no packs are found it says "No sound packs were found in the sounds folder."</li>
+      </ul>
+      <p>The settings are saved as <code>sound</code>, <code>volume</code> and <code>soundPack</code> in <code>settings.json</code>.</p>
+
+      <h3>The 15 sound cues</h3>
+      <p>Every pack uses the same fifteen cue names, one WAV file each. Try them here. The buttons only make a sound when you click them.</p>
+      <table>
+        <thead><tr><th>Cue</th><th>When it plays</th><th>Listen</th></tr></thead>
+        <tbody>
+      <tr><td><code>move</code></td><td>Moving along the shelf, and up and down the Options lists.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/move" aria-label="Play move from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/move" aria-label="Play move from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>move_edge</code></td><td>Bumping into the end of the shelf or a list, or trying to push a setting past its limit.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/move_edge" aria-label="Play move_edge from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/move_edge" aria-label="Play move_edge from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>select</code></td><td>Choosing something: opening a page, confirming a dialog, keeping a theme, previewing a new sound pack.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/select" aria-label="Play select from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/select" aria-label="Play select from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>launch</code></td><td>Starting a game, and pressing the button that starts the emulator downloads.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/launch" aria-label="Play launch from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/launch" aria-label="Play launch from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>back</code></td><td>Going back, closing a page, or leaving the launcher with Quit.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/back" aria-label="Play back from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/back" aria-label="Play back from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>menu_open</code></td><td>Opening the Options menu.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/menu_open" aria-label="Play menu_open from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/menu_open" aria-label="Play menu_open from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>menu_close</code></td><td>Closing the Options menu.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/menu_close" aria-label="Play menu_close from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/menu_close" aria-label="Play menu_close from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>toggle</code></td><td>Switching something on or off: Sound effects, Fullscreen, an emulator tick box. The volume ticks use it too, rising in pitch with the level.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/toggle" aria-label="Play toggle from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/toggle" aria-label="Play toggle from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>theme_change</code></td><td>Moving onto a theme in Options &rarr; Themes to try it on.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/theme_change" aria-label="Play theme_change from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/theme_change" aria-label="Play theme_change from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>error</code></td><td>Something went wrong: a game that cannot be played, an emulator that closed right away, a failed download.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/error" aria-label="Play error from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/error" aria-label="Play error from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>refresh</code></td><td>Refreshing the games list.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/refresh" aria-label="Play refresh from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/refresh" aria-label="Play refresh from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>controller_on</code></td><td>A controller was switched on or plugged in.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/controller_on" aria-label="Play controller_on from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/controller_on" aria-label="Play controller_on from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>controller_off</code></td><td>A controller was switched off or unplugged.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/controller_off" aria-label="Play controller_off from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/controller_off" aria-label="Play controller_off from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>startup</code></td><td>The start-up reveal when the launcher opens.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/startup" aria-label="Play startup from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/startup" aria-label="Play startup from the Pulse pack">Pulse</button></td></tr>
+      <tr><td><code>return</code></td><td>Coming back to the shelf after a game closes, and when setup finishes with everything installed.</td><td><button type="button" class="btn btn-ghost btn-sm" data-snd="rift/return" aria-label="Play return from the Rift pack">Rift</button> <button type="button" class="btn btn-ghost btn-sm" data-snd="pulse/return" aria-label="Play return from the Pulse pack">Pulse</button></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Add your own theme or sound pack</h2>
+      <h3>Where the files go</h3>
+      <p>Both live in your data folder (by default <code>%LOCALAPPDATA%\RiftEmulation</code>, or the exe's folder in <a href="files-and-portable.html#portable-mode">portable mode</a>):</p>
+      <pre data-lang="text"><code>&lt;data folder&gt;\
+  themes\
+    rift.json          built-in, copied here the first time you run
+    my-theme.json      yours
+  sounds\
+    rift\              built-in pack
+    pulse\             built-in pack
+    my-pack\
+      pack.json
+      move.wav
+      ...</code></pre>
+      <p>Files in <code>themes</code> and <code>sounds</code> add to the built-in ones and can override them. The built-in files are copied into these folders the first time you run RiftEmulation, so you can open one as a starting point. If you delete a built-in file, it is put back the next time the launcher starts. Restart RiftEmulation after you add or edit a file.</p>
+
+      <h3>Writing a theme</h3>
+      <p>A theme is one <code>.json</code> file in <code>themes</code>. Start from a copy of <code>rift.json</code>:</p>
+      <pre data-lang="json"><code>{
+  "id": "rift",
+  "name": "Rift",
+  "description": "Midnight violet split by a seam of molten gold.",
+  "backdrop": { "style": "rift", "intensity": 0.85, "speed": 1.0 },
+  "colors": {
+    "bg0": "#09050F",        "bg1": "#1A0D30",
+    "surface": "#1D1131",    "surfaceHi": "#2C1A4B",   "stroke": "#3E2A66",
+    "text": "#FBF7FF",       "textDim": "#C7B8E3",     "textMuted": "#8C7DB0",
+    "primary": "#F4C24F",    "primaryHi": "#FFE7A6",   "onPrimary": "#1B0B30",
+    "secondary": "#9A66FF",  "secondaryHi": "#C8A6FF",
+    "glow": "#FFC845",
+    "good": "#5FE3A1", "warn": "#FFB84D", "danger": "#FF6F86",
+    "backdropA": "#5B22C9", "backdropB": "#F4B93E", "backdropC": "#B8338C"
+  },
+  "systems": {
+    "default":  ["#6A34D6", "#1E0D42"],
+    "Wii U":    ["#3D63E0", "#141448"],
+    "Wii":      ["#9A82E6", "#2A1C5C"],
+    "GameCube": ["#7C3CEB", "#250C55"],
+    "Switch":   ["#D83F86", "#3B0E40"],
+    "Switch 2": ["#E2893A", "#401236"]
+  },
+  "shape": { "cardRadius": 22, "panelRadius": 26, "focusRing": 4, "glowRadius": 56 },
+  "font": { "family": "Segoe UI Variable Display", "titleWeight": 700 }
+}</code></pre>
+      <table>
+        <thead><tr><th>Key</th><th>What it does</th><th>Required</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>A unique short name, saved in <code>settings.json</code>. Two files with the same id: the second is skipped.</td><td>Yes</td></tr>
+          <tr><td><code>name</code></td><td>The name shown in Options &rarr; Themes.</td><td>Yes</td></tr>
+          <tr><td><code>description</code></td><td>The one-line description shown under the name.</td><td>No</td></tr>
+          <tr><td><code>colors</code></td><td>An object of colours, listed below. Only <code>bg0</code> and <code>primary</code> are needed. Missing ones are worked out from those.</td><td>Yes</td></tr>
+          <tr><td><code>backdrop.style</code></td><td>One of <code>rift</code>, <code>aurora</code>, <code>starfield</code>, <code>embers</code>, <code>grid</code>, <code>waves</code>, <code>plain</code>. Default <code>rift</code>.</td><td>No</td></tr>
+          <tr><td><code>backdrop.intensity</code></td><td>How strong the scene is, from 0 to 1. Default 0.8.</td><td>No</td></tr>
+          <tr><td><code>backdrop.speed</code></td><td>Animation speed, from 0 to 4. Default 1.</td><td>No</td></tr>
+          <tr><td><code>systems</code></td><td>Cover colours. Each key is a system name and each value is a pair of colours (top and bottom of the gradient). A system that is not listed uses <code>default</code>, and if there is no <code>default</code> one is made from <code>secondary</code>. A key also matches when it appears inside a longer system name.</td><td>No</td></tr>
+          <tr><td><code>shape.cardRadius</code></td><td>Corner radius of game cards, 0 to 60. Default 22.</td><td>No</td></tr>
+          <tr><td><code>shape.panelRadius</code></td><td>Corner radius of panels, 0 to 60. Default 26.</td><td>No</td></tr>
+          <tr><td><code>shape.focusRing</code></td><td>Thickness of the focus ring, 1 to 12. Default 4.</td><td>No</td></tr>
+          <tr><td><code>shape.glowRadius</code></td><td>Size of the glow around the focused card, 0 to 160. Default 56.</td><td>No</td></tr>
+          <tr><td><code>font.family</code></td><td>Any font installed on the PC. Default "Segoe UI Variable Display".</td><td>No</td></tr>
+          <tr><td><code>font.titleWeight</code></td><td>Weight of titles, 100 to 950. Default 700.</td><td>No</td></tr>
+        </tbody>
+      </table>
+      <p>The colour keys:</p>
+      <table>
+        <thead><tr><th>Key</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td><code>bg0</code>, <code>bg1</code></td><td>The deepest and next-deepest backgrounds.</td></tr>
+          <tr><td><code>surface</code>, <code>surfaceHi</code>, <code>stroke</code></td><td>Panels, raised panels and their borders.</td></tr>
+          <tr><td><code>text</code>, <code>textDim</code>, <code>textMuted</code></td><td>Main, secondary and quiet text.</td></tr>
+          <tr><td><code>primary</code>, <code>primaryHi</code>, <code>onPrimary</code></td><td>The main accent, its highlight, and text drawn on top of it.</td></tr>
+          <tr><td><code>secondary</code>, <code>secondaryHi</code></td><td>The second accent and its highlight.</td></tr>
+          <tr><td><code>glow</code></td><td>The glow around the focused card.</td></tr>
+          <tr><td><code>good</code>, <code>warn</code>, <code>danger</code></td><td>The "Ready to play", "Needs setup" and "Incompatible" colours.</td></tr>
+          <tr><td><code>backdropA</code>, <code>backdropB</code>, <code>backdropC</code></td><td>The three colours the backdrop scene draws with.</td></tr>
+        </tbody>
+      </table>
+      <p>Colours are written as <code>"#RRGGBB"</code>, or <code>"#AARRGGBB"</code> if you need transparency. JSON comments and trailing commas are allowed. A file that cannot be used is skipped: it must be valid JSON, under 256 KB, have an <code>id</code> and <code>name</code>, and have <code>bg0</code> and <code>primary</code> colours.</p>
+
+      <h3>Writing a sound pack</h3>
+      <p>A sound pack is a folder inside <code>sounds</code> with a <code>pack.json</code> and up to fifteen WAV files named after the cues above.</p>
+      <pre data-lang="json"><code>{
+  "id": "my-pack",
+  "name": "My pack",
+  "description": "Short and dry.",
+  "gains": { "move": 0.7, "launch": 1.2 }
+}</code></pre>
+      <ul>
+        <li><code>pack.json</code> is required. Without it, the folder is ignored. If it is not valid JSON, the pack is not offered.</li>
+        <li><code>id</code> falls back to the folder name, and <code>name</code> to the id. <code>description</code> is shown on the Sound page.</li>
+        <li><code>gains</code> is optional. It sets a per-cue loudness multiplier, 0 to 4. Cue names ignore case, underscores and hyphens, so <code>menu_open</code> and <code>menuOpen</code> both work.</li>
+        <li>Cue files are <code>move.wav</code>, <code>move_edge.wav</code> and so on. A cue with no file is simply silent.</li>
+      </ul>
+      <h4>WAV requirements</h4>
+      <ul>
+        <li>PCM at 8, 16, 24 or 32 bits, or floating point at 32 or 64 bits.</li>
+        <li>Mono or stereo. Mono is played on both sides. Anything with more channels uses the first two.</li>
+        <li>Any sample rate from 4,000 Hz to 768,000 Hz. The clip is converted to the sound device's rate when the pack loads.</li>
+        <li>Up to 30 seconds and 64 MB per file. Keep interface sounds short.</li>
+      </ul>
+      <p>Pick your pack in Options &rarr; Sound. The built-in packs are generated by small Node scripts in the repo, which you can use as a model. See <a href="building.html#project-layout">Building from source</a>.</p>
+    </article>
+    <nav data-docs-pager aria-label="Previous and next pages"></nav>
+    <p class="docs-edit" data-docs-edit></p>
+  </main>
+
+  <aside class="docs-toc" data-docs-toc aria-label="On this page"></aside>
+</div>
+
+<footer data-site-footer></footer>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/shots.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/docs.js"></script>
+<script>
+(function () {
+  var current = null;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-snd]');
+    if (!b) return;
+    try {
+      if (current) { current.pause(); }
+      current = new Audio('../assets/sounds/' + b.getAttribute('data-snd') + '.wav');
+      current.play();
+    } catch (err) { /* no audio available */ }
+  });
+})();
+</script>
+</body>
+</html>

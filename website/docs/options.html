@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options menu - RiftEmulation docs</title>
+  <meta name="description" content="Every row and page in the RiftEmulation Options menu: Themes, Sound, Emulators, Controls, Games folder, Refresh games, Open games folder, Fullscreen, Credits and Quit.">
+  <meta name="theme-color" content="#121016">
+  <link rel="icon" href="../assets/img/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-site-header></header>
+
+<div class="docs-shell">
+  <aside class="docs-sidebar" data-docs-sidebar aria-label="Documentation menu"></aside>
+
+  <main id="main" class="docs-main">
+    <article class="prose">
+      <h1>Options menu</h1>
+      <p class="page-lead">Everything you can change lives in one sheet that slides in over the shelf. Nothing here needs a mouse.</p>
+
+      <h2>Opening Options</h2>
+      <p>Press <span class="pill">Menu</span> on the controller, or <kbd>Esc</kbd> on the keyboard when no menu or dialog is open. The Options sheet opens over the dimmed shelf. The crumb at the top says RIFTEMULATION on the main page and OPTIONS on the pages inside it.</p>
+      <ul>
+        <li><strong>Move:</strong> D-pad or left stick, or the arrow keys, or <kbd>W</kbd> <kbd>S</kbd>, or the mouse.</li>
+        <li><strong>Select:</strong> <span class="pill">A</span> or <kbd>Enter</kbd>, or click a row.</li>
+        <li><strong>Back:</strong> <span class="pill">B</span>, <kbd>Backspace</kbd> or <kbd>Esc</kbd>, or right-click. Back from the main page closes Options.</li>
+      </ul>
+      <p>The button hints along the bottom change for each page ("Select", "Back", "Choose", "Change", "Keep", "Undo") and they can be clicked.</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/options-main.png" alt="The Options list: Themes, Sound, Emulators, Controls, Games folder, Refresh games, Open games folder and Fullscreen, each with its current value on the right." width="1600" height="900" loading="lazy">
+        <figcaption>The main page. Each row shows its current value. Credits and Quit are further down the list.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../assets/screenshots/options-main-controller.png" alt="The same Options list with round A Select and B Back controller glyphs in the footer." width="1600" height="900" loading="lazy">
+        <figcaption>With a controller in use, the footer shows controller glyphs instead of key names.</figcaption>
+      </figure>
+
+      <h2>The main page</h2>
+      <table>
+        <thead><tr><th>Row</th><th>Value shown</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#themes">Themes</a></td><td>The current theme name</td><td>Opens the themes gallery.</td></tr>
+          <tr><td><a href="#sound">Sound</a></td><td>Sound pack and volume, for example "Rift &middot; 50%", or "Off"</td><td>Opens the sound settings.</td></tr>
+          <tr><td><a href="#emulators">Emulators</a></td><td>"{n} of {total} installed", or "Installing&hellip;"</td><td>Add emulators.</td></tr>
+          <tr><td><a href="#controls">Controls</a></td><td>"Controller" or "Keyboard"</td><td>Shows the buttons for each system.</td></tr>
+          <tr><td><a href="#games-folder">Games folder</a></td><td>The folder name, or "Not set"</td><td>Change where your games are.</td></tr>
+          <tr><td><a href="#refresh-games">Refresh games</a></td><td></td><td>Looks for games again.</td></tr>
+          <tr><td><a href="#open-games-folder">Open games folder</a></td><td></td><td>Opens it in File Explorer.</td></tr>
+          <tr><td><a href="#fullscreen">Fullscreen</a></td><td>On or Off</td><td>Toggles fullscreen.</td></tr>
+          <tr><td><a href="#credits">Credits</a></td><td></td><td>Who made the emulators.</td></tr>
+          <tr><td><a href="#quit-riftemulation">Quit RiftEmulation</a></td><td></td><td>Closes the launcher.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Themes</h2>
+      <p>A gallery of preview thumbnails with each theme's name and one-line description. The theme you are using has an "In use" chip. The subtitle says "Move to try a theme on": the launcher changes live as you move. <strong>Keep</strong> with <span class="pill">A</span> or <kbd>Enter</kbd>, or <strong>Undo</strong> with <span class="pill">B</span> or <kbd>Esc</kbd>. Full details, including making your own, are on <a href="themes-and-sounds.html">Themes &amp; sounds</a>.</p>
+
+      <h2>Sound</h2>
+      <p>Three rows, changed with left and right: <strong>Sound effects</strong> (on or off), <strong>Volume</strong> and <strong>Sound pack</strong>. More on <a href="themes-and-sounds.html#sound-packs">Themes &amp; sounds</a>.</p>
+
+      <h2>Emulators</h2>
+      <p>Lists every emulator with a tick box and its download size. The subtitle says how many are installed: "{n} of {total} installed. Pick any you'd like to add." Tick what you want and press the download button. Setup then runs exactly as it did on first launch. Installed emulators are marked and cannot be ticked again. When everything is installed it says "Everything is installed."</p>
+      <p>You can also get here by choosing a game marked Needs setup. See <a href="emulators.html#adding-and-removing-emulators">Adding and removing emulators</a>.</p>
+
+      <h2>Controls</h2>
+      <p>This page opens with: "Games use your Xbox controller when one is switched on. With no controller, they start with keyboard and mouse controls instead." It shows whether a controller is connected, and which one the next game will use. Choose a system to see its table of CONTROLLER and KEYBOARD buttons, plus a "Good to know" note. The same tables are on the <a href="controls.html">Controls</a> page of these docs.</p>
+
+      <h2>Games folder</h2>
+      <p>The same "Where are your games?" page as first-run setup. It shows the current folder. Choose <strong>Use this folder</strong> to keep it, or <strong>Choose a different folder&hellip;</strong> to pick another. RiftEmulation makes the folder if it is new.</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/options-games-folder.png" alt="The Where are your games? page opened from Options, showing the current folder path." width="1600" height="900" loading="lazy">
+        <figcaption>Options &rarr; Games folder.</figcaption>
+      </figure>
+      <p>See <a href="games-folder.html">Games folder &amp; systems</a> for what to put in it.</p>
+
+      <h2>Refresh games</h2>
+      <p>Closes Options and scans the games folder again. A toast says "Found {n} games". The shortcut is <span class="pill">Y</span> or <kbd>F5</kbd> from the shelf.</p>
+
+      <h2>Open games folder</h2>
+      <p>Opens your games folder in File Explorer, with a toast "Opened in File Explorer". If the folder does not exist yet, a "Games folder not found" dialog says "That folder doesn't exist yet. Create it, put your games inside, then choose Refresh games."</p>
+
+      <h2>Fullscreen</h2>
+      <p>Switches the launcher between fullscreen and a normal window. The shortcut is <kbd>F11</kbd>. The launcher starts fullscreen by default, set by the <code>startFullscreen</code> key in <code>settings.json</code> (see <a href="files-and-portable.html#settings-json">settings.json</a>). Games are started fullscreen by their emulators either way.</p>
+
+      <h2>Credits</h2>
+      <p>Lists the emulators and tools RiftEmulation uses, each with the systems it plays, its licence and its website. Press <span class="pill">A</span> or <kbd>Enter</kbd> on one to open its website in your browser ("Opened in your browser"). The page notes "RiftEmulation only starts these programs. It includes no games, keys or firmware. All the credit goes to their authors." and warns that some RetroArch cores are non-commercial. The same list is on the <a href="../credits.html">Credits</a> page of this site.</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/options-credits.png" alt="The Credits page listing the bundled emulators with system, licence and website, and the non-commercial cores note." width="1600" height="900" loading="lazy">
+        <figcaption>Options &rarr; Credits.</figcaption>
+      </figure>
+
+      <h2>Quit RiftEmulation</h2>
+      <p>Closes the launcher. <kbd>Alt</kbd><span class="kbd-plus">+</span><kbd>F4</kbd> does the same.</p>
+    </article>
+    <nav data-docs-pager aria-label="Previous and next pages"></nav>
+    <p class="docs-edit" data-docs-edit></p>
+  </main>
+
+  <aside class="docs-toc" data-docs-toc aria-label="On this page"></aside>
+</div>
+
+<footer data-site-footer></footer>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/shots.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

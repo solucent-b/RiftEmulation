@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files &amp; portable mode - RiftEmulation docs</title>
+  <meta name="description" content="Where RiftEmulation stores its data, the folder layout, portable mode with portable.txt, the settings.json and library.json keys, cover art, resetting and backups.">
+  <meta name="theme-color" content="#121016">
+  <link rel="icon" href="../assets/img/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-site-header></header>
+
+<div class="docs-shell">
+  <aside class="docs-sidebar" data-docs-sidebar aria-label="Documentation menu"></aside>
+
+  <main id="main" class="docs-main">
+    <article class="prose">
+      <h1>Files &amp; portable mode</h1>
+      <p class="page-lead">RiftEmulation keeps everything it makes in one folder, and never touches your games.</p>
+
+      <h2>Where RiftEmulation keeps things</h2>
+      <p>By default, all data lives in <code>%LOCALAPPDATA%\RiftEmulation</code>. That is a folder in your user profile, for example <code>C:\Users\you\AppData\Local\RiftEmulation</code>. Paste <code>%LOCALAPPDATA%\RiftEmulation</code> into the File Explorer address bar to open it. The folder is created the first time you run the exe.</p>
+      <p>This <strong>data folder</strong> holds the emulators, your settings and anything you customise. Your games stay where you put them.</p>
+
+      <h3>Folder layout</h3>
+      <pre data-lang="text"><code>%LOCALAPPDATA%\RiftEmulation\
+  settings.json       your choices: games folder, theme, sound, fullscreen
+  library.json        optional per-game titles, notes and overrides (you write it)
+  state.json          last played and play time
+  emulators\          one folder per installed emulator
+    cemu\  dolphin\  retroarch\  psp\  azahar\  switch2\
+  downloads\          temporary, removed when empty
+  tools\              the 7-Zip unpacker used during setup
+  covers\             optional cover images
+  themes\             built-in and custom theme files
+  sounds\             built-in and custom sound packs</code></pre>
+      <table>
+        <thead><tr><th>Item</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td><code>settings.json</code></td><td>Your choices. Written by RiftEmulation. See <a href="#settings-json">below</a>.</td></tr>
+          <tr><td><code>library.json</code></td><td>Optional. You write it to rename games or add notes. See <a href="#library-json">below</a>.</td></tr>
+          <tr><td><code>state.json</code></td><td>Last played date and total play time for each game, plus the game you last had focused.</td></tr>
+          <tr><td><code>emulators\</code></td><td>Each emulator in its own folder, with a <code>launcher-entry.json</code> that tells RiftEmulation how to start it.</td></tr>
+          <tr><td><code>downloads\</code></td><td>Temporary download folder, one subfolder per emulator. Removed when it is empty. A checked download stays after a failed install so a retry can reuse it.</td></tr>
+          <tr><td><code>tools\</code></td><td>The official 7-Zip unpacker, <code>7zr.exe</code>.</td></tr>
+          <tr><td><code>covers\</code></td><td>Optional cover art. See <a href="#cover-art">Cover art</a>.</td></tr>
+          <tr><td><code>themes\</code>, <code>sounds\</code></td><td>The built-in themes and sound packs are copied here on first run, and your own can go beside them. See <a href="themes-and-sounds.html#add-your-own-theme-or-sound-pack">Themes &amp; sounds</a>.</td></tr>
+        </tbody>
+      </table>
+      <p>RiftEmulation writes no log file in normal use.</p>
+
+      <h2>Portable mode</h2>
+      <p>Portable mode keeps the data folder next to the exe, so you can run RiftEmulation from a USB drive or its own folder without touching your user profile.</p>
+      <p>RiftEmulation switches to portable mode when the exe sits beside either of these:</p>
+      <ul>
+        <li>an empty file called <code>portable.txt</code>, or</li>
+        <li>an <code>emulators</code> folder.</li>
+      </ul>
+      <ol class="steps">
+        <li><h4>Put the exe in its own folder</h4><p>For example <code>D:\RiftEmulation\RiftEmulation.exe</code>.</p></li>
+        <li><h4>Create an empty portable.txt beside it</h4><p>In File Explorer: New &rarr; Text Document, then rename it to <code>portable.txt</code>. Make sure the file extension really is <code>.txt</code>.</p></li>
+        <li><h4>Run the exe</h4><p>Everything from the layout above is created in that folder instead. The default games-folder suggestion also changes: with a portable data folder it becomes a <code>Games</code> folder in the folder above the exe's folder.</p></li>
+      </ol>
+      <div class="callout tip">
+        <p class="callout-title">Moving an existing install</p>
+        <p>To switch an existing install to portable mode, close RiftEmulation, copy the contents of <code>%LOCALAPPDATA%\RiftEmulation</code> into the exe's folder, and add <code>portable.txt</code>. The <code>emulators</code> folder alone is enough to trigger portable mode.</p>
+      </div>
+      <h3>A custom data folder</h3>
+      <p>Start the exe with <code>--root &lt;folder&gt;</code>, for example from a shortcut, to use any folder as the data folder:</p>
+      <pre data-lang="shell"><code>RiftEmulation.exe --root "D:\Games\RiftData"</code></pre>
+      <p>RiftEmulation runs one copy per data folder. Starting it a second time with the same folder brings the first window forward.</p>
+
+      <h2>settings.json</h2>
+      <p>Options changes are saved here. You can edit it by hand while RiftEmulation is closed. JSON comments and trailing commas are allowed. RiftEmulation only writes its own keys and keeps every other key in the file as it is.</p>
+      <pre data-lang="json"><code>{
+  "startFullscreen": true,
+  "gameFolders": [ "D:\\Games" ],
+  "theme": "rift",
+  "soundPack": "rift",
+  "volume": 0.5,
+  "sound": true
+}</code></pre>
+      <table>
+        <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>gameFolders</code></td><td>A list of folders to scan for games. A single string also works. Environment variables such as <code>%USERPROFILE%</code> are expanded, and a relative path is resolved from the data folder. Written when you choose a folder in setup or Options &rarr; Games folder.</td></tr>
+          <tr><td><code>startFullscreen</code></td><td><code>true</code> (the default) starts the launcher fullscreen, <code>false</code> in a window.</td></tr>
+          <tr><td><code>theme</code></td><td>The id of the theme in use, for example <code>"rift"</code>.</td></tr>
+          <tr><td><code>soundPack</code></td><td>The id of the sound pack in use.</td></tr>
+          <tr><td><code>volume</code></td><td>Sound effects volume from 0 to 1. A value from 0 to 100 typed by hand is also understood.</td></tr>
+          <tr><td><code>sound</code></td><td><code>true</code> or <code>false</code> for the Sound effects switch.</td></tr>
+        </tbody>
+      </table>
+      <p>If the file exists but cannot be read, RiftEmulation falls back to its defaults and leaves the file alone.</p>
+
+      <h2>library.json</h2>
+      <p>An optional file you write yourself. It lets you rename a game, add a note, force a system or emulator, or hide a game from the shelf. Games are matched by file name, including the extension.</p>
+      <pre data-lang="json"><code>{
+  "games": {
+    "super-pixel-quest.nes": {
+      "title": "Super Pixel Quest",
+      "note": "Two-player mode on the second controller."
+    },
+    "old-demo.gba": { "hidden": true }
+  }
+}</code></pre>
+      <table>
+        <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>title</code></td><td>The name shown on the shelf instead of the one worked out from the file.</td></tr>
+          <tr><td><code>system</code></td><td>The system label shown for the game.</td></tr>
+          <tr><td><code>emulator</code></td><td>The id of the installed emulator entry to use, as written in its <code>launcher-entry.json</code>. A game forced onto an emulator that is not there says so.</td></tr>
+          <tr><td><code>note</code></td><td>A note for the game.</td></tr>
+          <tr><td><code>hidden</code></td><td><code>true</code> keeps the game off the shelf.</td></tr>
+        </tbody>
+      </table>
+      <p>Press <span class="pill">Y</span> or <kbd>F5</kbd> after editing. If the file cannot be read, RiftEmulation skips it and carries on.</p>
+
+      <h2>Cover art</h2>
+      <p>Every game gets a cover. By default RiftEmulation generates one from the title and system, using the colours of your theme. To use your own picture, save a <code>.png</code>, <code>.jpg</code> or <code>.jpeg</code> with <strong>exactly the same name as the game file</strong> (without the extension), in one of two places:</p>
+      <ul>
+        <li>the <code>covers</code> folder in your data folder, or</li>
+        <li>right next to the game file.</li>
+      </ul>
+      <p>For <code>Block Garden.nes</code>, use <code>Block Garden.png</code>. Refresh the shelf to see it. Covers are cached in memory only while the launcher runs, not written to disk.</p>
+
+      <h2>Resetting, uninstalling and backups</h2>
+      <h3>Start setup again</h3>
+      <p>Close RiftEmulation and delete <code>settings.json</code>. The next start shows the Welcome screen again, because no games folder is saved. Installed emulators are kept.</p>
+      <h3>Uninstall</h3>
+      <p>There is no installer, so there is nothing to uninstall. Close RiftEmulation, then delete the exe and the data folder. That removes the launcher, every emulator it installed, and anything those emulators keep in their folders. Your games are not touched. If setup installed Microsoft's Visual C++ runtime, that stays on Windows, as it is shared by other programs.</p>
+      <h3>Backups</h3>
+      <p>To back up RiftEmulation, copy the whole data folder while the launcher is closed. That keeps your settings, themes, sound packs, play history and the emulators together. Back up your games folder separately, since it lives wherever you put it.</p>
+      <div class="callout warning">
+        <p class="callout-title">Before deleting</p>
+        <p>Deleting the data folder also deletes the emulators' own settings and anything they keep in their folders. Copy it somewhere first if you want to keep it.</p>
+      </div>
+    </article>
+    <nav data-docs-pager aria-label="Previous and next pages"></nav>
+    <p class="docs-edit" data-docs-edit></p>
+  </main>
+
+  <aside class="docs-toc" data-docs-toc aria-label="On this page"></aside>
+</div>
+
+<footer data-site-footer></footer>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/shots.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

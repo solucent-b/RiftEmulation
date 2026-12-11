@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controls - RiftEmulation docs</title>
+  <meta name="description" content="Launcher controls for controller, keyboard and mouse, how to quit a game, the one keyboard layout used on every system, and the button map for each emulated system.">
+  <meta name="theme-color" content="#121016">
+  <link rel="icon" href="../assets/img/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-site-header></header>
+
+<div class="docs-shell">
+  <aside class="docs-sidebar" data-docs-sidebar aria-label="Documentation menu"></aside>
+
+  <main id="main" class="docs-main">
+    <article class="prose">
+      <h1>Controls</h1>
+      <p class="page-lead">Use an Xbox controller, or just a keyboard and mouse. The launcher and every emulator are set up for both.</p>
+
+      <h2>Controller or keyboard</h2>
+      <p>Games use your Xbox controller when one is switched on. With no controller, they start with keyboard and mouse controls instead. You do not have to change a setting. RiftEmulation decides at the moment a game starts, and the launcher itself follows whatever you used last: it shows keyboard keys while you use the keyboard or mouse, and switches back to controller buttons as soon as you touch the controller.</p>
+      <ul>
+        <li>The pill at the bottom of the shelf says "Controller connected" or "No controller: keyboard controls".</li>
+        <li>Options &rarr; Controls shows "Controller connected" or "No controller connected", and which one the next game will use.</li>
+        <li>When you switch a controller on or off, a toast says "Controller connected" or "Controller disconnected".</li>
+      </ul>
+      <p>The mouse works too: click a game to play it, click any row in Options, and right-click to go back.</p>
+
+      <h2>Navigating the launcher</h2>
+      <table>
+        <thead><tr><th>Action</th><th>Controller</th><th>Keyboard</th><th>Mouse</th></tr></thead>
+        <tbody>
+      <tr><td>Move</td><td>D-pad or left stick</td><td><kbd>Arrow keys</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td><span class="muted">&mdash;</span></td></tr>
+      <tr><td>Play / select</td><td><span class="pill">A</span></td><td><kbd>Enter</kbd> or <kbd>Space</kbd></td><td>Click a game</td></tr>
+      <tr><td>Back (close a menu or dialog)</td><td><span class="pill">B</span></td><td><kbd>Backspace</kbd> or <kbd>Esc</kbd></td><td>Right-click</td></tr>
+      <tr><td>Options</td><td><span class="pill">Menu</span> (Start)</td><td><kbd>Esc</kbd> (when no menu or dialog is open)</td><td><span class="muted">&mdash;</span></td></tr>
+      <tr><td>Refresh games</td><td><span class="pill">Y</span></td><td><kbd>F5</kbd></td><td><span class="muted">&mdash;</span></td></tr>
+      <tr><td>Fullscreen</td><td>Options › Fullscreen</td><td><kbd>F11</kbd></td><td>Options › Fullscreen</td></tr>
+      <tr><td>Quit a running game</td><td>Hold <span class="pill">View</span> + <span class="pill">Menu</span> for 1.5 s</td><td>Hold <kbd>Esc</kbd> for 1.5 s</td><td><span class="muted">&mdash;</span></td></tr>
+        </tbody>
+      </table>
+      <p>The left stick and D-pad repeat when you hold them. Every button hint along the bottom of the screen can be clicked. <kbd>Alt</kbd><span class="kbd-plus">+</span><kbd>F4</kbd> closes the window.</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/shelf-rift-controller.png" alt="The shelf with controller hints: round A Play, Y Refresh and Menu Options buttons, and the text Hold View + Menu to quit a game." width="1600" height="900" loading="lazy">
+        <figcaption>With a controller in use, the hint bar shows controller buttons and reminds you how to quit.</figcaption>
+      </figure>
+
+      <h2>Quitting a game</h2>
+      <p>While a game started by RiftEmulation is running, one combination quits it and returns you to the shelf:</p>
+      <ul>
+        <li><strong>Controller:</strong> hold <span class="pill">View</span> + <span class="pill">Menu</span> for 1.5 seconds.</li>
+        <li><strong>Keyboard:</strong> hold <kbd>Esc</kbd> for 1.5 seconds.</li>
+      </ul>
+      <p>The run screen reminds you with "Hold Esc on your keyboard to quit the game". The combination only works while a game that the launcher started is running, and holding a button across a focus change does not trigger it.</p>
+
+      <h2>The keyboard layout</h2>
+      <p>There is one keyboard layout for every system. It copies the positions on an Xbox controller, so you only learn it once.</p>
+      <table>
+        <thead><tr><th>Xbox controller</th><th>Keyboard</th></tr></thead>
+        <tbody>
+          <tr><td>Left stick</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+          <tr><td>Right stick</td><td><kbd>Arrow keys</kbd></td></tr>
+          <tr><td>D-pad</td><td><kbd>T</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd></td></tr>
+          <tr><td><span class="pill">A</span> <span class="pill">B</span> <span class="pill">X</span> <span class="pill">Y</span></td><td><kbd>K</kbd> <kbd>L</kbd> <kbd>J</kbd> <kbd>I</kbd> (A = K, B = L, X = J, Y = I)</td></tr>
+          <tr><td><span class="pill">LB</span> / <span class="pill">RB</span></td><td><kbd>Q</kbd> / <kbd>E</kbd></td></tr>
+          <tr><td><span class="pill">LT</span> / <span class="pill">RT</span></td><td><kbd>U</kbd> / <kbd>O</kbd></td></tr>
+          <tr><td><span class="pill">Menu</span> (Start)</td><td><kbd>Enter</kbd></td></tr>
+          <tr><td><span class="pill">View</span> (Back)</td><td><kbd>Backspace</kbd></td></tr>
+          <tr><td>Stick clicks (L3 / R3)</td><td><kbd>Z</kbd> / <kbd>C</kbd></td></tr>
+          <tr><td>Quit a game</td><td>Hold <kbd>Esc</kbd> for 1.5 s</td></tr>
+        </tbody>
+      </table>
+      <h3>Mouse in games</h3>
+      <ul>
+        <li><strong>Wii:</strong> the mouse is the Wii Remote pointer. Left click is <span class="pill">A</span>, right click is <span class="pill">B</span>, and middle click shakes the Wii Remote.</li>
+        <li><strong>Nintendo DS and Nintendo 3DS:</strong> the mouse is the touch screen.</li>
+      </ul>
+      <h3>How it switches</h3>
+      <p>Cemu, Dolphin and Azahar take one input device at a time. Just before a game starts, RiftEmulation swaps in the keyboard setup if no controller is on, and puts your controller setup back untouched when one is. RetroArch and PPSSPP read the keyboard and a controller together, so both work at once.</p>
+
+      <h2>Controls for each system</h2>
+      <p>These tables list the console's own button, the Xbox controller button that maps to it, and the keyboard key. The same lists are on the <strong>Controls</strong> page in Options, which shows the page for the system you pick.</p>
+      <figure class="shot">
+        <img src="../assets/screenshots/options-controls.png" alt="The Options Controls page: a No controller connected note and a list of systems, starting with the RiftEmulation launcher, Wii U and GameCube." width="1600" height="900" loading="lazy">
+        <figcaption>Options &rarr; Controls lists the launcher and every emulator.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../assets/screenshots/options-controls-detail.png" alt="The launcher's control table with Controller and Keyboard columns for Move, Play, Back, Options, Refresh, Fullscreen and Quit a game, and a Good to know note." width="1600" height="900" loading="lazy">
+        <figcaption>Each page is a table with CONTROLLER and KEYBOARD columns and a "Good to know" tip.</figcaption>
+      </figure>
+      <p>Open a group to see its table.</p>
+      <details open>
+        <summary><strong>Wii U</strong> <span class="muted">Cemu</span></summary>
+      <table>
+        <thead><tr><th>Console button</th><th>Xbox controller</th><th>Keyboard</th></tr></thead>
+        <tbody>
+          <tr><td>Left stick</td><td>Left stick</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+          <tr><td>Right stick</td><td>Right stick</td><td><kbd>Arrow keys</kbd></td></tr>
+          <tr><td>D-pad</td><td>D-pad</td><td><kbd>T</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd></td></tr>
+          <tr><td>A</td><td><span class="pill">B</span></td><td><kbd>L</kbd></td></tr>
+          <tr><td>B</td><td><span class="pill">A</span></td><td><kbd>K</kbd></td></tr>
+          <tr><td>X</td><td><span class="pill">Y</span></td><td><kbd>I</kbd></td></tr>
+          <tr><td>Y</td><td><span class="pill">X</span></td><td><kbd>J</kbd></td></tr>
+          <tr><td>L / R</td><td><span class="pill">LB</span> / <span class="pill">RB</span></td><td><kbd>Q</kbd> / <kbd>E</kbd></td></tr>
+          <tr><td>ZL / ZR</td><td><span class="pill">LT</span> / <span class="pill">RT</span></td><td><kbd>U</kbd> / <kbd>O</kbd></td></tr>
+          <tr><td>+ / −</td><td><span class="pill">Menu</span> / <span class="pill">View</span></td><td><kbd>Enter</kbd> / <kbd>Backspace</kbd></td></tr>
+          <tr><td>Stick clicks</td><td><span class="pill">L3</span> / <span class="pill">R3</span></td><td><kbd>Z</kbd> / <kbd>C</kbd></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details>
+        <summary><strong>Wii</strong> <span class="muted">Dolphin</span></summary>
+      <p>With the keyboard, the mouse is the Wii Remote pointer.</p>
+      <table>
+        <thead><tr><th>Console button</th><th>Xbox controller</th><th>Keyboard</th></tr></thead>
+        <tbody>
+          <tr><td>Pointer</td><td>Hold <span class="pill">RT</span> + right stick</td><td>Mouse</td></tr>
+          <tr><td>A</td><td><span class="pill">A</span></td><td>Left click or <kbd>K</kbd></td></tr>
+          <tr><td>B</td><td><span class="pill">B</span></td><td>Right click or <kbd>L</kbd></td></tr>
+          <tr><td>1 / 2</td><td><span class="pill">X</span> / <span class="pill">Y</span></td><td><kbd>J</kbd> / <kbd>I</kbd></td></tr>
+          <tr><td>+ / −</td><td><span class="pill">Menu</span> / <span class="pill">View</span></td><td><kbd>Enter</kbd> / <kbd>Backspace</kbd></td></tr>
+          <tr><td>Home</td><td><span class="pill">View</span> + <span class="pill">Menu</span></td><td><kbd>Home</kbd></td></tr>
+          <tr><td>D-pad</td><td>D-pad</td><td><kbd>T</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd></td></tr>
+          <tr><td>Nunchuk stick</td><td>Left stick</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+          <tr><td>Nunchuk C</td><td><span class="pill">LB</span></td><td><kbd>Q</kbd></td></tr>
+          <tr><td>Nunchuk Z</td><td><span class="pill">LT</span></td><td><kbd>Left Shift</kbd> or <kbd>U</kbd></td></tr>
+          <tr><td>Swing</td><td>Right stick</td><td><kbd>Arrow keys</kbd></td></tr>
+          <tr><td>Thrust</td><td><span class="pill">RB</span></td><td><kbd>E</kbd></td></tr>
+          <tr><td>Shake Wii Remote</td><td><span class="muted">&mdash;</span></td><td><kbd>R</kbd> or middle click</td></tr>
+          <tr><td>Shake Nunchuk</td><td><span class="pill">R3</span></td><td><kbd>C</kbd></td></tr>
+          <tr><td>Tilt</td><td>Hold <span class="pill">L3</span> + right stick</td><td>Hold <kbd>Z</kbd> + arrow keys</td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details>
+        <summary><strong>GameCube</strong> <span class="muted">Dolphin</span></summary>
+      <table>
+        <thead><tr><th>Console button</th><th>Xbox controller</th><th>Keyboard</th></tr></thead>
+        <tbody>
+          <tr><td>Control stick</td><td>Left stick</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+          <tr><td>Walk slowly</td><td>Tilt the stick less</td><td>Hold <kbd>Left Shift</kbd></td></tr>
+          <tr><td>C-stick</td><td>Right stick</td><td><kbd>Arrow keys</kbd></td></tr>
+          <tr><td>D-pad</td><td>D-pad</td><td><kbd>T</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd></td></tr>
+          <tr><td>A</td><td><span class="pill">A</span></td><td><kbd>K</kbd></td></tr>
+          <tr><td>B</td><td><span class="pill">B</span></td><td><kbd>L</kbd></td></tr>
+          <tr><td>X</td><td><span class="pill">X</span></td><td><kbd>J</kbd></td></tr>
+          <tr><td>Y</td><td><span class="pill">Y</span></td><td><kbd>I</kbd></td></tr>
+          <tr><td>Z</td><td><span class="pill">RB</span></td><td><kbd>E</kbd></td></tr>
+          <tr><td>L / R</td><td><span class="pill">LT</span> / <span class="pill">RT</span></td><td><kbd>U</kbd> / <kbd>O</kbd></td></tr>
+          <tr><td>Start</td><td><span class="pill">Menu</span></td><td><kbd>Enter</kbd></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details>
+        <summary><strong>Nintendo 3DS</strong> <span class="muted">Azahar</span></summary>
+      <table>
+        <thead><tr><th>Console button</th><th>Xbox controller</th><th>Keyboard</th></tr></thead>
+        <tbody>
+          <tr><td>Circle Pad</td><td>Left stick</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+          <tr><td>Walk slowly</td><td>Tilt the stick less</td><td>Hold <kbd>Shift</kbd></td></tr>
+          <tr><td>C-Stick</td><td>Right stick</td><td><kbd>Arrow keys</kbd></td></tr>
+          <tr><td>D-pad</td><td>D-pad</td><td><kbd>T</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd></td></tr>
+          <tr><td>A</td><td><span class="pill">B</span></td><td><kbd>L</kbd></td></tr>
+          <tr><td>B</td><td><span class="pill">A</span></td><td><kbd>K</kbd></td></tr>
+          <tr><td>X</td><td><span class="pill">Y</span></td><td><kbd>I</kbd></td></tr>
+          <tr><td>Y</td><td><span class="pill">X</span></td><td><kbd>J</kbd></td></tr>
+          <tr><td>L / R</td><td><span class="pill">LB</span> / <span class="pill">RB</span></td><td><kbd>Q</kbd> / <kbd>E</kbd></td></tr>
+          <tr><td>ZL / ZR</td><td><span class="pill">LT</span> / <span class="pill">RT</span></td><td><kbd>U</kbd> / <kbd>O</kbd></td></tr>
+          <tr><td>Start / Select</td><td><span class="pill">Menu</span> / <span class="pill">View</span></td><td><kbd>Enter</kbd> / <kbd>Backspace</kbd></td></tr>
+          <tr><td>Home</td><td><span class="pill">Xbox button</span></td><td><kbd>B</kbd></td></tr>
+          <tr><td>Touch screen</td><td><span class="muted">&mdash;</span></td><td>Mouse</td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details>
+        <summary><strong>PlayStation Portable</strong> <span class="muted">PPSSPP</span></summary>
+      <p>Keyboard and controller both work at the same time.</p>
+      <table>
+        <thead><tr><th>Console button</th><th>Xbox controller</th><th>Keyboard</th></tr></thead>
+        <tbody>
+          <tr><td>Analog stick</td><td>Left stick</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+          <tr><td>D-pad</td><td>D-pad</td><td><kbd>Arrow keys</kbd> or <kbd>T</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd></td></tr>
+          <tr><td>Cross</td><td><span class="pill">A</span></td><td><kbd>K</kbd></td></tr>
+          <tr><td>Circle</td><td><span class="pill">B</span></td><td><kbd>L</kbd></td></tr>
+          <tr><td>Square</td><td><span class="pill">X</span></td><td><kbd>J</kbd></td></tr>
+          <tr><td>Triangle</td><td><span class="pill">Y</span></td><td><kbd>I</kbd></td></tr>
+          <tr><td>L / R</td><td><span class="pill">LB</span> / <span class="pill">RB</span></td><td><kbd>Q</kbd> / <kbd>E</kbd></td></tr>
+          <tr><td>Start / Select</td><td><span class="pill">Menu</span> / <span class="pill">View</span></td><td><kbd>Enter</kbd> / <kbd>Backspace</kbd></td></tr>
+          <tr><td>Pause menu</td><td><span class="pill">LT</span></td><td><kbd>Esc</kbd></td></tr>
+          <tr><td>Fast-forward</td><td><span class="pill">RT</span></td><td><kbd>Tab</kbd></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details>
+        <summary><strong>Nintendo 64, PlayStation, Dreamcast</strong> <span class="muted">RetroArch</span></summary>
+      <p>On PlayStation, <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> is the D-pad as well as the left stick. On Nintendo 64, A is <kbd>K</kbd>, B is <kbd>J</kbd> and Z is <kbd>U</kbd>.</p>
+      <table>
+        <thead><tr><th>Console button</th><th>Xbox controller</th><th>Keyboard</th></tr></thead>
+        <tbody>
+          <tr><td>Stick</td><td>Left stick</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+          <tr><td>Right stick / C-buttons</td><td>Right stick</td><td><kbd>Arrow keys</kbd></td></tr>
+          <tr><td>D-pad</td><td>D-pad</td><td><kbd>T</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd></td></tr>
+          <tr><td>Bottom button</td><td><span class="pill">A</span></td><td><kbd>K</kbd></td></tr>
+          <tr><td>Right button</td><td><span class="pill">B</span></td><td><kbd>L</kbd></td></tr>
+          <tr><td>Left button</td><td><span class="pill">X</span></td><td><kbd>J</kbd></td></tr>
+          <tr><td>Top button</td><td><span class="pill">Y</span></td><td><kbd>I</kbd></td></tr>
+          <tr><td>L / R</td><td><span class="pill">LB</span> / <span class="pill">RB</span></td><td><kbd>Q</kbd> / <kbd>E</kbd></td></tr>
+          <tr><td>L2 / R2</td><td><span class="pill">LT</span> / <span class="pill">RT</span></td><td><kbd>U</kbd> / <kbd>O</kbd></td></tr>
+          <tr><td>Start / Select</td><td><span class="pill">Menu</span> / <span class="pill">View</span></td><td><kbd>Enter</kbd> / <kbd>Backspace</kbd></td></tr>
+          <tr><td>Stick clicks</td><td><span class="pill">L3</span> / <span class="pill">R3</span></td><td><kbd>Z</kbd> / <kbd>C</kbd></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details>
+        <summary><strong>Classic systems</strong> <span class="muted">RetroArch</span></summary>
+      <p>One layout covers: Arcade, Atari 2600, Atari 7800, Game Gear, Game Boy, Game Boy Advance, Game Boy Color, Sega Genesis, Atari Jaguar, Atari Lynx, Master System, Nintendo DS, NES, Neo Geo Pocket, TurboGrafx-16, Pokemon Mini, Sega 32X, SG-1000, SNES, Watara Supervision, Vectrex, Virtual Boy, WonderSwan. Keyboard and controller both work at the same time. Press <kbd>F1</kbd> for the RetroArch menu.</p>
+      <table>
+        <thead><tr><th>Console button</th><th>Xbox controller</th><th>Keyboard</th></tr></thead>
+        <tbody>
+          <tr><td>D-pad</td><td>D-pad</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+          <tr><td>Bottom button</td><td><span class="pill">A</span></td><td><kbd>K</kbd></td></tr>
+          <tr><td>Right button</td><td><span class="pill">B</span></td><td><kbd>L</kbd></td></tr>
+          <tr><td>Left button</td><td><span class="pill">X</span></td><td><kbd>J</kbd></td></tr>
+          <tr><td>Top button</td><td><span class="pill">Y</span></td><td><kbd>I</kbd></td></tr>
+          <tr><td>L / R</td><td><span class="pill">LB</span> / <span class="pill">RB</span></td><td><kbd>Q</kbd> / <kbd>E</kbd></td></tr>
+          <tr><td>L2 / R2</td><td><span class="pill">LT</span> / <span class="pill">RT</span></td><td><kbd>U</kbd> / <kbd>O</kbd></td></tr>
+          <tr><td>Start / Select</td><td><span class="pill">Menu</span> / <span class="pill">View</span></td><td><kbd>Enter</kbd> / <kbd>Backspace</kbd></td></tr>
+          <tr><td>Touch screen (DS)</td><td><span class="muted">&mdash;</span></td><td>Mouse</td></tr>
+          <tr><td>RetroArch menu</td><td><span class="muted">&mdash;</span></td><td><kbd>F1</kbd></td></tr>
+        </tbody>
+      </table>
+      </details>
+
+      <h3>Switch 2 and Lichii</h3>
+      <p>Lichii keeps its own controls, and RiftEmulation does not switch it between controller and keyboard. Choose your input once in Lichii:</p>
+      <ol class="steps">
+        <li><h4>Open Lichii</h4><p>Run <code>lichii.exe</code> from <code>emulators\switch2</code> in your data folder.</p></li>
+        <li><h4>Open its Controls settings</h4><p>Choose the keyboard or your controller there.</p></li>
+      </ol>
+      <div class="callout note">
+        <p class="callout-title">Why this is manual</p>
+        <p>The other emulators are mapped for you. Lichii is experimental, and its setup note says: "Switch 2: choose your controller once in Lichii's Controls settings."</p>
+      </div>
+
+      <h2>Known limits</h2>
+      <ul>
+        <li><strong>A controller switched on mid-game</strong> is picked up the next time you start a game, not the current one.</li>
+        <li><strong>Switch 2 (Lichii)</strong> is not switched automatically. Set it up once in Lichii.</li>
+        <li>The quit combination works only for games started from the launcher.</li>
+      </ul>
+      <p>If a controller is not detected, see <a href="troubleshooting.html">Troubleshooting &amp; FAQ</a>.</p>
+    </article>
+    <nav data-docs-pager aria-label="Previous and next pages"></nav>
+    <p class="docs-edit" data-docs-edit></p>
+  </main>
+
+  <aside class="docs-toc" data-docs-toc aria-label="On this page"></aside>
+</div>
+
+<footer data-site-footer></footer>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/shots.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>
