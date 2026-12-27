@@ -262,7 +262,7 @@
             </Grid>
 
             <!-- ============ Message dialog ============ -->
-            <Grid x:Name="DialogOverlay" Grid.RowSpan="4" Visibility="Collapsed" Background="{DynamicResource OverlayBrush}">
+            <Grid x:Name="DialogOverlay" Grid.RowSpan="4" Panel.ZIndex="10" Visibility="Collapsed" Background="{DynamicResource OverlayBrush}">
                 <Border x:Name="DialogPanel" Width="740" HorizontalAlignment="Center" VerticalAlignment="Center"
                         CornerRadius="{DynamicResource PanelCorner}" Background="{DynamicResource GlassBrush}"
                         BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" RenderTransformOrigin="0.5,0.5">

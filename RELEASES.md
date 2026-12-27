@@ -1,5 +1,10 @@
 # Releases
 
+## v1.2
+
+- Quitting a Wii U game that hasn't saved since you started it now warns you first. Go back and save, or hold the quit buttons again to quit anyway.
+- Play time is kept when RiftEmulation is closed while a game is running.
+
 ## v1.1.1
 
 - Wii U disc images (.wud / .wux) with a .key file beside them now play. Put Game.key next to Game.wud and RiftEmulation adds the disc key to Cemu when the game starts, so Cemu no longer says it could not decrypt the game.

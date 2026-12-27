@@ -84,6 +84,8 @@ namespace RiftEmulation
 
         public Func<bool> IsActive { get; set; } = () => true;
         public bool ComboEnabled { get; set; }
+        /// <summary>The quit combo fired and is still being held.</summary>
+        public bool ComboDown => _comboFired;
         public int ConnectedCount { get; private set; }
 
         public GamepadPoller(Dispatcher dispatcher)

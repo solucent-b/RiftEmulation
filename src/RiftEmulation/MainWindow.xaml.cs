@@ -373,6 +373,12 @@ namespace RiftEmulation
             Log("cmd " + c);
             try
             {
+                if (_session is { SaveWarningOpen: true })
+                {
+                    // the buttons still held from the quit combo must not dismiss the warning
+                    if (!_pad.ComboDown && (c is Command.Accept or Command.Back or Command.Menu)) { Play(SfxEvent.Select); CloseDialog(); }
+                    return;
+                }
                 if (_starting || _session != null) return; // a game is running: only the quit combo matters
                 if (SkipIntro()) return;                    // any button skips the startup reveal
 
@@ -458,6 +464,12 @@ namespace RiftEmulation
                 _pad.Stop();
                 if (_saveTimer.IsEnabled) { _saveTimer.Stop(); SaveUiSettings(); }
                 if (CurrentGame != null) _state.LastFocused = CurrentGame.FileName;
+                if (_session is { Ended: false } s)
+                {
+                    // closed while a game is still running: keep the play time so far
+                    s.Ended = true;
+                    _state.Record(s.Game, s.Started, DateTime.Now - s.Started);
+                }
                 _state.Save();
             }
             catch { }

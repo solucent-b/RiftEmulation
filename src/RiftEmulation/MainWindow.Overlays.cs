@@ -25,6 +25,8 @@ namespace RiftEmulation
             public bool Ended;
             public bool QuitRequested;
             public DispatcherTimer? KillTimer;
+            public bool SaveWarningOpen;
+            public DateTime QuitAnywayUntil; // the warning was just seen: the next hold quits
         }
 
         private enum DialogKind { Warning, Error, Info }
@@ -249,6 +251,7 @@ namespace RiftEmulation
             if (_session == s) _session = null;
             _pad.ComboEnabled = _session != null;
             s.KillTimer?.Stop();
+            if (s.SaveWarningOpen) CloseDialog();
 
             var played = DateTime.Now - s.Started;
             int? code = null;
@@ -280,6 +283,13 @@ namespace RiftEmulation
         {
             var s = _session;
             if (s == null || s.Ended || s.QuitRequested) return;
+            if (!s.SaveWarningOpen && DateTime.Now > s.QuitAnywayUntil
+                && DateTime.Now - s.Started > TimeSpan.FromMinutes(1)
+                && SaveCheck.SavedSince(s.Game.Emulator, s.Started) == false)
+            {
+                WarnNotSaved(s);
+                return;
+            }
             s.QuitRequested = true;
             bool asked = false;
             try { if (!s.Process.HasExited) asked = s.Process.CloseMainWindow(); } catch { }
@@ -291,6 +301,24 @@ namespace RiftEmulation
                 try { if (!s.Process.HasExited) s.Process.Kill(entireProcessTree: true); } catch { }
             };
             s.KillTimer.Start();
+        }
+
+        /// <summary>Closing the emulator throws away anything the game hasn't saved, so say so before the first quit.</summary>
+        private void WarnNotSaved(Session s)
+        {
+            Log("quit: nothing saved this session, warning");
+            s.SaveWarningOpen = true;
+            RestoreWindow();
+            Play(SfxEvent.Error);
+            ShowDialog("You haven't saved", $"\"{s.Game.Title}\" hasn't saved since you started it. Quit now and you lose that progress.\n\nGo back, save from the game's own menu, and wait until it says it has saved.",
+                $"To quit without saving, hold {(_kbm ? "Esc" : "View + Menu")} again.", DialogKind.Warning, () =>
+                {
+                    s.SaveWarningOpen = false;
+                    s.QuitAnywayUntil = DateTime.Now.AddSeconds(10);
+                    if (s.Ended || s.QuitRequested) return;
+                    WindowState = WindowState.Minimized;
+                    try { s.Process.Refresh(); Native.ForceForeground(s.Process.MainWindowHandle); } catch { }
+                });
         }
 
         private void RestoreWindow()
